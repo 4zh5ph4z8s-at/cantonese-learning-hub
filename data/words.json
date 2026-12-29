@@ -1,0 +1,968 @@
+{
+  "appName": "粵語認字樂園",
+  "version": "2.0.0",
+  "locale": "zh-HK",
+  "note": "全部 48 個繁體中文＋香港廣東話字詞（24 個象形字＋24 個生活點讀字）。預留 audioSrc: 'audio/{id}.mp3' 方便日後批量加入預錄粵語 MP3。",
+  "pictographCategories": {
+    "nature": {
+      "name": "大自然",
+      "icon": "🌿",
+      "bg": "#E8F3FC",
+      "color": "#2B6294"
+    },
+    "animal": {
+      "name": "動物王國",
+      "icon": "🐾",
+      "bg": "#FDECE6",
+      "color": "#B84227"
+    },
+    "body": {
+      "name": "身體與人",
+      "icon": "🧒",
+      "bg": "#F1ECF8",
+      "color": "#5E4B8B"
+    },
+    "life": {
+      "name": "植物與生活",
+      "icon": "🏡",
+      "bg": "#FEF3C7",
+      "color": "#A15C07"
+    }
+  },
+  "flashCategories": {
+    "all": {
+      "name": "全部",
+      "icon": "✨",
+      "bg": "#EFEAE2",
+      "color": "#3A302A"
+    },
+    "animal": {
+      "name": "動物",
+      "icon": "🐾",
+      "bg": "#FDECE6",
+      "color": "#B84227"
+    },
+    "food": {
+      "name": "食物",
+      "icon": "🍎",
+      "bg": "#FEE2E2",
+      "color": "#B91C1C"
+    },
+    "transport": {
+      "name": "交通",
+      "icon": "🚌",
+      "bg": "#E0F2FE",
+      "color": "#0369A1"
+    },
+    "nature": {
+      "name": "自然",
+      "icon": "🌿",
+      "bg": "#E8F3FC",
+      "color": "#2B6294"
+    },
+    "body": {
+      "name": "身體",
+      "icon": "🧒",
+      "bg": "#F1ECF8",
+      "color": "#5E4B8B"
+    },
+    "life": {
+      "name": "生活家人",
+      "icon": "🏡",
+      "bg": "#FEF3C7",
+      "color": "#A15C07"
+    }
+  },
+  "stickers": [
+    {
+      "id": "stk1",
+      "stars": 5,
+      "emoji": "🌟",
+      "name": "閃閃小星"
+    },
+    {
+      "id": "stk2",
+      "stars": 10,
+      "emoji": "🐱",
+      "name": "乖巧小貓"
+    },
+    {
+      "id": "stk3",
+      "stars": 15,
+      "emoji": "🌈",
+      "name": "彩虹寶寶"
+    },
+    {
+      "id": "stk4",
+      "stars": 20,
+      "emoji": "🐼",
+      "name": "熊貓朋友"
+    },
+    {
+      "id": "stk5",
+      "stars": 25,
+      "emoji": "🚀",
+      "name": "太空火箭"
+    },
+    {
+      "id": "stk6",
+      "stars": 30,
+      "emoji": "🦄",
+      "name": "夢幻獨角獸"
+    },
+    {
+      "id": "stk7",
+      "stars": 35,
+      "emoji": "🐬",
+      "name": "快樂海豚"
+    },
+    {
+      "id": "stk8",
+      "stars": 40,
+      "emoji": "🍦",
+      "name": "甜筒雪糕"
+    },
+    {
+      "id": "stk9",
+      "stars": 45,
+      "emoji": "🦖",
+      "name": "恐龍勇士"
+    },
+    {
+      "id": "stk10",
+      "stars": 50,
+      "emoji": "🏰",
+      "name": "魔法城堡"
+    },
+    {
+      "id": "stk11",
+      "stars": 55,
+      "emoji": "🎨",
+      "name": "畫家調色盤"
+    },
+    {
+      "id": "stk12",
+      "stars": 60,
+      "emoji": "👑",
+      "name": "粵語小達人皇冠"
+    }
+  ],
+  "words": [
+    {
+      "id": "sun",
+      "char": "日",
+      "isPictograph": true,
+      "pictographCat": "nature",
+      "flashCat": "nature",
+      "en": "Sun",
+      "emoji": "☀️",
+      "phrase": "日，太陽伯伯個「日」。",
+      "note": "圓太陽收埋中間一點光，拉方就變「日」",
+      "sfx": "sun",
+      "audioSrc": "audio/sun.mp3",
+      "highlight": {
+        "type": "dot",
+        "x": 120,
+        "y": 122,
+        "w": 66,
+        "h": 18
+      }
+    },
+    {
+      "id": "moon",
+      "char": "月",
+      "isPictograph": true,
+      "pictographCat": "nature",
+      "flashCat": "nature",
+      "en": "Moon",
+      "emoji": "🌙",
+      "phrase": "月，夜晚彎彎嘅「月」亮。",
+      "note": "彎彎月亮企直加兩條雲紋，變做「月」",
+      "sfx": "moon",
+      "audioSrc": "audio/moon.mp3",
+      "highlight": {
+        "type": "bar",
+        "x": 118,
+        "y": 118,
+        "w": 62,
+        "h": 48
+      }
+    },
+    {
+      "id": "mountain",
+      "char": "山",
+      "isPictograph": true,
+      "pictographCat": "nature",
+      "flashCat": "nature",
+      "en": "Mountain",
+      "emoji": "⛰️",
+      "phrase": "山，好高好大座「山」。",
+      "note": "三座山峰連住企，中間最高嗰座變中間棟",
+      "sfx": "mountain",
+      "audioSrc": "audio/mountain.mp3",
+      "highlight": {
+        "type": "bar",
+        "x": 120,
+        "y": 80,
+        "w": 46,
+        "h": 72
+      }
+    },
+    {
+      "id": "water",
+      "char": "水",
+      "isPictograph": true,
+      "pictographCat": "nature",
+      "flashCat": "nature",
+      "en": "Water",
+      "emoji": "💧",
+      "phrase": "水，飲水水、游水嘅「水」。",
+      "note": "中間一條河仔，兩邊濺起四點水花",
+      "sfx": "water",
+      "audioSrc": "audio/water.mp3",
+      "highlight": {
+        "type": "bar",
+        "x": 120,
+        "y": 122,
+        "w": 120,
+        "h": 92
+      }
+    },
+    {
+      "id": "fire",
+      "char": "火",
+      "isPictograph": true,
+      "pictographCat": "nature",
+      "flashCat": "nature",
+      "en": "Fire",
+      "emoji": "🔥",
+      "phrase": "火，熱辣辣嘅「火」。",
+      "note": "中間一把大火舌，兩邊彈起兩粒小火花",
+      "sfx": "fire",
+      "audioSrc": "audio/fire.mp3",
+      "highlight": {
+        "type": "bar",
+        "x": 120,
+        "y": 128,
+        "w": 124,
+        "h": 90
+      }
+    },
+    {
+      "id": "rain",
+      "char": "雨",
+      "isPictograph": true,
+      "pictographCat": "nature",
+      "flashCat": "nature",
+      "en": "Rain",
+      "emoji": "🌧️",
+      "phrase": "雨，落大雨要擔遮嘅「雨」。",
+      "note": "上面一片烏雲頂，下面整整齊齊跌四點雨點",
+      "sfx": "rain",
+      "audioSrc": "audio/rain.mp3",
+      "highlight": {
+        "type": "bar",
+        "x": 120,
+        "y": 156,
+        "w": 120,
+        "h": 64
+      }
+    },
+    {
+      "id": "fish",
+      "char": "魚",
+      "isPictograph": true,
+      "pictographCat": "animal",
+      "flashCat": "animal",
+      "en": "Fish",
+      "emoji": "🐟",
+      "phrase": "魚，喺水入面游嚟游去嘅「魚」。",
+      "note": "下面嗰四點「灬」，就係條魚搖嚟搖去嘅魚尾！",
+      "sfx": "fish",
+      "audioSrc": "audio/fish.mp3",
+      "highlight": {
+        "type": "dots",
+        "x": 120,
+        "y": 186,
+        "w": 146,
+        "h": 42
+      }
+    },
+    {
+      "id": "horse",
+      "char": "馬",
+      "isPictograph": true,
+      "pictographCat": "animal",
+      "flashCat": "animal",
+      "en": "Horse",
+      "emoji": "🐴",
+      "phrase": "馬，跑得好快嘅「馬」仔。",
+      "note": "下面四點「灬」，就係馬仔噠噠跑嘅四隻腳！",
+      "sfx": "horse",
+      "audioSrc": "audio/horse.mp3",
+      "highlight": {
+        "type": "dots",
+        "x": 120,
+        "y": 186,
+        "w": 146,
+        "h": 42
+      }
+    },
+    {
+      "id": "sheep",
+      "char": "羊",
+      "isPictograph": true,
+      "pictographCat": "animal",
+      "flashCat": "animal",
+      "en": "Sheep",
+      "emoji": "🐑",
+      "phrase": "羊，咩咩叫嘅綿「羊」。",
+      "note": "頂頭嗰對彎彎角「䒑」，就係綿羊嘅羊角！",
+      "sfx": "sheep",
+      "audioSrc": "audio/sheep.mp3",
+      "highlight": {
+        "type": "top",
+        "x": 120,
+        "y": 58,
+        "w": 108,
+        "h": 40
+      }
+    },
+    {
+      "id": "bird",
+      "char": "鳥",
+      "isPictograph": true,
+      "pictographCat": "animal",
+      "flashCat": "animal",
+      "en": "Bird",
+      "emoji": "🐦",
+      "phrase": "鳥，吱吱叫嘅小「鳥」，即係雀仔呀！",
+      "note": "下面四點「灬」，就係雀仔靚靚嘅尾巴羽毛！",
+      "sfx": "bird",
+      "audioSrc": "audio/bird.mp3",
+      "highlight": {
+        "type": "dots",
+        "x": 120,
+        "y": 186,
+        "w": 146,
+        "h": 42
+      }
+    },
+    {
+      "id": "turtle",
+      "char": "龜",
+      "isPictograph": true,
+      "pictographCat": "animal",
+      "flashCat": "animal",
+      "en": "Turtle",
+      "emoji": "🐢",
+      "phrase": "龜，行得好慢嘅烏「龜」。",
+      "note": "頂頭龜仔頭、右邊有格仔龜殼，左邊伸出小龜腳",
+      "sfx": "turtle",
+      "audioSrc": "audio/turtle.mp3",
+      "highlight": {
+        "type": "box",
+        "x": 148,
+        "y": 128,
+        "w": 66,
+        "h": 90
+      }
+    },
+    {
+      "id": "cow",
+      "char": "牛",
+      "isPictograph": true,
+      "pictographCat": "animal",
+      "flashCat": "animal",
+      "en": "Cow",
+      "emoji": "🐮",
+      "phrase": "牛，哞哞叫嘅大黃「牛」。",
+      "note": "上面一對大牛角彎向上，中間係長長嘅牛鼻",
+      "sfx": "cow",
+      "audioSrc": "audio/cow.mp3",
+      "highlight": {
+        "type": "top",
+        "x": 120,
+        "y": 66,
+        "w": 124,
+        "h": 46
+      }
+    },
+    {
+      "id": "elephant",
+      "char": "象",
+      "isPictograph": true,
+      "pictographCat": "animal",
+      "flashCat": "animal",
+      "en": "Elephant",
+      "emoji": "🐘",
+      "phrase": "象，有條長長鼻嘅大「象」。",
+      "note": "最搶眼係頂頭嗰條長長象鼻，同下面粗粗四條腿",
+      "sfx": "elephant",
+      "audioSrc": "audio/elephant.mp3",
+      "highlight": {
+        "type": "top",
+        "x": 112,
+        "y": 66,
+        "w": 92,
+        "h": 44
+      }
+    },
+    {
+      "id": "bug",
+      "char": "虫",
+      "isPictograph": true,
+      "pictographCat": "animal",
+      "flashCat": "animal",
+      "en": "Bug",
+      "emoji": "🐛",
+      "phrase": "虫，爬嚟爬去嘅小昆「蟲」，即係蟲仔呀！",
+      "note": "中間圓碌碌嘅蟲身，捲起條小尾巴加粒腳仔",
+      "sfx": "bug",
+      "audioSrc": "audio/bug.mp3",
+      "highlight": {
+        "type": "box",
+        "x": 120,
+        "y": 124,
+        "w": 96,
+        "h": 66
+      }
+    },
+    {
+      "id": "person",
+      "char": "人",
+      "isPictograph": true,
+      "pictographCat": "body",
+      "flashCat": "body",
+      "en": "Person",
+      "emoji": "🧍",
+      "phrase": "人，企喺度行路嘅「人」。",
+      "note": "兩條長長斜斜撐開嘅腳，一步一步行路就係「人」",
+      "sfx": "person",
+      "audioSrc": "audio/person.mp3",
+      "highlight": {
+        "type": "bar",
+        "x": 120,
+        "y": 150,
+        "w": 124,
+        "h": 64
+      }
+    },
+    {
+      "id": "mouth",
+      "char": "口",
+      "isPictograph": true,
+      "pictographCat": "body",
+      "flashCat": "body",
+      "en": "Mouth",
+      "emoji": "👄",
+      "phrase": "口，食嘢同講嘢嘅「口」，即係個嘴呀！",
+      "note": "擘大個嘴仔笑哈哈，四四方方就係「口」",
+      "sfx": "mouth",
+      "audioSrc": "audio/mouth.mp3",
+      "highlight": {
+        "type": "box",
+        "x": 120,
+        "y": 120,
+        "w": 124,
+        "h": 108
+      }
+    },
+    {
+      "id": "eye",
+      "char": "目",
+      "isPictograph": true,
+      "pictographCat": "body",
+      "flashCat": "body",
+      "en": "Eye",
+      "emoji": "👀",
+      "phrase": "目，睇嘢嘅眼「目」，即係眼仔呀！",
+      "note": "將隻眼打直企起，入面兩條線就係眼珠同眼眶",
+      "sfx": "eye",
+      "audioSrc": "audio/eye.mp3",
+      "highlight": {
+        "type": "box",
+        "x": 120,
+        "y": 120,
+        "w": 84,
+        "h": 80
+      }
+    },
+    {
+      "id": "hand",
+      "char": "手",
+      "isPictograph": true,
+      "pictographCat": "body",
+      "flashCat": "body",
+      "en": "Hand",
+      "emoji": "✋",
+      "phrase": "手，拍拍手嘅小「手」。",
+      "note": "五隻手指伸開搖吓搖，加條彎手腕變做「手」",
+      "sfx": "hand",
+      "audioSrc": "audio/hand.mp3",
+      "highlight": {
+        "type": "bar",
+        "x": 120,
+        "y": 112,
+        "w": 126,
+        "h": 62
+      }
+    },
+    {
+      "id": "heart",
+      "char": "心",
+      "isPictograph": true,
+      "pictographCat": "body",
+      "flashCat": "body",
+      "en": "Heart",
+      "emoji": "❤️",
+      "phrase": "心，卜卜跳嘅愛「心」。",
+      "note": "彎彎嗰棟托住個心心，加上三點卜卜跳嘅心跳！",
+      "sfx": "heart",
+      "audioSrc": "audio/heart.mp3",
+      "highlight": {
+        "type": "top",
+        "x": 120,
+        "y": 112,
+        "w": 146,
+        "h": 48
+      }
+    },
+    {
+      "id": "tree",
+      "char": "木",
+      "isPictograph": true,
+      "pictographCat": "life",
+      "flashCat": "life",
+      "en": "Tree",
+      "emoji": "🌳",
+      "phrase": "木，高高大樹嘅樹「木」。",
+      "note": "一棟樹幹企直直，伸開樹枝同地下嘅樹根",
+      "sfx": "tree",
+      "audioSrc": "audio/tree.mp3",
+      "highlight": {
+        "type": "bar",
+        "x": 120,
+        "y": 92,
+        "w": 146,
+        "h": 36
+      }
+    },
+    {
+      "id": "flower",
+      "char": "花",
+      "isPictograph": true,
+      "pictographCat": "life",
+      "flashCat": "life",
+      "en": "Flower",
+      "emoji": "🌸",
+      "phrase": "花，香噴噴靚靚嘅小「花」。",
+      "note": "上面草花頭「艹」似兩塊嫩葉，下面開出花瓣",
+      "sfx": "flower",
+      "audioSrc": "audio/flower.mp3",
+      "highlight": {
+        "type": "top",
+        "x": 120,
+        "y": 60,
+        "w": 138,
+        "h": 42
+      }
+    },
+    {
+      "id": "door",
+      "char": "門",
+      "isPictograph": true,
+      "pictographCat": "life",
+      "flashCat": "life",
+      "en": "Door",
+      "emoji": "🚪",
+      "phrase": "門，返屋企開關嘅大「門」。",
+      "note": "左一扇門、右一扇門拍埋一齊就係「門」",
+      "sfx": "door",
+      "audioSrc": "audio/door.mp3",
+      "highlight": {
+        "type": "box",
+        "x": 120,
+        "y": 120,
+        "w": 146,
+        "h": 146
+      }
+    },
+    {
+      "id": "car",
+      "char": "車",
+      "isPictograph": true,
+      "pictographCat": "life",
+      "flashCat": "transport",
+      "en": "Car",
+      "emoji": "🚗",
+      "phrase": "車，呠呠聲行得好快嘅「車」仔。",
+      "note": "左右兩大個車轆，中間架車身同貫穿車軸",
+      "sfx": "car",
+      "audioSrc": "audio/car.mp3",
+      "highlight": {
+        "type": "box",
+        "x": 120,
+        "y": 120,
+        "w": 112,
+        "h": 74
+      }
+    },
+    {
+      "id": "umbrella",
+      "char": "傘",
+      "isPictograph": true,
+      "pictographCat": "life",
+      "flashCat": "life",
+      "en": "Umbrella",
+      "emoji": "☂️",
+      "phrase": "傘，落雨遮住頭嘅雨「傘」，即係遮呀！",
+      "note": "頂頭大大個傘頂，下面藏住兩個人同把直手柄",
+      "sfx": "umbrella",
+      "audioSrc": "audio/umbrella.mp3",
+      "highlight": {
+        "type": "top",
+        "x": 120,
+        "y": 74,
+        "w": 148,
+        "h": 52
+      }
+    },
+    {
+      "id": "cat",
+      "char": "貓",
+      "isPictograph": false,
+      "pictographCat": null,
+      "flashCat": "animal",
+      "en": "Cat",
+      "emoji": "🐱",
+      "phrase": "貓，喵喵叫嘅貓仔。",
+      "note": "",
+      "sfx": "cat",
+      "audioSrc": "audio/cat.mp3",
+      "highlight": null
+    },
+    {
+      "id": "dog",
+      "char": "狗",
+      "isPictograph": false,
+      "pictographCat": null,
+      "flashCat": "animal",
+      "en": "Dog",
+      "emoji": "🐶",
+      "phrase": "狗，汪汪叫嘅狗仔。",
+      "note": "",
+      "sfx": "dog",
+      "audioSrc": "audio/dog.mp3",
+      "highlight": null
+    },
+    {
+      "id": "duck",
+      "char": "鴨",
+      "isPictograph": false,
+      "pictographCat": null,
+      "flashCat": "animal",
+      "en": "Duck",
+      "emoji": "🦆",
+      "phrase": "鴨，呱呱叫嘅黃色鴨仔。",
+      "note": "",
+      "sfx": "duck",
+      "audioSrc": "audio/duck.mp3",
+      "highlight": null
+    },
+    {
+      "id": "rabbit",
+      "char": "兔",
+      "isPictograph": false,
+      "pictographCat": null,
+      "flashCat": "animal",
+      "en": "Rabbit",
+      "emoji": "🐰",
+      "phrase": "兔，長耳仔跳呀跳嘅白兔。",
+      "note": "",
+      "sfx": "rabbit",
+      "audioSrc": "audio/rabbit.mp3",
+      "highlight": null
+    },
+    {
+      "id": "bear",
+      "char": "熊",
+      "isPictograph": false,
+      "pictographCat": null,
+      "flashCat": "animal",
+      "en": "Bear",
+      "emoji": "🐻",
+      "phrase": "熊，大大隻毛茸茸嘅熊仔。",
+      "note": "",
+      "sfx": "bear",
+      "audioSrc": "audio/bear.mp3",
+      "highlight": null
+    },
+    {
+      "id": "frog",
+      "char": "蛙",
+      "isPictograph": false,
+      "pictographCat": null,
+      "flashCat": "animal",
+      "en": "Frog",
+      "emoji": "🐸",
+      "phrase": "蛙，呱呱叫跳高高嘅青蛙。",
+      "note": "",
+      "sfx": "frog",
+      "audioSrc": "audio/frog.mp3",
+      "highlight": null
+    },
+    {
+      "id": "apple",
+      "char": "蘋果",
+      "isPictograph": false,
+      "pictographCat": null,
+      "flashCat": "food",
+      "en": "Apple",
+      "emoji": "🍎",
+      "phrase": "蘋果，紅卜卜脆卜卜嘅蘋果。",
+      "note": "",
+      "sfx": "apple",
+      "audioSrc": "audio/apple.mp3",
+      "highlight": null
+    },
+    {
+      "id": "banana",
+      "char": "香蕉",
+      "isPictograph": false,
+      "pictographCat": null,
+      "flashCat": "food",
+      "en": "Banana",
+      "emoji": "🍌",
+      "phrase": "香蕉，彎彎黃黃香甜嘅香蕉。",
+      "note": "",
+      "sfx": "banana",
+      "audioSrc": "audio/banana.mp3",
+      "highlight": null
+    },
+    {
+      "id": "milk",
+      "char": "奶",
+      "isPictograph": false,
+      "pictographCat": null,
+      "flashCat": "food",
+      "en": "Milk",
+      "emoji": "🥛",
+      "phrase": "奶，每朝飲嘅白滑牛奶。",
+      "note": "",
+      "sfx": "milk",
+      "audioSrc": "audio/milk.mp3",
+      "highlight": null
+    },
+    {
+      "id": "rice",
+      "char": "飯",
+      "isPictograph": false,
+      "pictographCat": null,
+      "flashCat": "food",
+      "en": "Rice",
+      "emoji": "🍚",
+      "phrase": "飯，熱辣辣香噴噴嘅白飯。",
+      "note": "",
+      "sfx": "rice",
+      "audioSrc": "audio/rice.mp3",
+      "highlight": null
+    },
+    {
+      "id": "egg",
+      "char": "蛋",
+      "isPictograph": false,
+      "pictographCat": null,
+      "flashCat": "food",
+      "en": "Egg",
+      "emoji": "🥚",
+      "phrase": "蛋，圓碌碌好有營養嘅雞蛋。",
+      "note": "",
+      "sfx": "egg",
+      "audioSrc": "audio/egg.mp3",
+      "highlight": null
+    },
+    {
+      "id": "bread",
+      "char": "包",
+      "isPictograph": false,
+      "pictographCat": null,
+      "flashCat": "food",
+      "en": "Bread",
+      "emoji": "🍞",
+      "phrase": "包，軟綿綿香噴噴嘅麵包。",
+      "note": "",
+      "sfx": "bread",
+      "audioSrc": "audio/bread.mp3",
+      "highlight": null
+    },
+    {
+      "id": "bus",
+      "char": "巴士",
+      "isPictograph": false,
+      "pictographCat": null,
+      "flashCat": "transport",
+      "en": "Bus",
+      "emoji": "🚌",
+      "phrase": "巴士，大架雙層周圍去嘅巴士。",
+      "note": "",
+      "sfx": "bus",
+      "audioSrc": "audio/bus.mp3",
+      "highlight": null
+    },
+    {
+      "id": "mtr",
+      "char": "港鐵",
+      "isPictograph": false,
+      "pictographCat": null,
+      "flashCat": "transport",
+      "en": "MTR",
+      "emoji": "🚇",
+      "phrase": "港鐵，嘟嘟聲開門嘅地下港鐵。",
+      "note": "",
+      "sfx": "mtr",
+      "audioSrc": "audio/mtr.mp3",
+      "highlight": null
+    },
+    {
+      "id": "boat",
+      "char": "船",
+      "isPictograph": false,
+      "pictographCat": null,
+      "flashCat": "transport",
+      "en": "Boat",
+      "emoji": "🚢",
+      "phrase": "船，喺大海上面行嘅大船。",
+      "note": "",
+      "sfx": "boat",
+      "audioSrc": "audio/boat.mp3",
+      "highlight": null
+    },
+    {
+      "id": "plane",
+      "char": "飛機",
+      "isPictograph": false,
+      "pictographCat": null,
+      "flashCat": "transport",
+      "en": "Airplane",
+      "emoji": "✈️",
+      "phrase": "飛機，喺個天飛得高高嘅飛機。",
+      "note": "",
+      "sfx": "plane",
+      "audioSrc": "audio/plane.mp3",
+      "highlight": null
+    },
+    {
+      "id": "taxi",
+      "char": "的士",
+      "isPictograph": false,
+      "pictographCat": null,
+      "flashCat": "transport",
+      "en": "Taxi",
+      "emoji": "🚕",
+      "phrase": "的士，紅紅地車我哋返屋企嘅的士。",
+      "note": "",
+      "sfx": "taxi",
+      "audioSrc": "audio/taxi.mp3",
+      "highlight": null
+    },
+    {
+      "id": "bike",
+      "char": "單車",
+      "isPictograph": false,
+      "pictographCat": null,
+      "flashCat": "transport",
+      "en": "Bicycle",
+      "emoji": "🚲",
+      "phrase": "單車，叮叮響踩腳踏嘅單車。",
+      "note": "",
+      "sfx": "bike",
+      "audioSrc": "audio/bike.mp3",
+      "highlight": null
+    },
+    {
+      "id": "dad",
+      "char": "爸",
+      "isPictograph": false,
+      "pictographCat": null,
+      "flashCat": "life",
+      "en": "Dad",
+      "emoji": "👨",
+      "phrase": "爸，最錫你嘅好爸爸。",
+      "note": "",
+      "sfx": "dad",
+      "audioSrc": "audio/dad.mp3",
+      "highlight": null
+    },
+    {
+      "id": "mum",
+      "char": "媽",
+      "isPictograph": false,
+      "pictographCat": null,
+      "flashCat": "life",
+      "en": "Mum",
+      "emoji": "👩",
+      "phrase": "媽，溫柔錫你嘅好媽媽。",
+      "note": "",
+      "sfx": "mum",
+      "audioSrc": "audio/mum.mp3",
+      "highlight": null
+    },
+    {
+      "id": "star",
+      "char": "星",
+      "isPictograph": false,
+      "pictographCat": null,
+      "flashCat": "life",
+      "en": "Star",
+      "emoji": "⭐",
+      "phrase": "星，夜晚閃下閃下嘅星星。",
+      "note": "",
+      "sfx": "star",
+      "audioSrc": "audio/star.mp3",
+      "highlight": null
+    },
+    {
+      "id": "ball",
+      "char": "波",
+      "isPictograph": false,
+      "pictographCat": null,
+      "flashCat": "life",
+      "en": "Ball",
+      "emoji": "⚽",
+      "phrase": "波，彈下彈下好好玩嘅皮波。",
+      "note": "",
+      "sfx": "ball",
+      "audioSrc": "audio/ball.mp3",
+      "highlight": null
+    },
+    {
+      "id": "book",
+      "char": "書",
+      "isPictograph": false,
+      "pictographCat": null,
+      "flashCat": "life",
+      "en": "Book",
+      "emoji": "📚",
+      "phrase": "書，講好多好玩故事嘅圖書。",
+      "note": "",
+      "sfx": "book",
+      "audioSrc": "audio/book.mp3",
+      "highlight": null
+    },
+    {
+      "id": "cup",
+      "char": "杯",
+      "isPictograph": false,
+      "pictographCat": null,
+      "flashCat": "life",
+      "en": "Cup",
+      "emoji": "🥤",
+      "phrase": "杯，用嚟裝水飲嘅水杯。",
+      "note": "",
+      "sfx": "cup",
+      "audioSrc": "audio/cup.mp3",
+      "highlight": null
+    }
+  ]
+}

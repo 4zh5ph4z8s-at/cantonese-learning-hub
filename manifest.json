@@ -1,0 +1,33 @@
+{
+  "id": "./",
+  "name": "粵語認字樂園｜象形字・點讀卡・聽聲搵字",
+  "short_name": "粵語認字樂園",
+  "description": "專為 3 歲小朋友設計嘅香港繁體中文與廣東話互動認字網頁 App（合併象形字變變變、點讀認字卡、聽聲搵字大挑戰及貼紙簿）",
+  "lang": "zh-HK",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FAF6F0",
+  "theme_color": "#FAF6F0",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
