@@ -87,7 +87,10 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--only-questions", action="store_true", help="Force-regenerate only q_*.mp3 and sys_welcome.mp3")
+    parser.add_argument("--only-files", default="", help="Comma-separated paths like audio/hiumaan/sys_welcome.mp3 to force-regenerate")
     args = parser.parse_args()
+
+    only_set = {x.strip() for x in args.only_files.split(",") if x.strip()}
 
     with open("data/words.json", "r", encoding="utf-8") as f:
         data = json.load(f)
@@ -107,7 +110,7 @@ def main() -> None:
         for p, t in jobs:
             base = os.path.basename(p)
             is_q = base.startswith("q_") or base == "sys_welcome.mp3"
-            force_this = args.force or (args.only_questions and is_q)
+            force_this = args.force or (args.only_questions and is_q) or (p in only_set)
             work.append((p, t, cfg["voice"], cfg["rate"], force_this))
         gen, skip, fail = 0, 0, 0
         with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:

@@ -13,6 +13,11 @@ on:
         required: false
         default: 'false'
         type: boolean
+      only_files:
+        description: 'Comma-separated relative MP3 paths to force-regenerate'
+        required: false
+        default: ''
+        type: string
   push:
     branches: [main]
     paths:
@@ -42,6 +47,8 @@ jobs:
         run: |
           if [ "${{ github.event.inputs.force }}" = "true" ]; then
             python3 scripts/generate_audio.py --force
+          elif [ -n "${{ github.event.inputs.only_files }}" ]; then
+            python3 scripts/generate_audio.py --only-files "${{ github.event.inputs.only_files }}"
           elif [ "${{ github.event.inputs.only_questions }}" = "true" ]; then
             python3 scripts/generate_audio.py --only-questions
           else
