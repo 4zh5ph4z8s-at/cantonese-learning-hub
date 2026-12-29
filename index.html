@@ -1125,6 +1125,35 @@
       font-size: 14px;
       font-weight: 800;
     }
+    .mp3-voice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 8px 0 10px 0;
+    }
+    .mp3-voice-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      border: 2.5px solid var(--line);
+      background: #FFF;
+      color: var(--ink);
+      font-family: inherit;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.14s ease;
+    }
+    .mp3-voice-btn:active { transform: scale(0.96); }
+    .mp3-voice-btn.active {
+      border-color: #EC4899;
+      background: #FDF2F8;
+      box-shadow: 0 4px 12px rgba(236, 72, 153, 0.16);
+    }
+    .mp3-voice-title { font-size: 14.5px; font-weight: 900; color: var(--ink); }
+    .mp3-voice-sub { font-size: 11.5px; font-weight: 700; color: var(--ink-soft); }
     .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
     .action-btn {
       padding: 10px 16px;
@@ -1413,19 +1442,31 @@
       </div>
       <div class="modal-body">
         <div class="setting-card">
-          <div id="voice-status-badge" class="status-badge status-warn">檢查緊裝置語音...</div>
-          <p class="tip-box" id="voice-status-desc" style="margin-bottom:8px;"></p>
-          <label for="voice-select" style="font-size:14px;font-weight:800;">已鎖定嘅香港廣東話聲線（自動封鎖普通話／國語）：</label>
-          <select id="voice-select" class="voice-select"></select>
+          <div id="voice-status-badge" class="status-badge status-ok">✓ 已啟用自然香港女聲 MP3：曉曼</div>
+          <p class="tip-box" id="voice-status-desc" style="margin-bottom:8px;">採用 Microsoft 真人感香港粵語女聲預錄 MP3，並完全封鎖普通話／國語。</p>
+          <div style="font-size:14px;font-weight:800;">揀選香港廣東話女聲（一撳即試聽）：</div>
+          <div class="mp3-voice-grid" id="mp3-voice-grid">
+            <button type="button" class="mp3-voice-btn active" data-mp3-voice="hiumaan">
+              <span class="mp3-voice-title">🎀 曉曼 (HiuMaan)</span>
+              <span class="mp3-voice-sub">溫柔老師 feel・預設</span>
+            </button>
+            <button type="button" class="mp3-voice-btn" data-mp3-voice="hiugaai">
+              <span class="mp3-voice-title">✨ 曉佳 (HiuGaai)</span>
+              <span class="mp3-voice-sub">清脆活潑・咬字清晰</span>
+            </button>
+          </div>
+          <label class="switch-row">
+            <span>優先播放自然粵語 MP3（建議保持開啟）</span>
+            <input type="checkbox" id="mp3-mode-toggle" style="width:22px;height:22px;accent-color:#EC4899;" />
+          </label>
           <div style="margin-top:12px;">
             <label for="rate-slider" style="font-size:14px;font-weight:800;">語速：<span id="rate-label">0.82x</span>（預設啱 3 歲聽）</label>
             <input type="range" id="rate-slider" min="0.6" max="1.1" step="0.02" value="0.82" style="width:100%;margin-top:6px;" />
           </div>
-          <label class="switch-row">
-            <span>優先播放預錄 MP3（<code>audio/{id}.mp3</code>）</span>
-            <input type="checkbox" id="mp3-mode-toggle" style="width:22px;height:22px;accent-color:#F59E0B;" />
-          </label>
-          <p class="tip-box" style="margin-top:4px;font-size:12px;">未放 MP3 音檔前請保持關閉，避免延遲。日後放好音檔開返即可，冇檔案會自動用返 Sinji 朗讀。</p>
+          <div style="margin-top:12px;">
+            <label for="voice-select" style="font-size:13px;font-weight:800;color:var(--ink-soft);">離線備援聲線（冇 MP3 時自動改用，封鎖普通話）：</label>
+            <select id="voice-select" class="voice-select"></select>
+          </div>
           <div class="btn-row">
             <button type="button" class="action-btn action-primary" id="test-hk-btn">🔊 試聽廣東話</button>
             <button type="button" class="action-btn action-danger" id="reset-progress-btn">重設全部進度</button>
@@ -1469,7 +1510,8 @@
       flashSeen: "yue_hub_flashcards_v1",
       quizCorrect: "yue_hub_quiz_correct_v1",
       stickers: "yue_hub_stickers_v1",
-      mp3Mode: "yue_hub_mp3_mode_v1",
+      mp3Mode: "yue_hub_mp3_mode_v2",
+      mp3Voice: "yue_hub_mp3_voice_v1",
       voiceURI: "yue_hub_voice_uri_v1"
     };
 
@@ -1485,7 +1527,8 @@
     let unlockedStickers = readSet(KEYS.stickers);
     let quizCorrectCount = parseInt(localStorage.getItem(KEYS.quizCorrect) || "0", 10) || 0;
     let speechRate = parseFloat(localStorage.getItem(KEYS.rate) || "0.82") || 0.82;
-    let preferMp3 = localStorage.getItem(KEYS.mp3Mode) === "true";
+    let preferMp3 = localStorage.getItem(KEYS.mp3Mode) !== "false";
+    let mp3Voice = localStorage.getItem(KEYS.mp3Voice) === "hiugaai" ? "hiugaai" : "hiumaan";
     let selectedVoiceURI = localStorage.getItem(KEYS.voiceURI) || "";
 
     let hasUnlockedAudio = false;
@@ -1493,6 +1536,7 @@
     let hkVoices = [];
     let audioCtx = null;
     let fallbackAudio = null;
+    let speechSessionId = 0;
 
     function getTotalStars() {
       // 1 star per completed pictograph + 1 star per 2 tapped flashcards + 1 star per correct quiz answer
@@ -1580,11 +1624,25 @@
       return hkVoices;
     }
 
+    function getMp3VoiceLabel() {
+      return mp3Voice === "hiugaai" ? "曉佳 (HiuGaai)" : "曉曼 (HiuMaan)";
+    }
+
+    function resolveMp3Url(clip) {
+      if (!clip) return null;
+      if (clip.includes("/hiumaan/") || clip.includes("/hiugaai/")) return clip;
+      const clean = String(clip).replace(/^\.?\/?audio\//, "").replace(/\.mp3$/i, "");
+      return `./audio/${mp3Voice}/${clean}.mp3`;
+    }
+
     function refreshVoiceUI() {
       const badge = document.getElementById("voice-status-badge");
       const desc = document.getElementById("voice-status-desc");
       const select = document.getElementById("voice-select");
       const openBtn = document.getElementById("open-voice-btn");
+      document.querySelectorAll("#mp3-voice-grid .mp3-voice-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.mp3Voice === mp3Voice);
+      });
       select.innerHTML = "";
       if (hkVoices.length > 0) {
         if (!selectedVoiceURI || !hkVoices.some(v => v.voiceURI === selectedVoiceURI)) {
@@ -1597,6 +1655,19 @@
           if (v.voiceURI === selectedVoiceURI) opt.selected = true;
           select.appendChild(opt);
         });
+      } else {
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = "（呢部裝置暫未偵測到 zh-HK 離線聲線）";
+        select.appendChild(opt);
+      }
+      if (preferMp3 && location.protocol.startsWith("http")) {
+        badge.className = "status-badge status-ok";
+        badge.textContent = `✓ 自然香港女聲 MP3：${getMp3VoiceLabel()}`;
+        desc.textContent = "已啟用預錄香港粵語神經網絡女聲（曉曼／曉佳隨時切換），並封鎖所有普通話／國語。";
+        openBtn.classList.remove("voice-warn");
+        openBtn.textContent = `⚙️ ${mp3Voice === "hiugaai" ? "曉佳" : "曉曼"}`;
+      } else if (hkVoices.length > 0) {
         const chosen = hkVoices.find(v => v.voiceURI === selectedVoiceURI) || hkVoices[0];
         badge.className = "status-badge status-ok";
         badge.textContent = `✓ 已鎖定純正香港廣東話：${chosen.name}`;
@@ -1604,37 +1675,62 @@
         openBtn.classList.remove("voice-warn");
         openBtn.textContent = "⚙️ 廣東話";
       } else {
-        const opt = document.createElement("option");
-        opt.value = "";
-        opt.textContent = "（呢部裝置暫未偵測到 zh-HK 離線聲線）";
-        select.appendChild(opt);
         badge.className = "status-badge status-warn";
         badge.textContent = "⚠ 未搵到內置香港廣東話聲線";
-        desc.textContent = "為免誤讀普通話，程式已停用預設中文語音，改用粵語串流備援。建議喺 iPhone／iPad 下載「Sinji（增強版）」。";
+        desc.textContent = "為免誤讀普通話，程式已停用預設中文語音，改用粵語串流備援。建議開啟上方「自然粵語 MP3」或下載「Sinji（增強版）」。";
         openBtn.classList.add("voice-warn");
         openBtn.textContent = "⚠ 裝廣東話";
       }
     }
 
     function stopAllSpeech() {
+      speechSessionId += 1;
       try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (_) {}
       if (fallbackAudio) {
-        try { fallbackAudio.pause(); fallbackAudio.currentTime = 0; } catch (_) {}
+        try {
+          fallbackAudio.onended = null;
+          fallbackAudio.onerror = null;
+          fallbackAudio.pause();
+          fallbackAudio.currentTime = 0;
+        } catch (_) {}
         fallbackAudio = null;
       }
     }
 
-    function speakCantonese(text, mp3Path = null) {
+    function speakCantonese(text, mp3ClipOrList = null) {
       stopAllSpeech();
-      if (preferMp3 && mp3Path && location.protocol.startsWith("http")) {
-        try {
-          const a = new Audio(mp3Path);
-          a.playbackRate = Math.min(1.15, Math.max(0.75, speechRate + 0.08));
-          fallbackAudio = a;
-          a.onerror = () => speakCantoneseTTS(text);
-          a.play().catch(() => speakCantoneseTTS(text));
+      const mySession = speechSessionId;
+      if (preferMp3 && mp3ClipOrList && location.protocol.startsWith("http")) {
+        const list = (Array.isArray(mp3ClipOrList) ? mp3ClipOrList : [mp3ClipOrList])
+          .map(resolveMp3Url)
+          .filter(Boolean);
+        if (list.length > 0) {
+          const playStep = idx => {
+            if (mySession !== speechSessionId || idx >= list.length) return;
+            try {
+              const a = new Audio(list[idx]);
+              // Pre-recorded MP3s are already paced gently (-10%), so 0.82x slider = 1.0x crisp natural speed
+              a.playbackRate = Math.min(1.25, Math.max(0.75, speechRate / 0.82));
+              fallbackAudio = a;
+              a.onended = () => {
+                if (mySession === speechSessionId) playStep(idx + 1);
+              };
+              a.onerror = () => {
+                if (mySession === speechSessionId) speakCantoneseTTS(text);
+              };
+              const p = a.play();
+              if (p && typeof p.catch === "function") {
+                p.catch(() => {
+                  if (mySession === speechSessionId) speakCantoneseTTS(text);
+                });
+              }
+            } catch (_) {
+              if (mySession === speechSessionId) speakCantoneseTTS(text);
+            }
+          };
+          playStep(0);
           return;
-        } catch (_) {}
+        }
       }
       speakCantoneseTTS(text);
     }
@@ -2180,7 +2276,7 @@
 
     function speakQuizPrompt() {
       if (!qTarget) return;
-      speakCantonese(`邊個係「${qTarget.char}」呀？`);
+      speakCantonese(`邊個係「${qTarget.char}」呀？`, `q_${qTarget.id}`);
     }
 
     function handleQuizPick(item, btn) {
@@ -2197,10 +2293,11 @@
         document.getElementById("q-score-pill").textContent = `答啱 ${quizCorrectCount} 題`;
         qFeedbackEl.className = "quiz-feedback good";
         qFeedbackEl.textContent = `🎉 答啱喇！係「${qTarget.char}」！`;
-        speakCantonese(`答啱喇！${qTarget.phrase}`, qTarget.audioSrc);
+        const praiseIdx = (quizCorrectCount % 3) + 1;
+        speakCantonese(`答啱喇！${qTarget.phrase}`, [`sys_correct_${praiseIdx}`, qTarget.id]);
         qNextTimer = setTimeout(() => {
           if (activeView === "quiz") startQuizQuestion(true);
-        }, 2400);
+        }, 3100);
       } else {
         btn.classList.add("wrong");
         btn.classList.remove("wobble-anim");
@@ -2209,7 +2306,7 @@
         playSoftTryAgain();
         qFeedbackEl.className = "quiz-feedback retry";
         qFeedbackEl.textContent = "爭少少喎，再試多次啦！";
-        speakCantonese("爭少少喎，再試多次啦！");
+        speakCantonese("爭少少喎，再試多次啦！", "sys_retry");
       }
     }
 
@@ -2258,7 +2355,7 @@
             ensureAudioCtx();
             playVictoryChime();
             spawnStars(tile);
-            speakCantonese(`嘩！你已經解鎖咗${s.name}貼紙，叻叻豬！`);
+            speakCantonese(`嘩！你已經解鎖咗${s.name}貼紙，叻叻豬！`, `stk_${s.id}`);
           });
         }
         grid.appendChild(tile);
@@ -2340,13 +2437,33 @@
       rateLabel.textContent = `${speechRate.toFixed(2)}x`;
       try { localStorage.setItem(KEYS.rate, String(speechRate)); } catch (_) {}
     });
+    document.querySelectorAll("#mp3-voice-grid .mp3-voice-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        ensureAudioCtx();
+        mp3Voice = btn.dataset.mp3Voice === "hiugaai" ? "hiugaai" : "hiumaan";
+        preferMp3 = true;
+        mp3Toggle.checked = true;
+        try {
+          localStorage.setItem(KEYS.mp3Voice, mp3Voice);
+          localStorage.setItem(KEYS.mp3Mode, "true");
+        } catch (_) {}
+        refreshVoiceUI();
+        speakCantonese(
+          mp3Voice === "hiugaai"
+            ? "你好呀！我係曉佳姐姐，一齊玩粵語認字樂園啦！"
+            : "你好呀！我係曉曼姐姐，一齊玩粵語認字樂園啦！",
+          "sys_test"
+        );
+      });
+    });
     mp3Toggle.addEventListener("change", () => {
       preferMp3 = mp3Toggle.checked;
       try { localStorage.setItem(KEYS.mp3Mode, String(preferMp3)); } catch (_) {}
+      refreshVoiceUI();
     });
     document.getElementById("test-hk-btn").addEventListener("click", () => {
       ensureAudioCtx();
-      speakCantonese("你好呀！我係純正香港廣東話。一齊玩粵語認字樂園啦！");
+      speakCantonese("你好呀！我係純正香港廣東話。一齊玩粵語認字樂園啦！", "sys_test");
     });
     document.getElementById("reset-progress-btn").addEventListener("click", () => {
       if (confirm("確定要重設全部星星、認字同貼紙進度？")) {
@@ -2366,7 +2483,7 @@
       loadCantoneseVoices();
       document.getElementById("welcome-overlay").classList.add("hidden");
       playVictoryChime();
-      setTimeout(() => speakCantonese("歡迎嚟到粵語認字樂園！今日想玩邊個遊戲呀？"), 280);
+      setTimeout(() => speakCantonese("歡迎嚟到粵語認字樂園！今日想玩邊個遊戲呀？", "sys_welcome"), 280);
     });
 
     // Keyboard shortcuts (Mac desktop preview)
@@ -2412,6 +2529,7 @@
     }
 
     // Initial render
+    refreshVoiceUI();
     checkStickerUnlocks();
     updateHubAndHeaderBadges();
     loadPictoWord(0, false);
