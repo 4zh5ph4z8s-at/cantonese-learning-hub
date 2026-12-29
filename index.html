@@ -194,6 +194,25 @@
     }
     .home-btn:active { transform: scale(0.94); }
     .home-btn.hidden { display: none; }
+    .back-btn {
+      height: 42px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 2px solid #F472B6;
+      background: #FDF2F8;
+      color: #BE185D;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 3px 0 rgba(236, 72, 153, 0.14);
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .back-btn:active { transform: scale(0.94); }
+    .back-btn.hidden { display: none; }
     .brand-icon {
       width: 40px;
       height: 40px;
@@ -1169,9 +1188,15 @@
     .tip-box strong { color: var(--ink); }
 
     @media (max-width: 600px) {
+      .brand { gap: 5px; }
       .brand-text { font-size: 15px; }
       .pill-btn { padding: 6px 9px; font-size: 12.5px; }
       .home-btn { padding: 0 10px; font-size: 13.5px; height: 36px; }
+      .back-btn { padding: 0 10px; font-size: 13.5px; height: 36px; }
+      .back-btn .back-target { display: none; }
+      .top-bar.has-back .home-btn { padding: 0 9px; }
+      .top-bar.has-back .home-label { display: none; }
+      .top-bar.has-back .brand-icon { display: none; }
       .cat-strip { justify-content: flex-start; padding: 2px 4px 8px 4px; }
       .nav-arrow { width: 38px; height: 64px; border-radius: 18px; }
       .card { border-radius: 26px; padding: 10px 12px; }
@@ -1214,9 +1239,10 @@
   </div>
 
   <!-- Shared Top Header -->
-  <header class="top-bar">
+  <header class="top-bar" id="top-bar">
     <div class="brand">
-      <button class="home-btn hidden" id="go-home-btn" aria-label="返主頁">🏠 主頁</button>
+      <button class="back-btn hidden" id="go-back-btn" aria-label="返回上一頁">◀ 返回<span class="back-target" id="go-back-target"></span></button>
+      <button class="home-btn hidden" id="go-home-btn" aria-label="返主頁">🏠 <span class="home-label">主頁</span></button>
       <div class="brand-icon" id="brand-icon">字</div>
       <div class="brand-text" id="brand-title">粵語認字樂園</div>
     </div>
@@ -1683,6 +1709,30 @@
       }
     }
 
+    let speechAudio = null;
+    let speechAudioUnlocked = false;
+    function getSpeechAudio() {
+      if (!speechAudio) {
+        speechAudio = new Audio();
+        speechAudio.preload = "auto";
+        speechAudio.playsInline = true;
+      }
+      return speechAudio;
+    }
+    function unlockSpeechAudio() {
+      if (speechAudioUnlocked) return;
+      try {
+        const a = getSpeechAudio();
+        a.src = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
+        const p = a.play();
+        if (p && typeof p.then === "function") {
+          p.then(() => { a.pause(); speechAudioUnlocked = true; }).catch(() => {});
+        } else {
+          speechAudioUnlocked = true;
+        }
+      } catch (_) {}
+    }
+
     function stopAllSpeech() {
       speechSessionId += 1;
       try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (_) {}
@@ -1697,49 +1747,73 @@
       }
     }
 
-    function speakCantonese(text, mp3ClipOrList = null) {
+    function speakCantonese(text, mp3ClipOrList = null, onComplete = null) {
       stopAllSpeech();
       const mySession = speechSessionId;
+      let doneCalled = false;
+      const finishOnce = () => {
+        if (doneCalled || mySession !== speechSessionId) return;
+        doneCalled = true;
+        if (typeof onComplete === "function") onComplete();
+      };
+
       if (preferMp3 && mp3ClipOrList && location.protocol.startsWith("http")) {
         const list = (Array.isArray(mp3ClipOrList) ? mp3ClipOrList : [mp3ClipOrList])
           .map(resolveMp3Url)
           .filter(Boolean);
         if (list.length > 0) {
           const playStep = idx => {
-            if (mySession !== speechSessionId || idx >= list.length) return;
+            if (mySession !== speechSessionId) return;
+            if (idx >= list.length) {
+              finishOnce();
+              return;
+            }
             try {
-              const a = new Audio(list[idx]);
+              const a = getSpeechAudio();
+              a.onended = null;
+              a.onerror = null;
+              try { a.pause(); } catch (_) {}
+              a.src = list[idx];
               // Pre-recorded MP3s are already paced gently (-10%), so 0.82x slider = 1.0x crisp natural speed
               a.playbackRate = Math.min(1.25, Math.max(0.75, speechRate / 0.82));
               fallbackAudio = a;
               a.onended = () => {
-                if (mySession === speechSessionId) playStep(idx + 1);
+                if (mySession !== speechSessionId) return;
+                if (idx + 1 < list.length) {
+                  setTimeout(() => {
+                    if (mySession === speechSessionId) playStep(idx + 1);
+                  }, 160);
+                } else {
+                  finishOnce();
+                }
               };
               a.onerror = () => {
-                if (mySession === speechSessionId) speakCantoneseTTS(text);
+                if (mySession === speechSessionId) speakCantoneseTTS(text, mySession, finishOnce);
               };
               const p = a.play();
-              if (p && typeof p.catch === "function") {
-                p.catch(() => {
-                  if (mySession === speechSessionId) speakCantoneseTTS(text);
+              if (p && typeof p.then === "function") {
+                p.then(() => { speechAudioUnlocked = true; }).catch(() => {
+                  if (mySession === speechSessionId) speakCantoneseTTS(text, mySession, finishOnce);
                 });
               }
             } catch (_) {
-              if (mySession === speechSessionId) speakCantoneseTTS(text);
+              if (mySession === speechSessionId) speakCantoneseTTS(text, mySession, finishOnce);
             }
           };
           playStep(0);
           return;
         }
       }
-      speakCantoneseTTS(text);
+      speakCantoneseTTS(text, mySession, finishOnce);
     }
 
-    function speakCantoneseTTS(text) {
+    function speakCantoneseTTS(text, mySession = speechSessionId, onDone = null) {
+      if (mySession !== speechSessionId) return;
       if (!hkVoices.length) loadCantoneseVoices();
       const chosen = hkVoices.find(v => v.voiceURI === selectedVoiceURI) || hkVoices[0];
       if (chosen && "speechSynthesis" in window) {
         setTimeout(() => {
+          if (mySession !== speechSessionId) return;
           try {
             window.speechSynthesis.resume();
             const utt = new SpeechSynthesisUtterance(text);
@@ -1749,24 +1823,48 @@
             utt.pitch = 1.04;
             utt.volume = 1;
             window.__activeUtt = utt;
-            utt.onend = () => { window.__activeUtt = null; };
-            utt.onerror = () => { window.__activeUtt = null; };
+            utt.onend = () => {
+              window.__activeUtt = null;
+              if (mySession === speechSessionId && typeof onDone === "function") onDone();
+            };
+            utt.onerror = () => {
+              window.__activeUtt = null;
+              if (mySession === speechSessionId && typeof onDone === "function") onDone();
+            };
             window.speechSynthesis.speak(utt);
-          } catch (_) { playYueFallback(text); }
+          } catch (_) { playYueFallback(text, mySession, onDone); }
         }, 45);
       } else {
-        playYueFallback(text);
+        playYueFallback(text, mySession, onDone);
       }
     }
 
-    function playYueFallback(text) {
+    function playYueFallback(text, mySession = speechSessionId, onDone = null) {
+      if (mySession !== speechSessionId) return;
       try {
         const url = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=yue&q=${encodeURIComponent(text)}`;
-        const audio = new Audio(url);
+        const audio = getSpeechAudio();
+        audio.onended = null;
+        audio.onerror = null;
+        try { audio.pause(); } catch (_) {}
+        audio.src = url;
         audio.playbackRate = Math.min(1.0, Math.max(0.75, speechRate + 0.08));
         fallbackAudio = audio;
-        audio.play().catch(() => {});
-      } catch (_) {}
+        audio.onended = () => {
+          if (mySession === speechSessionId && typeof onDone === "function") onDone();
+        };
+        audio.onerror = () => {
+          if (mySession === speechSessionId && typeof onDone === "function") onDone();
+        };
+        const p = audio.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(() => {
+            if (mySession === speechSessionId && typeof onDone === "function") onDone();
+          });
+        }
+      } catch (_) {
+        if (mySession === speechSessionId && typeof onDone === "function") onDone();
+      }
     }
 
     function speakEnglish(text) {
@@ -1924,29 +2022,76 @@
        5. NAVIGATION CONTROLLER (Hub <-> Sub-Views)
     ===================================================================== */
     const VIEW_META = {
-      hub: { icon: "字", title: "粵語認字樂園", showHome: false },
-      picto: { icon: "象", title: "象形字變變變", showHome: true },
-      flash: { icon: "卡", title: "點讀認字卡", showHome: true },
-      quiz: { icon: "搵", title: "聽聲搵字大挑戰", showHome: true },
-      sticker: { icon: "賞", title: "我的貼紙簿", showHome: true }
+      hub: { icon: "字", title: "粵語認字樂園", short: "主頁", showHome: false },
+      picto: { icon: "象", title: "象形字變變變", short: "象形字", showHome: true },
+      flash: { icon: "卡", title: "點讀認字卡", short: "認字卡", showHome: true },
+      quiz: { icon: "搵", title: "聽聲搵字大挑戰", short: "聽聲搵字", showHome: true },
+      sticker: { icon: "賞", title: "我的貼紙簿", short: "貼紙簿", showHome: true }
     };
 
-    function switchView(name) {
+    let navHistory = [];
+
+    function updateBackButtonUI() {
+      const topBar = document.getElementById("top-bar");
+      const backBtn = document.getElementById("go-back-btn");
+      const backTarget = document.getElementById("go-back-target");
+      const prev = navHistory.length ? navHistory[navHistory.length - 1] : null;
+      const showBack = Boolean(prev && prev !== "hub" && activeView !== "hub");
+      backBtn.classList.toggle("hidden", !showBack);
+      topBar.classList.toggle("has-back", showBack);
+      if (showBack && VIEW_META[prev]) {
+        backTarget.textContent = VIEW_META[prev].short;
+        backBtn.setAttribute("aria-label", `返回${VIEW_META[prev].title}`);
+      } else {
+        backTarget.textContent = "";
+        backBtn.setAttribute("aria-label", "返回上一頁");
+      }
+    }
+
+    function switchView(name, opts = {}) {
+      if (name === activeView && !opts.force) return;
       stopAllSpeech();
+      if (typeof qNextTimer !== "undefined" && qNextTimer) {
+        clearTimeout(qNextTimer);
+        qNextTimer = null;
+      }
+
+      const prevView = activeView;
+      if (name === "hub") {
+        navHistory = [];
+      } else if (!opts.isBack) {
+        if (prevView && prevView !== name && navHistory[navHistory.length - 1] !== prevView) {
+          navHistory.push(prevView);
+        }
+      }
+
       activeView = name;
       document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === `view-${name}`));
       const meta = VIEW_META[name];
       document.getElementById("brand-icon").textContent = meta.icon;
       document.getElementById("brand-title").textContent = meta.title;
       document.getElementById("go-home-btn").classList.toggle("hidden", !meta.showHome);
+      updateBackButtonUI();
 
       // Hide all EN bubbles when switching views
       document.querySelectorAll(".en-bubble").forEach(b => b.classList.remove("show"));
       document.querySelectorAll(".en-btn").forEach(b => b.classList.remove("active"));
 
-      if (name === "picto") loadPictoWord(pIndex, false);
-      if (name === "flash") loadFlashWord(fIndex, false);
-      if (name === "quiz") startQuizQuestion(false);
+      if (name === "picto") {
+        if (opts.isBack && layerIllus && layerIllus.innerHTML.trim() && pFiltered[pIndex]) {
+          document.getElementById("p-star-badge").classList.toggle("visible", pictoStars.has(pFiltered[pIndex].id));
+        } else if (!opts.skipLoad) {
+          loadPictoWord(pIndex, Boolean(opts.autoSpeak));
+        }
+      }
+      if (name === "flash") {
+        if (!opts.skipLoad) loadFlashWord(fIndex, Boolean(opts.autoSpeak));
+      }
+      if (name === "quiz") {
+        if (!opts.isBack || !qTarget || qLocked) {
+          startQuizQuestion(false);
+        }
+      }
       if (name === "sticker") renderStickers();
       updateHubAndHeaderBadges();
     }
@@ -1957,6 +2102,12 @@
         tone(587, 0, 0.08, "triangle", 0.1, 880);
         switchView(btn.dataset.nav);
       });
+    });
+    document.getElementById("go-back-btn").addEventListener("click", () => {
+      ensureAudioCtx();
+      tone(523, 0, 0.07, "triangle", 0.08, 440);
+      const prev = navHistory.pop();
+      switchView(prev || "hub", { isBack: true });
     });
     document.getElementById("go-home-btn").addEventListener("click", () => {
       ensureAudioCtx();
@@ -2183,11 +2334,11 @@
     document.getElementById("f-jump-picto").addEventListener("click", () => {
       const w = fFiltered[fIndex];
       if (!w || !w.isPictograph) return;
+      ensureAudioCtx();
       pCat = "all"; pFiltered = [...PICTOGRAPHS];
       document.querySelectorAll("#picto-cat-strip .cat-pill[data-cat]").forEach(x => x.classList.toggle("active", x.dataset.cat === "all"));
       pIndex = PICTOGRAPHS.findIndex(x => x.id === w.id);
-      switchView("picto");
-      loadPictoWord(pIndex, true);
+      switchView("picto", { autoSpeak: true });
     });
     document.getElementById("f-replay-btn").addEventListener("click", () => { ensureAudioCtx(); tapFlashRead(fFiltered[fIndex]); });
     document.getElementById("f-prev-btn").addEventListener("click", () => { ensureAudioCtx(); loadFlashWord(fIndex - 1, true); });
@@ -2218,6 +2369,7 @@
     let qTarget = null;
     let qLocked = false;
     let qNextTimer = null;
+    let quizRoundId = 0;
 
     const qOptionsEl = document.getElementById("q-options");
     const qFeedbackEl = document.getElementById("q-feedback");
@@ -2232,6 +2384,8 @@
 
     function startQuizQuestion(autoSpeak = true) {
       clearTimeout(qNextTimer);
+      qNextTimer = null;
+      quizRoundId += 1;
       qLocked = false;
       const pool = getQuizPool();
       const targetIdx = Math.floor(Math.random() * pool.length);
@@ -2284,6 +2438,7 @@
       if (qLocked) return;
       if (item.id === qTarget.id) {
         qLocked = true;
+        const myRound = quizRoundId;
         btn.classList.add("correct");
         triggerPop(btn);
         playVictoryChime();
@@ -2294,10 +2449,28 @@
         qFeedbackEl.className = "quiz-feedback good";
         qFeedbackEl.textContent = `🎉 答啱喇！係「${qTarget.char}」！`;
         const praiseIdx = (quizCorrectCount % 3) + 1;
-        speakCantonese(`答啱喇！${qTarget.phrase}`, [`sys_correct_${praiseIdx}`, qTarget.id]);
-        qNextTimer = setTimeout(() => {
-          if (activeView === "quiz") startQuizQuestion(true);
-        }, 3100);
+        let scheduledNext = false;
+        const scheduleNextQuestion = (delayMs) => {
+          if (scheduledNext || myRound !== quizRoundId) return;
+          scheduledNext = true;
+          clearTimeout(qNextTimer);
+          qNextTimer = setTimeout(() => {
+            if (activeView === "quiz" && qLocked && myRound === quizRoundId) {
+              startQuizQuestion(true);
+            }
+          }, delayMs);
+        };
+        speakCantonese(
+          `答啱喇！${qTarget.phrase}`,
+          [`sys_correct_${praiseIdx}`, qTarget.id],
+          () => scheduleNextQuestion(800)
+        );
+        // Safety fallback in case audio playback stalls or is unavailable
+        if (!scheduledNext) {
+          qNextTimer = setTimeout(() => {
+            scheduleNextQuestion(0);
+          }, 12000);
+        }
       } else {
         btn.classList.add("wrong");
         btn.classList.remove("wobble-anim");
@@ -2480,10 +2653,11 @@
     document.getElementById("start-btn").addEventListener("click", () => {
       hasUnlockedAudio = true;
       ensureAudioCtx();
+      unlockSpeechAudio();
       loadCantoneseVoices();
       document.getElementById("welcome-overlay").classList.add("hidden");
       playVictoryChime();
-      setTimeout(() => speakCantonese("歡迎嚟到粵語認字樂園！今日想玩邊個遊戲呀？", "sys_welcome"), 280);
+      setTimeout(() => speakCantonese("歡迎嚟到粵語認字樂園！今日想玩邊個遊戲呀。", "sys_welcome"), 280);
     });
 
     // Keyboard shortcuts (Mac desktop preview)
