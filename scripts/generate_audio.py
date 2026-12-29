@@ -36,7 +36,7 @@ def build_jobs(data: dict, voice_key: str) -> list[tuple[str, str]]:
     out_dir = os.path.join("audio", voice_key)
     os.makedirs(out_dir, exist_ok=True)
     jobs: list[tuple[str, str]] = [
-        (os.path.join(out_dir, "sys_welcome.mp3"), "歡迎嚟到粵語認字樂園！今日想玩邊個遊戲呢？"),
+        (os.path.join(out_dir, "sys_welcome.mp3"), "歡迎嚟到粵語認字樂園！今日想玩邊個遊戲呀。"),
         (os.path.join(out_dir, "sys_correct_1.mp3"), "答啱喇！"),
         (os.path.join(out_dir, "sys_correct_2.mp3"), "好叻女呀！"),
         (os.path.join(out_dir, "sys_correct_3.mp3"), "啱晒喎！"),
@@ -50,7 +50,7 @@ def build_jobs(data: dict, voice_key: str) -> list[tuple[str, str]]:
         ))
     for w in data.get("words", []):
         jobs.append((os.path.join(out_dir, f"{w['id']}.mp3"), clean_tts(w["phrase"])))
-        jobs.append((os.path.join(out_dir, f"q_{w['id']}.mp3"), f"邊個係{w['char']}呢？"))
+        jobs.append((os.path.join(out_dir, f"q_{w['id']}.mp3"), f"邊個係{w['char']}呀。"))
     return jobs
 
 
