@@ -7,10 +7,10 @@ using Microsoft Neural Cantonese voices:
 """
 import argparse
 import asyncio
+import importlib.metadata
 import json
 import os
 import re
-import sys
 import edge_tts
 
 VOICES = {
@@ -57,16 +57,16 @@ async def synth_one(path: str, text: str, voice: str, rate: str, force: bool) ->
     if not force and os.path.isfile(path) and os.path.getsize(path) > 512:
         return ("skipped", None)
     last_err = None
-    for attempt in range(5):
+    for attempt in range(2):
         try:
             comm = edge_tts.Communicate(text=text, voice=voice, rate=rate)
-            await comm.save(path)
+            await asyncio.wait_for(comm.save(path), timeout=12)
             if os.path.isfile(path) and os.path.getsize(path) > 512:
                 return ("generated", None)
             last_err = "Empty audio file"
         except Exception as e:
             last_err = f"{type(e).__name__}: {e}"
-        await asyncio.sleep(1.2 * (attempt + 1))
+        await asyncio.sleep(1.0)
     return ("failed", last_err)
 
 
@@ -78,9 +78,18 @@ async def main() -> None:
     with open("data/words.json", "r", encoding="utf-8") as f:
         data = json.load(f)
 
-    status = {"voices": {}, "errors": []}
+    ver = "unknown"
+    try:
+        ver = importlib.metadata.version("edge-tts")
+    except Exception:
+        pass
+
+    status = {"edge_tts_version": ver, "voices": {}, "aborted": False, "errors": []}
+    consecutive_fails = 0
 
     for key, cfg in VOICES.items():
+        if status["aborted"]:
+            break
         jobs = build_jobs(data, key)
         gen, skip, fail = 0, 0, 0
         print(f"=== Voice: {key} ({cfg['voice']}) — {len(jobs)} clips ===", flush=True)
@@ -88,13 +97,19 @@ async def main() -> None:
             outcome, err = await synth_one(path, text, cfg["voice"], cfg["rate"], args.force)
             if outcome == "generated":
                 gen += 1
-                await asyncio.sleep(0.18)
+                consecutive_fails = 0
+                await asyncio.sleep(0.08)
             elif outcome == "skipped":
                 skip += 1
+                consecutive_fails = 0
             else:
                 fail += 1
+                consecutive_fails += 1
                 if len(status["errors"]) < 10:
                     status["errors"].append({"path": path, "error": err})
+                if consecutive_fails >= 3:
+                    status["aborted"] = True
+                    break
         status["voices"][key] = {"total": len(jobs), "generated": gen, "skipped": skip, "failed": fail}
         print(f"Result {key}: generated={gen}, skipped={skip}, failed={fail}", flush=True)
 
