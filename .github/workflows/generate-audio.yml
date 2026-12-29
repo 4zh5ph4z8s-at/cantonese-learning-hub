@@ -8,6 +8,11 @@ on:
         required: false
         default: 'false'
         type: boolean
+      only_questions:
+        description: 'Regenerate only quiz q_*.mp3 and sys_welcome.mp3'
+        required: false
+        default: 'false'
+        type: boolean
   push:
     branches: [main]
     paths:
@@ -37,6 +42,8 @@ jobs:
         run: |
           if [ "${{ github.event.inputs.force }}" = "true" ]; then
             python3 scripts/generate_audio.py --force
+          elif [ "${{ github.event.inputs.only_questions }}" = "true" ]; then
+            python3 scripts/generate_audio.py --only-questions
           else
             python3 scripts/generate_audio.py
           fi

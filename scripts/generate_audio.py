@@ -36,7 +36,7 @@ def build_jobs(data: dict, voice_key: str) -> list[tuple[str, str]]:
     out_dir = os.path.join("audio", voice_key)
     os.makedirs(out_dir, exist_ok=True)
     jobs: list[tuple[str, str]] = [
-        (os.path.join(out_dir, "sys_welcome.mp3"), "歡迎嚟到粵語認字樂園！今日想玩邊個遊戲呀？"),
+        (os.path.join(out_dir, "sys_welcome.mp3"), "歡迎嚟到粵語認字樂園！今日想玩邊個遊戲呢？"),
         (os.path.join(out_dir, "sys_correct_1.mp3"), "答啱喇！"),
         (os.path.join(out_dir, "sys_correct_2.mp3"), "好叻女呀！"),
         (os.path.join(out_dir, "sys_correct_3.mp3"), "啱晒喎！"),
@@ -50,7 +50,7 @@ def build_jobs(data: dict, voice_key: str) -> list[tuple[str, str]]:
         ))
     for w in data.get("words", []):
         jobs.append((os.path.join(out_dir, f"{w['id']}.mp3"), clean_tts(w["phrase"])))
-        jobs.append((os.path.join(out_dir, f"q_{w['id']}.mp3"), f"邊個係{w['char']}呀？"))
+        jobs.append((os.path.join(out_dir, f"q_{w['id']}.mp3"), f"邊個係{w['char']}呢？"))
     return jobs
 
 
@@ -59,7 +59,7 @@ def synth_one(job: tuple[str, str, str, str, bool]) -> tuple[str, str, str | Non
     if not force and os.path.isfile(path) and os.path.getsize(path) > 512:
         return (path, "skipped", None)
     last_err = None
-    for attempt in range(2):
+    for attempt in range(3):
         try:
             res = subprocess.run(
                 ["edge-tts", "--voice", voice, f"--rate={rate}", "--text", text, "--write-media", path],
@@ -74,7 +74,7 @@ def synth_one(job: tuple[str, str, str, str, bool]) -> tuple[str, str, str | Non
             last_err = "TimeoutExpired(15s)"
         except Exception as e:
             last_err = f"{type(e).__name__}: {e}"
-        time.sleep(0.8)
+        time.sleep(1.0 * (attempt + 1))
     if os.path.isfile(path) and os.path.getsize(path) <= 512:
         try:
             os.remove(path)
@@ -86,6 +86,7 @@ def synth_one(job: tuple[str, str, str, str, bool]) -> tuple[str, str, str | Non
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--force", action="store_true")
+    parser.add_argument("--only-questions", action="store_true", help="Force-regenerate only q_*.mp3 and sys_welcome.mp3")
     args = parser.parse_args()
 
     with open("data/words.json", "r", encoding="utf-8") as f:
@@ -100,37 +101,27 @@ def main() -> None:
     t0 = time.time()
     status = {"edge_tts_version": ver, "elapsed_sec": 0, "voices": {}, "aborted": False, "errors": []}
 
-    # Quick 1-clip probe first so if endpoint is blocked we fail in <15s
-    probe_path = os.path.join("audio", "hiumaan", "sys_test.mp3")
-    os.makedirs(os.path.dirname(probe_path), exist_ok=True)
-    _, probe_res, probe_err = synth_one((
-        probe_path,
-        VOICES["hiumaan"]["test_text"],
-        VOICES["hiumaan"]["voice"],
-        VOICES["hiumaan"]["rate"],
-        args.force,
-    ))
-    print(f"Probe result: {probe_res} err={probe_err}", flush=True)
-    if probe_res == "failed":
-        status["aborted"] = True
-        status["errors"].append({"path": probe_path, "error": probe_err})
-    else:
-        for key, cfg in VOICES.items():
-            jobs = build_jobs(data, key)
-            work = [(p, t, cfg["voice"], cfg["rate"], args.force) for p, t in jobs]
-            gen, skip, fail = 0, 0, 0
-            with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
-                for path, outcome, err in ex.map(synth_one, work):
-                    if outcome == "generated":
-                        gen += 1
-                    elif outcome == "skipped":
-                        skip += 1
-                    else:
-                        fail += 1
-                        if len(status["errors"]) < 10:
-                            status["errors"].append({"path": path, "error": err})
-            status["voices"][key] = {"total": len(jobs), "generated": gen, "skipped": skip, "failed": fail}
-            print(f"Voice {key}: generated={gen}, skipped={skip}, failed={fail}", flush=True)
+    for key, cfg in VOICES.items():
+        jobs = build_jobs(data, key)
+        work = []
+        for p, t in jobs:
+            base = os.path.basename(p)
+            is_q = base.startswith("q_") or base == "sys_welcome.mp3"
+            force_this = args.force or (args.only_questions and is_q)
+            work.append((p, t, cfg["voice"], cfg["rate"], force_this))
+        gen, skip, fail = 0, 0, 0
+        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+            for path, outcome, err in ex.map(synth_one, work):
+                if outcome == "generated":
+                    gen += 1
+                elif outcome == "skipped":
+                    skip += 1
+                else:
+                    fail += 1
+                    if len(status["errors"]) < 10:
+                        status["errors"].append({"path": path, "error": err})
+        status["voices"][key] = {"total": len(jobs), "generated": gen, "skipped": skip, "failed": fail}
+        print(f"Voice {key}: generated={gen}, skipped={skip}, failed={fail}", flush=True)
 
     status["elapsed_sec"] = round(time.time() - t0, 1)
     os.makedirs("audio", exist_ok=True)
