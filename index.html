@@ -1711,6 +1711,10 @@
 
     let speechAudio = null;
     let speechAudioUnlocked = false;
+    let activeAudioNodes = [];
+    const mp3BufferCache = new Map();
+    const mp3PendingLoads = new Map();
+
     function getSpeechAudio() {
       if (!speechAudio) {
         speechAudio = new Audio();
@@ -1733,18 +1737,158 @@
       } catch (_) {}
     }
 
+    function decodeAudioCompat(ctx, arrayBuf) {
+      return new Promise((resolve, reject) => {
+        try {
+          const ret = ctx.decodeAudioData(arrayBuf.slice(0), resolve, reject);
+          if (ret && typeof ret.then === "function") ret.then(resolve, reject);
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    function trimAudioBufferBounds(buf) {
+      const ch = buf.getChannelData(0);
+      const sr = buf.sampleRate;
+      const thresh = 0.010;
+      let first = 0;
+      while (first < ch.length && Math.abs(ch[first]) < thresh) first += 1;
+      let last = ch.length - 1;
+      while (last > first && Math.abs(ch[last]) < thresh) last -= 1;
+      if (first >= last) {
+        return { buffer: buf, startSec: 0, endSec: buf.duration, durSec: buf.duration };
+      }
+      const startSec = Math.max(0, first / sr - 0.03);
+      const endSec = Math.min(buf.duration, last / sr + 0.06);
+      return { buffer: buf, startSec, endSec, durSec: Math.max(0.05, endSec - startSec) };
+    }
+
+    function loadTrimmedAudioBuffer(url) {
+      if (!url) return Promise.reject(new Error("Empty URL"));
+      if (mp3BufferCache.has(url)) return Promise.resolve(mp3BufferCache.get(url));
+      if (mp3PendingLoads.has(url)) return mp3PendingLoads.get(url);
+
+      const ctx = ensureAudioCtx();
+      if (!ctx) return Promise.reject(new Error("No AudioContext"));
+
+      const task = fetch(url)
+        .then(resp => {
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          return resp.arrayBuffer();
+        })
+        .then(ab => decodeAudioCompat(ctx, ab))
+        .then(buf => {
+          const info = trimAudioBufferBounds(buf);
+          if (mp3BufferCache.size > 80) {
+            const oldestKey = mp3BufferCache.keys().next().value;
+            mp3BufferCache.delete(oldestKey);
+          }
+          mp3BufferCache.set(url, info);
+          mp3PendingLoads.delete(url);
+          return info;
+        })
+        .catch(err => {
+          mp3PendingLoads.delete(url);
+          throw err;
+        });
+
+      mp3PendingLoads.set(url, task);
+      return task;
+    }
+
+    function preloadMp3Clip(clipRef) {
+      if (!preferMp3 || !clipRef || !location.protocol.startsWith("http")) return;
+      const url = resolveMp3Url(clipRef);
+      if (url && !mp3BufferCache.has(url) && !mp3PendingLoads.has(url)) {
+        loadTrimmedAudioBuffer(url).catch(() => {});
+      }
+    }
+
     function stopAllSpeech() {
       speechSessionId += 1;
       try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (_) {}
+      if (activeAudioNodes.length) {
+        activeAudioNodes.forEach(node => {
+          try { node.onended = null; node.stop(0); } catch (_) {}
+          try { node.disconnect(); } catch (_) {}
+        });
+        activeAudioNodes = [];
+      }
       if (fallbackAudio) {
         try {
           fallbackAudio.onended = null;
           fallbackAudio.onerror = null;
+          fallbackAudio.ontimeupdate = null;
+          fallbackAudio.onloadedmetadata = null;
           fallbackAudio.pause();
           fallbackAudio.currentTime = 0;
         } catch (_) {}
         fallbackAudio = null;
       }
+    }
+
+    function playMp3ViaElement(list, text, mySession, finishOnce) {
+      const rate = Math.min(1.25, Math.max(0.75, speechRate / 0.82));
+      const playStep = idx => {
+        if (mySession !== speechSessionId) return;
+        if (idx >= list.length) {
+          finishOnce();
+          return;
+        }
+        try {
+          const url = list[idx];
+          const trim = mp3BufferCache.get(url);
+          const a = getSpeechAudio();
+          a.onended = null;
+          a.onerror = null;
+          a.ontimeupdate = null;
+          a.onloadedmetadata = null;
+          try { a.pause(); } catch (_) {}
+          let stepAdvanced = false;
+          const advanceStep = () => {
+            if (stepAdvanced || mySession !== speechSessionId) return;
+            stepAdvanced = true;
+            a.ontimeupdate = null;
+            a.onended = null;
+            try { a.pause(); } catch (_) {}
+            if (idx + 1 < list.length) {
+              playStep(idx + 1);
+            } else {
+              finishOnce();
+            }
+          };
+          a.src = url;
+          a.playbackRate = rate;
+          a.preservesPitch = true;
+          fallbackAudio = a;
+          if (trim) {
+            a.onloadedmetadata = () => {
+              if (mySession === speechSessionId && trim.startSec > 0.02) {
+                try { a.currentTime = trim.startSec; } catch (_) {}
+              }
+            };
+            a.ontimeupdate = () => {
+              if (mySession === speechSessionId && a.currentTime >= trim.endSec) {
+                advanceStep();
+              }
+            };
+          }
+          a.onended = advanceStep;
+          a.onerror = () => {
+            if (mySession === speechSessionId) speakCantoneseTTS(text, mySession, finishOnce);
+          };
+          const p = a.play();
+          if (p && typeof p.then === "function") {
+            p.then(() => { speechAudioUnlocked = true; }).catch(() => {
+              if (mySession === speechSessionId) speakCantoneseTTS(text, mySession, finishOnce);
+            });
+          }
+        } catch (_) {
+          if (mySession === speechSessionId) speakCantoneseTTS(text, mySession, finishOnce);
+        }
+      };
+      playStep(0);
     }
 
     function speakCantonese(text, mp3ClipOrList = null, onComplete = null) {
@@ -1762,45 +1906,56 @@
           .map(resolveMp3Url)
           .filter(Boolean);
         if (list.length > 0) {
-          const playStep = idx => {
-            if (mySession !== speechSessionId) return;
-            if (idx >= list.length) {
-              finishOnce();
-              return;
-            }
-            try {
-              const a = getSpeechAudio();
-              a.onended = null;
-              a.onerror = null;
-              try { a.pause(); } catch (_) {}
-              a.src = list[idx];
-              // Pre-recorded MP3s are already paced gently (-10%), so 0.82x slider = 1.0x crisp natural speed
-              a.playbackRate = Math.min(1.25, Math.max(0.75, speechRate / 0.82));
-              fallbackAudio = a;
-              a.onended = () => {
+          const rate = Math.min(1.25, Math.max(0.75, speechRate / 0.82));
+          const ctx = ensureAudioCtx();
+          // Use Web Audio API for sample-accurate gapless silence-trimmed playback at default speed (no pitch shift)
+          if (ctx && Math.abs(rate - 1.0) < 0.04) {
+            Promise.all(list.map(loadTrimmedAudioBuffer))
+              .then(async items => {
                 if (mySession !== speechSessionId) return;
-                if (idx + 1 < list.length) {
-                  setTimeout(() => {
-                    if (mySession === speechSessionId) playStep(idx + 1);
-                  }, 160);
+                if (ctx.state === "suspended") {
+                  try { await ctx.resume(); } catch (_) {}
+                }
+                if (mySession !== speechSessionId) return;
+                if (ctx.state !== "running") {
+                  playMp3ViaElement(list, text, mySession, finishOnce);
+                  return;
+                }
+                let when = ctx.currentTime + 0.02;
+                const nodes = [];
+                items.forEach((info, i) => {
+                  const src = ctx.createBufferSource();
+                  src.buffer = info.buffer;
+                  src.playbackRate.value = rate;
+                  src.connect(ctx.destination);
+                  src.start(when, info.startSec, info.durSec);
+                  nodes.push(src);
+                  // Natural crisp 0.12s pause between trimmed clips (down from ~1.9s raw silence + decode gap)
+                  when += (info.durSec / rate) + (i < items.length - 1 ? 0.12 : 0);
+                });
+                activeAudioNodes = nodes;
+                const lastNode = nodes[nodes.length - 1];
+                if (lastNode) {
+                  lastNode.onended = () => {
+                    if (mySession === speechSessionId) {
+                      activeAudioNodes = [];
+                      finishOnce();
+                    }
+                  };
                 } else {
                   finishOnce();
                 }
-              };
-              a.onerror = () => {
-                if (mySession === speechSessionId) speakCantoneseTTS(text, mySession, finishOnce);
-              };
-              const p = a.play();
-              if (p && typeof p.then === "function") {
-                p.then(() => { speechAudioUnlocked = true; }).catch(() => {
-                  if (mySession === speechSessionId) speakCantoneseTTS(text, mySession, finishOnce);
-                });
-              }
-            } catch (_) {
-              if (mySession === speechSessionId) speakCantoneseTTS(text, mySession, finishOnce);
-            }
-          };
-          playStep(0);
+              })
+              .catch(() => {
+                if (mySession === speechSessionId) {
+                  playMp3ViaElement(list, text, mySession, finishOnce);
+                }
+              });
+            return;
+          }
+          // Custom speed: use pitch-preserving HTMLAudioElement (still trimmed if cached)
+          list.forEach(u => { if (!mp3BufferCache.has(u)) loadTrimmedAudioBuffer(u).catch(() => {}); });
+          playMp3ViaElement(list, text, mySession, finishOnce);
           return;
         }
       }
@@ -2426,6 +2581,12 @@
       });
 
       if (autoSpeak && hasUnlockedAudio) speakQuizPrompt();
+      // Preload target word & next praise clip in background so answer playback has zero fetch lag
+      if (hasUnlockedAudio && qTarget) {
+        const nextPraiseIdx = ((quizCorrectCount + 1) % 3) + 1;
+        preloadMp3Clip(`sys_correct_${nextPraiseIdx}`);
+        preloadMp3Clip(qTarget.id);
+      }
     }
 
     function speakQuizPrompt() {
@@ -2463,7 +2624,7 @@
         speakCantonese(
           `答啱喇！${qTarget.phrase}`,
           [`sys_correct_${praiseIdx}`, qTarget.id],
-          () => scheduleNextQuestion(800)
+          () => scheduleNextQuestion(550)
         );
         // Safety fallback in case audio playback stalls or is unavailable
         if (!scheduledNext) {
