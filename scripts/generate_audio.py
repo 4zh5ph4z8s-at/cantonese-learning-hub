@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
 """
-Batch-generate Hong Kong Cantonese MP3 audio files from data/words.json
-using Microsoft Neural Cantonese voices:
+Reliable, hard-timeout batch generator for Hong Kong Cantonese MP3s
+using Microsoft Neural Cantonese voices via edge-tts CLI:
   - hiumaan: zh-HK-HiuMaanNeural (曉曼，溫柔老師女聲 — 預設)
   - hiugaai: zh-HK-HiuGaaiNeural (曉佳，清脆活潑女聲)
 """
 import argparse
-import asyncio
+import concurrent.futures
 import importlib.metadata
 import json
 import os
 import re
-import edge_tts
+import subprocess
+import time
 
 VOICES = {
     "hiumaan": {
@@ -53,24 +54,36 @@ def build_jobs(data: dict, voice_key: str) -> list[tuple[str, str]]:
     return jobs
 
 
-async def synth_one(path: str, text: str, voice: str, rate: str, force: bool) -> tuple[str, str | None]:
+def synth_one(job: tuple[str, str, str, str, bool]) -> tuple[str, str, str | None]:
+    path, text, voice, rate, force = job
     if not force and os.path.isfile(path) and os.path.getsize(path) > 512:
-        return ("skipped", None)
+        return (path, "skipped", None)
     last_err = None
     for attempt in range(2):
         try:
-            comm = edge_tts.Communicate(text=text, voice=voice, rate=rate)
-            await asyncio.wait_for(comm.save(path), timeout=12)
-            if os.path.isfile(path) and os.path.getsize(path) > 512:
-                return ("generated", None)
-            last_err = "Empty audio file"
+            res = subprocess.run(
+                ["edge-tts", "--voice", voice, f"--rate={rate}", "--text", text, "--write-media", path],
+                capture_output=True,
+                text=True,
+                timeout=15,
+            )
+            if res.returncode == 0 and os.path.isfile(path) and os.path.getsize(path) > 512:
+                return (path, "generated", None)
+            last_err = (res.stderr or res.stdout or f"exit {res.returncode}").strip()[-300:]
+        except subprocess.TimeoutExpired:
+            last_err = "TimeoutExpired(15s)"
         except Exception as e:
             last_err = f"{type(e).__name__}: {e}"
-        await asyncio.sleep(1.0)
-    return ("failed", last_err)
+        time.sleep(0.8)
+    if os.path.isfile(path) and os.path.getsize(path) <= 512:
+        try:
+            os.remove(path)
+        except OSError:
+            pass
+    return (path, "failed", last_err)
 
 
-async def main() -> None:
+def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--force", action="store_true")
     args = parser.parse_args()
@@ -84,42 +97,48 @@ async def main() -> None:
     except Exception:
         pass
 
-    status = {"edge_tts_version": ver, "voices": {}, "aborted": False, "errors": []}
-    consecutive_fails = 0
+    t0 = time.time()
+    status = {"edge_tts_version": ver, "elapsed_sec": 0, "voices": {}, "aborted": False, "errors": []}
 
-    for key, cfg in VOICES.items():
-        if status["aborted"]:
-            break
-        jobs = build_jobs(data, key)
-        gen, skip, fail = 0, 0, 0
-        print(f"=== Voice: {key} ({cfg['voice']}) — {len(jobs)} clips ===", flush=True)
-        for path, text in jobs:
-            outcome, err = await synth_one(path, text, cfg["voice"], cfg["rate"], args.force)
-            if outcome == "generated":
-                gen += 1
-                consecutive_fails = 0
-                await asyncio.sleep(0.08)
-            elif outcome == "skipped":
-                skip += 1
-                consecutive_fails = 0
-            else:
-                fail += 1
-                consecutive_fails += 1
-                if len(status["errors"]) < 10:
-                    status["errors"].append({"path": path, "error": err})
-                if consecutive_fails >= 3:
-                    status["aborted"] = True
-                    break
-        status["voices"][key] = {"total": len(jobs), "generated": gen, "skipped": skip, "failed": fail}
-        print(f"Result {key}: generated={gen}, skipped={skip}, failed={fail}", flush=True)
+    # Quick 1-clip probe first so if endpoint is blocked we fail in <15s
+    probe_path = os.path.join("audio", "hiumaan", "sys_test.mp3")
+    os.makedirs(os.path.dirname(probe_path), exist_ok=True)
+    _, probe_res, probe_err = synth_one((
+        probe_path,
+        VOICES["hiumaan"]["test_text"],
+        VOICES["hiumaan"]["voice"],
+        VOICES["hiumaan"]["rate"],
+        args.force,
+    ))
+    print(f"Probe result: {probe_res} err={probe_err}", flush=True)
+    if probe_res == "failed":
+        status["aborted"] = True
+        status["errors"].append({"path": probe_path, "error": probe_err})
+    else:
+        for key, cfg in VOICES.items():
+            jobs = build_jobs(data, key)
+            work = [(p, t, cfg["voice"], cfg["rate"], args.force) for p, t in jobs]
+            gen, skip, fail = 0, 0, 0
+            with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+                for path, outcome, err in ex.map(synth_one, work):
+                    if outcome == "generated":
+                        gen += 1
+                    elif outcome == "skipped":
+                        skip += 1
+                    else:
+                        fail += 1
+                        if len(status["errors"]) < 10:
+                            status["errors"].append({"path": path, "error": err})
+            status["voices"][key] = {"total": len(jobs), "generated": gen, "skipped": skip, "failed": fail}
+            print(f"Voice {key}: generated={gen}, skipped={skip}, failed={fail}", flush=True)
 
+    status["elapsed_sec"] = round(time.time() - t0, 1)
     os.makedirs("audio", exist_ok=True)
     with open("audio/status.json", "w", encoding="utf-8") as f:
         json.dump(status, f, ensure_ascii=False, indent=2)
         f.write("\n")
-
-    print("Status summary:", json.dumps(status, ensure_ascii=False), flush=True)
+    print("Done:", json.dumps(status, ensure_ascii=False), flush=True)
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    main()
