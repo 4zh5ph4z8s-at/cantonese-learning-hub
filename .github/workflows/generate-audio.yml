@@ -29,8 +29,8 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Install edge-tts
-        run: pip install --quiet edge-tts
+      - name: Install latest edge-tts
+        run: pip install --quiet --upgrade edge-tts
 
       - name: Generate HiuMaan & HiuGaai Cantonese MP3s
         run: |
@@ -40,7 +40,7 @@ jobs:
             python3 scripts/generate_audio.py
           fi
 
-      - name: Commit newly generated MP3 files
+      - name: Commit generated MP3s and status
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
