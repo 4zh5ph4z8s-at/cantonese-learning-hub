@@ -322,7 +322,7 @@
     }
     .view.active { display: flex; }
 
-    /* ================= HUB VIEW (上 2 下 3) ================= */
+    /* ================= HUB VIEW (6 格 2×3) ================= */
     .hub-wrap {
       flex: 1;
       min-height: 0;
@@ -333,7 +333,7 @@
       width: 100%;
       max-width: 820px;
       margin: 0 auto;
-      gap: clamp(8px, 1.8vh, 18px);
+      gap: clamp(8px, 1.5vh, 16px);
       padding: 2px 0;
     }
     .hub-greeting {
@@ -341,43 +341,43 @@
       background: rgba(255, 255, 255, 0.88);
       border: 2px solid var(--line);
       border-radius: 22px;
-      padding: clamp(8px, 1.4vh, 12px) 18px;
+      padding: clamp(7px, 1.2vh, 11px) 16px;
       box-shadow: var(--shadow-sm);
       width: 100%;
       flex-shrink: 0;
     }
     .hub-greeting-title {
-      font-size: clamp(18px, 3vw, 26px);
+      font-size: clamp(17px, 2.8vw, 24px);
       font-weight: 900;
-      margin: 0 0 3px 0;
+      margin: 0 0 2px 0;
     }
     .hub-greeting-sub {
-      font-size: clamp(12.5px, 1.9vw, 15px);
+      font-size: clamp(12px, 1.8vw, 14.5px);
       color: var(--ink-soft);
       font-weight: 700;
       margin: 0;
     }
     .hub-grid {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      grid-template-rows: 1.15fr 1fr;
-      gap: clamp(10px, 2vw, 18px);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(3, minmax(0, 1fr));
+      gap: clamp(9px, 1.6vh, 16px);
       width: 100%;
       flex: 1;
       min-height: 0;
-      max-height: 540px;
+      max-height: 680px;
     }
     .hub-card {
       background: var(--card);
       border: 3px solid var(--line);
-      border-radius: 28px;
-      padding: clamp(10px, 2vh, 22px) clamp(8px, 1.8vw, 18px);
+      border-radius: 26px;
+      padding: clamp(8px, 1.5vh, 18px) clamp(8px, 1.6vw, 16px);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      gap: clamp(5px, 1vh, 10px);
+      gap: clamp(4px, 0.8vh, 8px);
       cursor: pointer;
       box-shadow: var(--shadow-md);
       transition: transform 0.14s ease, box-shadow 0.14s ease;
@@ -387,46 +387,34 @@
       min-height: 0;
     }
     .hub-card:active { transform: scale(0.95); }
-    .hub-card.hub-top { grid-column: span 3; }
-    .hub-card.hub-bot { grid-column: span 2; }
-    /* Top 2 (Input: Amber / Honey) */
+    /* Row 1 (Input: Amber / Honey) */
     .hub-card.c-picto { border-color: #FCD34D; background: linear-gradient(160deg, #FFFDF7 0%, #FEF3C7 100%); }
     .hub-card.c-flash { border-color: #F3D19C; background: linear-gradient(160deg, #FFFDF8 0%, #FDEFD8 100%); }
-    /* Bottom 3 (Games: Sky / Coral / Plum) */
+    /* Row 2 (Match/Quiz: Sky / Coral) */
     .hub-card.c-quiz { border-color: #BBD9F5; background: linear-gradient(160deg, #FAFDFF 0%, #E8F3FC 100%); }
     .hub-card.c-match { border-color: #F5C3B5; background: linear-gradient(160deg, #FFFBF9 0%, #FDECE6 100%); }
+    /* Row 3 (Compounds/Scenarios: Plum / Warm Peach-Berry) */
     .hub-card.c-train { border-color: #D9CCF0; background: linear-gradient(160deg, #FCFAFF 0%, #F1ECF8 100%); }
+    .hub-card.c-feed { border-color: #F3B6C8; background: linear-gradient(160deg, #FFFBFD 0%, #FCE8EF 100%); }
     .hub-emoji {
-      font-size: clamp(40px, 7vw, 64px);
+      font-size: clamp(36px, 6.2vh, 58px);
       line-height: 1.05;
       filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.08));
     }
-    .hub-card.hub-bot .hub-emoji {
-      font-size: clamp(38px, 6.8vw, 56px);
-    }
     .hub-card-title {
-      font-size: clamp(18px, 2.8vw, 25px);
+      font-size: clamp(16.5px, 2.5vw, 23px);
       font-weight: 900;
       color: var(--ink);
       margin: 0;
       white-space: nowrap;
     }
-    .hub-card.hub-bot .hub-card-title {
-      font-size: clamp(15px, 2.4vw, 22px);
-    }
-    .hub-card-desc {
-      font-size: clamp(11.5px, 1.7vw, 14px);
-      font-weight: 700;
-      color: var(--ink-soft);
-      margin: 0;
-    }
     .hub-badge {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 4px 11px;
+      padding: 3px 10px;
       border-radius: 999px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 800;
       background: rgba(255, 255, 255, 0.9);
       color: var(--ink);
@@ -1961,6 +1949,371 @@
     .tip-box { font-size: 13px; line-height: 1.55; color: var(--ink-soft); margin: 0; }
     .tip-box strong { color: var(--ink); }
 
+    /* ================= VIEW 8: MAGIC FEED / SCENARIO HELPER (魔法餵食) ================= */
+    .feed-wrap {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      gap: clamp(6px, 1.1vh, 11px);
+    }
+    .feed-themes {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-shrink: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding: 1px 2px;
+    }
+    .feed-themes::-webkit-scrollbar { display: none; }
+    .feed-theme-btn {
+      flex-shrink: 0;
+      border: 2px solid var(--line);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ink-soft);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+    }
+    .feed-theme-btn:active { transform: scale(0.95); }
+    .feed-theme-btn.active {
+      background: linear-gradient(135deg, #FCE8EF 0%, #FAD6E2 100%);
+      border-color: #E88AA6;
+      color: #8F2D4E;
+      box-shadow: 0 3px 10px rgba(232, 138, 166, 0.22);
+    }
+    .feed-stage {
+      flex: 1;
+      min-height: 0;
+      background: var(--card);
+      border: 3px solid #F3C6D4;
+      border-radius: 28px;
+      padding: clamp(10px, 1.6vh, 18px) clamp(10px, 2vw, 18px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: clamp(8px, 1.2vh, 14px);
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+    .feed-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-shrink: 0;
+      flex-wrap: nowrap;
+    }
+    .feed-prog-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #FCE8EF;
+      color: #9D2F53;
+      border: 1.5px solid #F3B6C8;
+      font-size: 12.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .feed-top-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .feed-hero-zone {
+      flex: 1.05;
+      min-height: 0;
+      background: linear-gradient(180deg, #FFF7FA 0%, #FFFDF8 100%);
+      border: 2px solid #F6D5DF;
+      border-radius: 22px;
+      padding: clamp(8px, 1.3vh, 16px) clamp(10px, 2vw, 18px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(6px, 1vh, 10px);
+      position: relative;
+      overflow: hidden;
+    }
+    .feed-hero-head {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      position: relative;
+    }
+    .feed-hero-avatar {
+      font-size: clamp(50px, 9.5vh, 80px);
+      line-height: 1;
+      filter: drop-shadow(0 6px 10px rgba(157, 47, 83, 0.14));
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+    }
+    .feed-hero-avatar.hero-happy {
+      animation: feedHeroJump 0.65s ease;
+    }
+    .feed-hero-avatar.hero-silly {
+      animation: feedHeroTilt 0.48s ease;
+    }
+    @keyframes feedHeroJump {
+      0%, 100% { transform: scale(1) translateY(0); }
+      35% { transform: scale(1.22) translateY(-10px) rotate(-6deg); }
+      65% { transform: scale(1.14) translateY(-5px) rotate(6deg); }
+    }
+    @keyframes feedHeroTilt {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-13deg) scale(1.04); }
+      65% { transform: rotate(11deg) scale(1.04); }
+    }
+    .feed-hero-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .feed-hero-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 11px;
+      border-radius: 999px;
+      background: #FFF;
+      border: 1.5px solid #F3B6C8;
+      color: #8F2D4E;
+      font-size: 13px;
+      font-weight: 900;
+      box-shadow: 0 2px 6px rgba(143, 45, 78, 0.08);
+    }
+    .feed-replay-btn {
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #F59E0B 0%, #E07A5F 100%);
+      color: #FFF;
+      padding: 7px 14px;
+      font-size: 13.5px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(224, 122, 95, 0.28);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: transform 0.12s ease;
+    }
+    .feed-replay-btn:active { transform: scale(0.94); }
+    .feed-bubble {
+      width: 100%;
+      max-width: 580px;
+      background: #FFF;
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      padding: clamp(7px, 1.1vh, 11px) 14px;
+      text-align: center;
+      font-size: clamp(14.5px, 2.4vw, 19px);
+      line-height: 1.38;
+      font-weight: 800;
+      color: var(--ink);
+      box-shadow: 0 3px 10px rgba(58, 48, 42, 0.05);
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .feed-bubble.is-wrong {
+      background: #FFF5EE;
+      border-color: #F4B99B;
+      color: #A44522;
+    }
+    .feed-bubble.is-win {
+      background: #FEF9E7;
+      border-color: #F5C249;
+      color: #8A5404;
+    }
+    .feed-options {
+      display: grid;
+      gap: clamp(10px, 2vw, 16px);
+      width: 100%;
+      flex: 1.15;
+      min-height: 0;
+    }
+    .feed-options.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .feed-options.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .feed-opt {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFFBF6 100%);
+      border: 3px solid var(--line);
+      border-radius: 24px;
+      padding: clamp(8px, 1.3vh, 14px) 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(4px, 0.8vh, 8px);
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+      min-width: 0;
+      min-height: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .feed-opt:active { transform: scale(0.95); }
+    .feed-opt.wrong-flash {
+      border-color: #F4B99B;
+      background: #FFF6F0;
+      animation: feedCardWobble 0.48s ease;
+    }
+    .feed-opt.is-fly-win {
+      border-color: #F59E0B;
+      background: linear-gradient(160deg, #FFFDF2 0%, #FEF3C7 100%);
+      box-shadow: 0 10px 24px rgba(245, 158, 11, 0.34);
+      animation: feedFlyUp 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      z-index: 4;
+    }
+    .feed-opt.is-dimmed {
+      opacity: 0.42;
+      transform: scale(0.96);
+    }
+    @keyframes feedCardWobble {
+      0%, 100% { transform: translateX(0); }
+      22% { transform: translateX(-8px) rotate(-3deg); }
+      48% { transform: translateX(8px) rotate(3deg); }
+      74% { transform: translateX(-5px) rotate(-1.5deg); }
+    }
+    @keyframes feedFlyUp {
+      0% { transform: translateY(0) scale(1); }
+      45% { transform: translateY(-24px) scale(1.1); }
+      100% { transform: translateY(-10px) scale(1.04); }
+    }
+    .feed-opt-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: clamp(56px, 11vh, 96px);
+      height: clamp(56px, 11vh, 96px);
+      flex-shrink: 0;
+    }
+    .feed-opt-visual svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .feed-opt-emoji {
+      font-size: clamp(44px, 8.5vh, 72px);
+      line-height: 1;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.08));
+    }
+    .feed-opt-char {
+      font-family: var(--font-hanzi);
+      font-size: clamp(30px, 5.2vh, 48px);
+      font-weight: 700;
+      color: var(--wood);
+      line-height: 1.05;
+    }
+    .feed-opt-char.two-char {
+      font-size: clamp(24px, 4.2vh, 38px);
+    }
+    .feed-options.cols-3 .feed-opt-visual {
+      width: clamp(48px, 9vh, 80px);
+      height: clamp(48px, 9vh, 80px);
+    }
+    .feed-options.cols-3 .feed-opt-emoji {
+      font-size: clamp(38px, 7vh, 60px);
+    }
+    .feed-options.cols-3 .feed-opt-char {
+      font-size: clamp(26px, 4.4vh, 42px);
+    }
+    .feed-options.cols-3 .feed-opt-char.two-char {
+      font-size: clamp(20px, 3.5vh, 32px);
+    }
+    .feed-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+      min-height: 36px;
+    }
+    .feed-foot-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+    .feed-hint {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .feed-next-btn {
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #F59E0B 0%, #E07A5F 100%);
+      color: #FFF;
+      padding: 7px 16px;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(224, 122, 95, 0.28);
+      display: none;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .feed-next-btn.show { display: inline-flex; }
+    .feed-next-btn:active { transform: scale(0.95); }
+    .feed-done-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 250, 246, 0.96);
+      backdrop-filter: blur(4px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      gap: 12px;
+      z-index: 10;
+    }
+    .feed-done-overlay.show { display: flex; }
+    .feed-done-emoji { font-size: 68px; line-height: 1; }
+    .feed-done-title { font-size: clamp(22px, 4.5vw, 30px); font-weight: 900; color: var(--ink); margin: 0; }
+    .feed-done-sub { font-size: 15px; font-weight: 700; color: var(--ink-soft); margin: 0; max-width: 340px; line-height: 1.5; }
+    .feed-done-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 4px; }
+    .feed-done-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 11px 20px;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .feed-done-btn.primary {
+      background: linear-gradient(135deg, #F59E0B 0%, #E07A5F 100%);
+      color: #FFF;
+      box-shadow: 0 4px 12px rgba(224, 122, 95, 0.28);
+    }
+    .feed-done-btn.secondary {
+      background: #FFF;
+      color: var(--ink);
+      border: 2px solid var(--line);
+    }
+
     @media (max-width: 600px) {
       .brand { gap: 5px; }
       .brand-text { font-size: 15px; }
@@ -1975,19 +2328,15 @@
       .nav-arrow { width: 38px; height: 64px; border-radius: 18px; }
       .card { border-radius: 26px; padding: 10px 12px; }
       .phrase-area { padding: 0 36px; }
-      .hub-wrap { gap: 8px; }
-      .hub-greeting { padding: 9px 14px; border-radius: 20px; }
-      .hub-greeting-title { font-size: 17px; }
-      .hub-greeting-sub { font-size: 12px; }
-      .hub-grid { max-height: none; gap: 9px; grid-template-rows: 1.12fr 1fr; }
-      .hub-card { border-radius: 24px; padding: 10px 8px; gap: 5px; }
-      .hub-card.hub-bot { padding: 10px 5px; gap: 6px; border-radius: 22px; }
-      .hub-card.hub-bot .hub-emoji { font-size: clamp(36px, 10vw, 48px); }
-      .hub-card.hub-bot .hub-card-title { font-size: clamp(14.5px, 3.9vw, 17px); }
-      .hub-card.hub-bot .hub-badge { font-size: 10.5px; padding: 2px 7px; }
-      .hub-card.hub-top .hub-emoji { font-size: clamp(42px, 11vw, 54px); }
-      .hub-card.hub-top .hub-card-title { font-size: clamp(16.5px, 4.4vw, 20px); }
-      .hub-card.hub-top .hub-card-desc { font-size: 11.5px; }
+      .hub-wrap { gap: 7px; }
+      .hub-greeting { padding: 7px 12px; border-radius: 18px; }
+      .hub-greeting-title { font-size: 16.5px; }
+      .hub-greeting-sub { font-size: 11.5px; }
+      .hub-grid { max-height: none; gap: 9px; }
+      .hub-card { border-radius: 22px; padding: 8px 6px; gap: 4px; }
+      .hub-emoji { font-size: clamp(34px, 9.2vw, 48px); }
+      .hub-card-title { font-size: clamp(15.5px, 4.2vw, 19px); }
+      .hub-badge { font-size: 11px; padding: 2px 8px; }
       .quiz-stage { border-radius: 26px; padding: 14px 10px; }
       .quiz-options.cols-3 { grid-template-columns: repeat(3, 1fr); gap: 8px; }
       .quiz-opt { border-radius: 22px; padding: 8px 6px; }
@@ -2006,18 +2355,48 @@
       .train-stage { border-radius: 24px; padding: 8px 10px; gap: 6px; }
       .train-dest-banner { padding: 5px 10px; gap: 8px; }
       .train-track-zone { min-height: 104px; padding: 8px 6px 16px 6px; }
+      .feed-themes { justify-content: flex-start; }
+      .feed-theme-btn { padding: 5px 10px; font-size: 12px; }
+      .feed-stage { border-radius: 24px; padding: 9px 10px; gap: 8px; }
+      .feed-prog-pill { font-size: 11.5px; padding: 4px 9px; }
+      .feed-hero-zone { border-radius: 18px; padding: 8px 10px; gap: 6px; }
+      .feed-hero-avatar { font-size: clamp(46px, 12vw, 62px); }
+      .feed-replay-btn { padding: 6px 12px; font-size: 12.5px; }
+      .feed-bubble { font-size: 14px; padding: 7px 10px; border-radius: 15px; }
+      .feed-options { gap: 8px; }
+      .feed-opt { border-radius: 20px; padding: 7px 5px; gap: 4px; }
+      .feed-hint { font-size: 12px; }
     }
     @media (max-height: 700px) {
       .visual-stage { max-height: 210px; min-height: 140px; }
-      .hub-greeting { padding: 7px 12px; }
-      .hub-greeting-title { font-size: 16px; margin-bottom: 2px; }
-      .hub-greeting-sub { font-size: 11.5px; }
-      .hub-card { padding: 8px 6px; gap: 4px; }
-      .hub-card.hub-top .hub-card-desc { display: none; }
-      .hub-emoji { font-size: 36px; }
+      .hub-wrap { gap: 6px; }
+      .hub-greeting { padding: 6px 12px; border-radius: 16px; }
+      .hub-greeting-title { font-size: 15.5px; margin-bottom: 1px; }
+      .hub-greeting-sub { font-size: 11px; }
+      .hub-grid { gap: 7px; }
+      .hub-card { padding: 6px 6px; gap: 3px; border-radius: 20px; }
+      .hub-emoji { font-size: 32px; }
+      .hub-card-title { font-size: 15px; }
+      .hub-badge { font-size: 10.5px; padding: 2px 7px; }
       .train-dest-emoji { font-size: 28px; }
       .train-track-zone { min-height: 96px; }
       .train-car { height: 72px; }
+      .feed-wrap { gap: 5px; }
+      .feed-stage { padding: 7px 9px; gap: 6px; }
+      .feed-hero-zone { padding: 6px 9px; gap: 5px; }
+      .feed-hero-avatar { font-size: 42px; }
+      .feed-hero-name { font-size: 11.5px; padding: 2px 9px; }
+      .feed-replay-btn { padding: 5px 10px; font-size: 12px; }
+      .feed-bubble { font-size: 13px; padding: 5px 9px; line-height: 1.32; }
+      .feed-opt-visual { width: 52px; height: 52px; }
+      .feed-opt-emoji { font-size: 38px; }
+      .feed-opt-char { font-size: 27px; }
+      .feed-opt-char.two-char { font-size: 22px; }
+      .feed-options.cols-3 .feed-opt-visual { width: 44px; height: 44px; }
+      .feed-options.cols-3 .feed-opt-emoji { font-size: 34px; }
+      .feed-options.cols-3 .feed-opt-char { font-size: 23px; }
+      .feed-options.cols-3 .feed-opt-char.two-char { font-size: 18px; }
+      .feed-foot { min-height: 32px; }
     }
   </style>
 </head>
@@ -2027,7 +2406,7 @@
   <div id="welcome-overlay">
     <div class="welcome-badge" style="background:#EDE9FE;color:#6D28D9;border-color:#C4B5FD;">🧪 BETA 測試版・獨立進度（唔會影響正式版）</div>
     <h1 class="welcome-title">粵語認字樂園</h1>
-    <p class="welcome-sub">象形字變變變 × 點讀認字卡 × 聽聲搵字 × 搵朋友<br />一齊儲星星換貼紙！</p>
+    <p class="welcome-sub">象形字變變變 × 點讀認字卡 × 聽聲搵字 × 搵朋友 × 詞語火車 × 魔法餵食<br />一齊儲星星換貼紙！</p>
     <div class="welcome-preview-row">
       <div class="welcome-chip">魚</div>
       <div class="welcome-chip">貓</div>
@@ -2053,7 +2432,7 @@
     </div>
   </header>
 
-  <!-- ==================== VIEW 1: HUB (上 2 下 3) ==================== -->
+  <!-- ==================== VIEW 1: HUB (6 格 2×3) ==================== -->
   <section id="view-hub" class="view active">
     <div class="hub-wrap">
       <div class="hub-greeting">
@@ -2061,34 +2440,38 @@
         <p class="hub-greeting-sub" id="hub-progress-line">共有 48 個繁體字等你解鎖，每儲夠 5 粒星就送一張新貼紙！</p>
       </div>
       <div class="hub-grid">
-        <!-- 上排 2 大格：學字輸入（暖黃／蜜糖色系） -->
-        <button class="hub-card hub-top c-picto" data-nav="picto">
+        <!-- 第 1 列：學字輸入（暖黃／蜜糖色系） -->
+        <button class="hub-card c-picto" data-nav="picto">
           <div class="hub-emoji">🖌️</div>
           <h3 class="hub-card-title">象形字變變變</h3>
-          <p class="hub-card-desc">拉滑桿睇圖畫變中文字</p>
           <span class="hub-badge" id="hub-picto-badge">⭐ 0 / 24 字</span>
         </button>
-        <button class="hub-card hub-top c-flash" data-nav="flash">
+        <button class="hub-card c-flash" data-nav="flash">
           <div class="hub-emoji">🃏</div>
           <h3 class="hub-card-title">點讀認字卡</h3>
-          <p class="hub-card-desc">48 字即撳即讀廣東話</p>
           <span class="hub-badge" id="hub-flash-badge">已認識 0 / 48 字</span>
         </button>
-        <!-- 下排 3 格：遊戲輸出（天藍／珊瑚／紫梅色系，短標題無副標題） -->
-        <button class="hub-card hub-bot c-quiz" data-nav="quiz">
+        <!-- 第 2 列：認字配對（天藍／珊瑚色系） -->
+        <button class="hub-card c-quiz" data-nav="quiz">
           <div class="hub-emoji">🎯</div>
           <h3 class="hub-card-title">聽聲搵字</h3>
           <span class="hub-badge" id="hub-quiz-badge">答啱 0 題</span>
         </button>
-        <button class="hub-card hub-bot c-match" data-nav="match">
+        <button class="hub-card c-match" data-nav="match">
           <div class="hub-emoji">🧩</div>
           <h3 class="hub-card-title">搵朋友</h3>
           <span class="hub-badge" id="hub-match-badge">玩咗 0 局</span>
         </button>
-        <button class="hub-card hub-bot c-train" id="hub-train-btn" data-nav="train">
+        <!-- 第 3 列：組詞情境（紫梅／暖桃莓色系） -->
+        <button class="hub-card c-train" id="hub-train-btn" data-nav="train">
           <div class="hub-emoji">🚂</div>
           <h3 class="hub-card-title">詞語火車</h3>
-          <span class="hub-badge" id="hub-train-badge">下一站</span>
+          <span class="hub-badge" id="hub-train-badge">已砌 0 / 18</span>
+        </button>
+        <button class="hub-card c-feed" id="hub-feed-btn" data-nav="feed">
+          <div class="hub-emoji">🍽️</div>
+          <h3 class="hub-card-title">魔法餵食</h3>
+          <span class="hub-badge" id="hub-feed-badge">完成 0 / 15</span>
         </button>
       </div>
     </div>
@@ -2399,6 +2782,66 @@
     </div>
   </section>
 
+  <!-- ==================== VIEW 8: MAGIC FEED / SCENARIO HELPER (魔法餵食) ==================== -->
+  <section id="view-feed" class="view">
+    <div class="feed-wrap">
+      <div class="feed-themes" id="fd-theme-bar">
+        <button type="button" class="feed-theme-btn active" data-ftheme="all">✨ 全部 15</button>
+        <button type="button" class="feed-theme-btn" data-ftheme="feed">🍽️ 餵食 5</button>
+        <button type="button" class="feed-theme-btn" data-ftheme="out">🌧️ 出街 5</button>
+        <button type="button" class="feed-theme-btn" data-ftheme="home">🏡 屋企 5</button>
+      </div>
+
+      <div class="feed-stage">
+        <div class="feed-top-row">
+          <span class="feed-prog-pill" id="fd-prog-pill">🍽️ 完成 0 / 15</span>
+          <div class="feed-top-right">
+            <div class="match-opt-group" id="fd-count-group">
+              <button type="button" class="match-opt-btn active" data-fcount="2">2 選 1</button>
+              <button type="button" class="match-opt-btn" data-fcount="3">3 選 1</button>
+            </div>
+            <button type="button" class="match-refresh-btn" id="fd-skip-btn">⏭️ 換題</button>
+          </div>
+        </div>
+
+        <div class="feed-hero-zone" id="fd-hero-zone">
+          <div class="feed-hero-head">
+            <div class="feed-hero-avatar" id="fd-hero-avatar" role="button" aria-label="再聽題目">🐱</div>
+            <div class="feed-hero-meta">
+              <span class="feed-hero-name" id="fd-hero-name">貓仔</span>
+              <button type="button" class="feed-replay-btn" id="fd-replay-btn">🔊 再聽一次</button>
+            </div>
+          </div>
+          <div class="feed-bubble" id="fd-bubble">貓仔個肚咕咕叫喇，快啲俾條魚佢食啦。</div>
+        </div>
+
+        <div class="feed-options cols-2" id="fd-options"></div>
+
+        <div class="feed-foot">
+          <div class="feed-foot-left">
+            <span class="feed-hint" id="fd-hint">點下面一張卡幫佢搵嘢！</span>
+            <button type="button" class="feed-next-btn" id="fd-next-btn">下一題 ▶</button>
+          </div>
+          <div class="en-wrap" style="position:static;">
+            <span class="en-bubble" id="fd-en-bubble">Fish</span>
+            <button type="button" class="en-btn" id="fd-en-btn" aria-label="顯示英文提示">EN</button>
+          </div>
+        </div>
+
+        <!-- Round Complete Overlay -->
+        <div class="feed-done-overlay" id="fd-done-overlay">
+          <div class="feed-done-emoji" id="fd-done-emoji">🎉</div>
+          <h3 class="feed-done-title" id="fd-done-title">全部幫手搵晒喇！</h3>
+          <p class="feed-done-sub" id="fd-done-sub">你好叻呀！每個好朋友都好開心多謝你！</p>
+          <div class="feed-done-actions">
+            <button type="button" class="feed-done-btn primary" id="fd-again-btn">🔄 再玩一次</button>
+            <button type="button" class="feed-done-btn secondary" id="fd-home-btn">🏠 返首頁</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Confetti & Toast -->
   <div class="confetti-layer" id="confetti-layer"></div>
   <div class="toast" id="toast"></div>
@@ -2526,10 +2969,149 @@
       {"id": "drink_water", "route": "C", "word": "飲水", "first": "yam", "second": "water", "en": "Drink water", "emoji": "🥤", "sfx": "water", "phrase": "飲，加，水，變咗——飲水。"}
     ];
 
+    const SCENARIO_TASKS = [
+      {
+        id: "scn_fish", theme: "feed", targetId: "fish", heroEmoji: "🐱", heroName: "貓仔",
+        prompt: "貓仔個肚咕咕叫喇，快啲俾條魚佢食啦。",
+        winLine: "喵！好好味呀，多謝你請貓仔食魚。",
+        wrongLine: "嘩，貓仔咬唔郁呢個呀，佢淨係想食魚。",
+        blockedIds: ["fish", "apple", "banana", "milk", "rice", "egg", "bread", "horse", "sheep", "bird", "turtle", "cow", "elephant", "caterpillar", "cat", "dog", "duck", "rabbit", "bear", "frog", "water"],
+        safePoolIds: ["umbrella", "door", "car", "bus", "taxi", "bike", "train", "plane", "book", "ball", "star", "moon", "mountain"],
+        audioPrompt: "scn_fish", audioWin: "scn_win_fish", audioWrong: "scn_wrong_fish"
+      },
+      {
+        id: "scn_banana", theme: "feed", targetId: "banana", heroEmoji: "🐒", heroName: "馬騮仔",
+        prompt: "馬騮仔餓到碌地喇，幫佢搵條香蕉食啦。",
+        winLine: "好好味呀，馬騮仔剝皮食香蕉喇。",
+        wrongLine: "咦，呢個冇得剝皮食㗎，馬騮仔想要香蕉。",
+        blockedIds: ["banana", "apple", "milk", "rice", "egg", "bread", "moon", "star", "fish", "horse", "sheep", "bird", "turtle", "cow", "elephant", "caterpillar", "cat", "dog", "duck", "rabbit", "bear", "frog"],
+        safePoolIds: ["door", "book", "train", "boat", "ball", "rain", "car", "umbrella", "bike", "plane"],
+        audioPrompt: "scn_banana", audioWin: "scn_win_banana", audioWrong: "scn_wrong_banana"
+      },
+      {
+        id: "scn_milk", theme: "feed", targetId: "milk", heroEmoji: "👶", heroName: "BB 仔",
+        prompt: "BB 仔扭計喇，快啲沖支奶俾佢飲啦。",
+        winLine: "咕嚕咕嚕，BB 仔飲晒成支奶，即刻笑返晒。",
+        wrongLine: "嘩，呢個點放落奶樽呀，BB 仔要飲奶。",
+        blockedIds: ["milk", "apple", "banana", "rice", "egg", "bread", "water", "cup", "dad", "mum", "mouth"],
+        safePoolIds: ["bus", "taxi", "plane", "bike", "train", "boat", "umbrella", "door", "book", "mountain", "fire", "car", "ball"],
+        audioPrompt: "scn_milk", audioWin: "scn_win_milk", audioWrong: "scn_wrong_milk"
+      },
+      {
+        id: "scn_apple", theme: "feed", targetId: "apple", heroEmoji: "🐛", heroName: "毛毛蟲",
+        prompt: "毛毛蟲想咬一大啖蘋果喇，幫佢搵出嚟啦。",
+        winLine: "咔嚓咔嚓，毛毛蟲食到好開心。",
+        wrongLine: "嘩，毛毛蟲崩牙喇，佢想食又甜又脆嘅蘋果。",
+        blockedIds: ["apple", "banana", "milk", "rice", "egg", "bread", "ball", "sun", "heart", "flower", "tree", "caterpillar"],
+        safePoolIds: ["taxi", "bus", "train", "bike", "boat", "book", "door", "rain", "moon", "star", "umbrella", "hand"],
+        audioPrompt: "scn_apple", audioWin: "scn_win_apple", audioWrong: "scn_wrong_apple"
+      },
+      {
+        id: "scn_rice", theme: "feed", targetId: "rice", heroEmoji: "🧸", heroName: "小熊",
+        prompt: "夜晚開飯喇，小熊拎好碗筷，快啲搵碗飯俾佢啦。",
+        winLine: "唔該晒，小熊食晒成大碗飯，勁大隻。",
+        wrongLine: "咦，呢個裝唔落個碗度呀，小熊想食白飯。",
+        blockedIds: ["rice", "apple", "banana", "milk", "egg", "bread", "fish", "duck", "cow", "sheep", "bird", "caterpillar", "cup", "water", "mouth", "bear"],
+        safePoolIds: ["bus", "plane", "train", "taxi", "bike", "boat", "door", "umbrella", "book", "mountain", "star", "moon", "ball"],
+        audioPrompt: "scn_rice", audioWin: "scn_win_rice", audioWrong: "scn_wrong_rice"
+      },
+      {
+        id: "scn_umbrella", theme: "out", targetId: "umbrella", heroEmoji: "👧", heroName: "小朋友",
+        prompt: "哎呀，出面落大雨呀，快啲幫我搵把雨傘出嚟啦。",
+        winLine: "醒目，擔起把傘就唔會淋濕頭喇。",
+        wrongLine: "嘩，拎呢個遮唔住啲雨呀，會變落湯雞，要搵雨傘。",
+        blockedIds: ["umbrella", "rain", "water", "door", "boat", "bus", "taxi", "train", "bike", "plane", "car"],
+        safePoolIds: ["banana", "apple", "egg", "bread", "milk", "rice", "fish", "cat", "dog", "ball", "book", "star", "cup", "flower", "mouth", "eye", "hand", "heart"],
+        audioPrompt: "scn_umbrella", audioWin: "scn_win_umbrella", audioWrong: "scn_wrong_umbrella"
+      },
+      {
+        id: "scn_plane", theme: "out", targetId: "plane", heroEmoji: "🧳", heroName: "旅行小隊",
+        prompt: "去旅行要飛過大海，快啲搵架飛機載我哋去啦。",
+        winLine: "轟轟聲飛起喇，坐飛機去旅行好開心呀。",
+        wrongLine: "咦，呢個冇翼點飛呀，我哋要搵飛機。",
+        blockedIds: ["plane", "boat", "bird", "duck", "bus", "taxi", "train", "bike", "car", "sun", "moon", "star", "rain"],
+        safePoolIds: ["apple", "banana", "bread", "egg", "rice", "milk", "book", "cup", "ball", "umbrella", "door", "flower", "tree", "cat", "dog", "rabbit", "bear", "frog"],
+        audioPrompt: "scn_plane", audioWin: "scn_win_plane", audioWrong: "scn_wrong_plane"
+      },
+      {
+        id: "scn_boat", theme: "out", targetId: "boat", heroEmoji: "🏝️", heroName: "船長熊",
+        prompt: "要去海中間個島仔呀，快啲搵隻船喺水面行啦。",
+        winLine: "嗚嗚聲出發喇，隻船喺海面搖呀搖。",
+        wrongLine: "嘩，呢個一落水會沉落海底呀，快啲搵隻船。",
+        blockedIds: ["boat", "fish", "duck", "turtle", "frog", "water", "bus", "taxi", "train", "bike", "plane", "car", "tree"],
+        safePoolIds: ["apple", "banana", "rice", "egg", "bread", "milk", "cat", "dog", "rabbit", "bear", "sheep", "cow", "horse", "elephant", "bird", "book", "cup", "ball", "flower", "door", "sun", "moon", "star", "fire"],
+        audioPrompt: "scn_boat", audioWin: "scn_win_boat", audioWrong: "scn_wrong_boat"
+      },
+      {
+        id: "scn_bike", theme: "out", targetId: "bike", heroEmoji: "🌳", heroName: "公園仔",
+        prompt: "去公園踩車仔，有兩個轆又要用腳踩，快啲幫我搵架單車啦。",
+        winLine: "叮鈴叮鈴，踩單車去公園玩囉。",
+        wrongLine: "咦，呢個冇轆又冇得踩㗎，要搵單車先得。",
+        blockedIds: ["bike", "car", "bus", "taxi", "train", "boat", "plane", "ball", "horse", "door"],
+        safePoolIds: ["apple", "banana", "egg", "bread", "milk", "rice", "book", "cup", "umbrella", "fire", "rain", "moon", "star", "mountain", "flower", "fish", "turtle", "frog", "bird"],
+        audioPrompt: "scn_bike", audioWin: "scn_win_bike", audioWrong: "scn_wrong_bike"
+      },
+      {
+        id: "scn_ball", theme: "out", targetId: "ball", heroEmoji: "🐶", heroName: "小狗",
+        prompt: "小狗想喺草地跑嚟跑去踢波，快啲幫佢搵個波出嚟啦。",
+        winLine: "踢波波喇，小狗追住個波跑得好快。",
+        wrongLine: "嘩，呢個唔會碌嚟碌去彈起㗎，佢想玩個波。",
+        blockedIds: ["ball", "apple", "egg", "sun", "moon", "car", "bike", "bus", "train", "taxi", "dog", "cat", "rabbit", "bear", "horse", "mountain", "tree", "flower"],
+        safePoolIds: ["book", "cup", "umbrella", "door", "milk", "rice", "bread", "fish", "turtle", "frog", "boat", "plane", "star", "fire", "rain"],
+        audioPrompt: "scn_ball", audioWin: "scn_win_ball", audioWrong: "scn_wrong_ball"
+      },
+      {
+        id: "scn_cup", theme: "home", targetId: "cup", heroEmoji: "🐼", heroName: "口渴熊貓",
+        prompt: "哎呀好口渴呀，想裝啲水水飲，快啲幫我搵隻杯啦。",
+        winLine: "多謝你，有隻杯就可以咕嚕咕嚕飲水喇。",
+        wrongLine: "嘩，啲水倒晒落地下喇，呢個裝唔到水，快啲搵隻杯。",
+        blockedIds: ["cup", "water", "milk", "rain", "mouth", "apple", "banana", "rice", "egg", "bread", "boat"],
+        safePoolIds: ["bus", "taxi", "train", "plane", "bike", "book", "ball", "door", "umbrella", "cat", "dog", "horse", "sheep", "cow", "elephant", "bird", "star", "moon", "mountain", "fire", "flower", "tree"],
+        audioPrompt: "scn_cup", audioWin: "scn_win_cup", audioWrong: "scn_wrong_cup"
+      },
+      {
+        id: "scn_book", theme: "home", targetId: "book", heroEmoji: "🦉", heroName: "貓頭鷹",
+        prompt: "瞓覺時間到喇，爸爸媽媽想同你講故事，快啲搵本書出嚟啦。",
+        winLine: "好乖呀，揭開本書一齊聽故事啦。",
+        wrongLine: "咦，呢個冇得一頁一頁揭開睇㗎，快啲搵本書。",
+        blockedIds: ["book", "dad", "mum", "moon", "star", "sun", "eye", "hand", "mouth", "door"],
+        safePoolIds: ["apple", "banana", "milk", "rice", "egg", "bread", "bus", "taxi", "train", "bike", "plane", "boat", "fish", "duck", "frog", "turtle", "ball", "umbrella", "cup", "flower"],
+        audioPrompt: "scn_book", audioWin: "scn_win_book", audioWrong: "scn_wrong_book"
+      },
+      {
+        id: "scn_flower", theme: "home", targetId: "flower", heroEmoji: "🐝", heroName: "小蜜蜂",
+        prompt: "小蜜蜂嗡嗡飛過嚟想採蜜，快啲搵朵靚靚嘅花俾佢啦。",
+        winLine: "嗡嗡嗡，小蜜蜂喺朵花上面飛來飛去，好香呀。",
+        wrongLine: "咦，呢個唔香又冇花蜜㗎，小蜜蜂想要靚花。",
+        blockedIds: ["flower", "tree", "rain", "water", "sun", "caterpillar", "bird", "duck", "horse", "cow", "sheep", "heart", "apple", "banana", "mountain"],
+        safePoolIds: ["bus", "taxi", "train", "bike", "plane", "boat", "book", "cup", "ball", "door", "umbrella", "egg", "rice", "bread", "milk", "moon", "star", "fish", "turtle"],
+        audioPrompt: "scn_flower", audioWin: "scn_win_flower", audioWrong: "scn_wrong_flower"
+      },
+      {
+        id: "scn_moon", theme: "home", targetId: "moon", heroEmoji: "🌌", heroName: "夜空精靈",
+        prompt: "天黑喇，幫夜空掛返個月亮，照亮個天空啦。",
+        winLine: "好靚呀，彎彎嘅月亮掛上天喇，晚安。",
+        wrongLine: "嘩，呢個掛唔到上天空㗎，夜空想要彎彎嘅月亮。",
+        blockedIds: ["moon", "sun", "star", "plane", "bird", "duck", "banana", "boat", "rain", "fire", "umbrella"],
+        safePoolIds: ["rice", "bread", "egg", "milk", "apple", "bus", "taxi", "bike", "train", "book", "cup", "door", "fish", "turtle", "frog", "cat", "dog", "cow", "sheep", "elephant", "tree"],
+        audioPrompt: "scn_moon", audioWin: "scn_win_moon", audioWrong: "scn_wrong_moon"
+      },
+      {
+        id: "scn_door", theme: "home", targetId: "door", heroEmoji: "🔔", heroName: "屋企門鐘",
+        prompt: "叮咚，有人撳鐘呀，快啲行去打開度門，睇下邊個返嚟啦。",
+        winLine: "咯吱一聲開咗喇，歡迎返屋企。",
+        wrongLine: "咦，呢個冇得拍門又冇得打開㗎，快啲搵度門。",
+        blockedIds: ["door", "mouth", "book", "umbrella", "dad", "mum", "person", "hand", "bus", "taxi", "train", "bike", "boat", "plane", "car"],
+        safePoolIds: ["apple", "banana", "milk", "rice", "egg", "bread", "fish", "duck", "frog", "turtle", "rabbit", "bear", "cat", "dog", "horse", "cow", "sheep", "elephant", "bird", "ball", "cup", "flower", "star", "moon", "mountain", "tree"],
+        audioPrompt: "scn_door", audioWin: "scn_win_door", audioWrong: "scn_wrong_door"
+      }
+    ];
+
     const ALL_WORDS = [
       ...PICTOGRAPHS.map(w => ({ ...w, isPictograph: true, audioSrc: `audio/${w.id}.mp3` })),
       ...LIFE_WORDS.map(w => ({ ...w, isPictograph: false, audioSrc: `audio/${w.id}.mp3` }))
     ];
+    const ALL_WORDS_MAP = Object.fromEntries(ALL_WORDS.map(w => [w.id, w]));
 
     /* =====================================================================
        2. UNIFIED STATE & BACKWARD-COMPATIBLE PERSISTENCE
@@ -2542,6 +3124,7 @@
       quizCorrect: "beta_yue_hub_quiz_correct_v1",
       matchWins: "beta_yue_hub_match_wins_v1",
       trainDone: "beta_yue_hub_train_done_v1",
+      feedDone: "beta_yue_hub_feed_done_v1",
       stickers: "beta_yue_hub_stickers_v1",
       mp3Mode: "beta_yue_hub_mp3_mode_v2",
       mp3Voice: "beta_yue_hub_mp3_voice_v1",
@@ -2558,6 +3141,7 @@
     let pictoStars = readSet(KEYS.pictoStars);
     let flashSeen = readSet(KEYS.flashSeen);
     let trainDone = readSet(KEYS.trainDone);
+    let feedDone = readSet(KEYS.feedDone);
     let unlockedStickers = readSet(KEYS.stickers);
     let quizCorrectCount = parseInt(localStorage.getItem(KEYS.quizCorrect) || "0", 10) || 0;
     let matchWins = parseInt(localStorage.getItem(KEYS.matchWins) || "0", 10) || 0;
@@ -2574,9 +3158,9 @@
     let speechSessionId = 0;
 
     function getTotalStars() {
-      // 1 star per completed pictograph + 1 star per 2 tapped flashcards + 1 star per correct quiz + 1 star per match win + 1 star per newly built compound word
+      // 1 star per completed pictograph + 1 star per 2 tapped flashcards + 1 star per correct quiz + 1 star per match win + 1 star per newly built compound word + 1 star per newly solved scenario task
       const flashBonus = Math.floor(flashSeen.size / 2);
-      return pictoStars.size + flashBonus + quizCorrectCount + matchWins + trainDone.size;
+      return pictoStars.size + flashBonus + quizCorrectCount + matchWins + trainDone.size + feedDone.size;
     }
 
     function saveAllProgress() {
@@ -2586,6 +3170,7 @@
         localStorage.setItem(KEYS.quizCorrect, String(quizCorrectCount));
         localStorage.setItem(KEYS.matchWins, String(matchWins));
         localStorage.setItem(KEYS.trainDone, JSON.stringify([...trainDone]));
+        localStorage.setItem(KEYS.feedDone, JSON.stringify([...feedDone]));
         localStorage.setItem(KEYS.stickers, JSON.stringify([...unlockedStickers]));
       } catch (_) {}
       checkStickerUnlocks();
@@ -2620,6 +3205,8 @@
       if (matchBadge) matchBadge.textContent = `玩咗 ${matchWins} 局`;
       const trainBadge = document.getElementById("hub-train-badge");
       if (trainBadge) trainBadge.textContent = `已砌 ${trainDone.size} / ${COMPOUND_WORDS.length}`;
+      const feedBadge = document.getElementById("hub-feed-badge");
+      if (feedBadge) feedBadge.textContent = `完成 ${feedDone.size} / ${SCENARIO_TASKS.length}`;
       const nextStk = STICKERS.find(s => !unlockedStickers.has(s.id));
       document.getElementById("hub-progress-line").textContent = nextStk
         ? `已儲到 ${total} 粒星，仲差 ${nextStk.stars - total} 粒星解鎖「${nextStk.name}」貼紙！`
@@ -3199,6 +3786,7 @@
       quiz: { icon: "搵", title: "聽聲搵字大挑戰", short: "聽聲搵字", showHome: true },
       match: { icon: "友", title: "搵朋友", short: "搵朋友", showHome: true },
       train: { icon: "車", title: "詞語火車", short: "詞語火車", showHome: true },
+      feed: { icon: "餵", title: "魔法餵食", short: "魔法餵食", showHome: true },
       sticker: { icon: "賞", title: "我的貼紙簿", short: "貼紙簿", showHome: true }
     };
 
@@ -3232,6 +3820,7 @@
       }
       if (typeof clearMatchTimers === "function") clearMatchTimers();
       if (typeof clearTrainTimers === "function") clearTrainTimers();
+      if (typeof clearFeedTimers === "function") clearFeedTimers();
 
       const prevView = activeView;
       if (name === "hub") {
@@ -3277,6 +3866,11 @@
       if (name === "train") {
         if (!opts.isBack || !tTarget || tLocked) {
           loadTrainQuestion(false);
+        }
+      }
+      if (name === "feed") {
+        if (!opts.isBack || !fdCurrentTask || fdLocked) {
+          loadFeedQuestion(true);
         }
       }
       if (name === "sticker") {
@@ -4405,6 +4999,299 @@
     });
 
     /* =====================================================================
+       9D. MODULE G: 魔法餵食／幫手搵嘢 (15 Tasks, 3 Themes, Anti-Collision)
+    ===================================================================== */
+    let fdTheme = "all";       // "all" | "feed" | "out" | "home"
+    let fdOptCount = 2;        // 2 | 3
+    let fdDeck = [...SCENARIO_TASKS];
+    let fdIdx = 0;
+    let fdCurrentTask = null;
+    let fdLocked = false;
+    let fdRoundId = 0;
+    let fdNextTimer = null;
+    let fdSafetyTimer = null;
+
+    const fdProgPill = document.getElementById("fd-prog-pill");
+    const fdHeroAvatar = document.getElementById("fd-hero-avatar");
+    const fdHeroName = document.getElementById("fd-hero-name");
+    const fdBubble = document.getElementById("fd-bubble");
+    const fdOptionsEl = document.getElementById("fd-options");
+    const fdHintEl = document.getElementById("fd-hint");
+    const fdNextBtn = document.getElementById("fd-next-btn");
+    const fdEnBubble = document.getElementById("fd-en-bubble");
+    const fdEnBtn = document.getElementById("fd-en-btn");
+    const fdDoneOverlay = document.getElementById("fd-done-overlay");
+
+    function clearFeedTimers() {
+      if (fdNextTimer) { clearTimeout(fdNextTimer); fdNextTimer = null; }
+      if (fdSafetyTimer) { clearTimeout(fdSafetyTimer); fdSafetyTimer = null; }
+    }
+
+    function getFeedThemeTasks(theme = fdTheme) {
+      if (theme === "all") return [...SCENARIO_TASKS];
+      return SCENARIO_TASKS.filter(t => t.theme === theme);
+    }
+
+    function pickFeedDistractors(task, count) {
+      const targetWord = ALL_WORDS_MAP[task.targetId];
+      const forbidden = new Set([task.targetId, ...(task.blockedIds || [])]);
+      // Extra safety rule: if target is a pictograph with a non-distinct shapeGroup, auto-exclude same shapeGroup
+      if (targetWord && targetWord.isPictograph && targetWord.shapeGroup && targetWord.shapeGroup !== "distinct") {
+        ALL_WORDS.forEach(w => {
+          if (w.shapeGroup === targetWord.shapeGroup) forbidden.add(w.id);
+        });
+      }
+      const safeIds = (task.safePoolIds || []).filter(id => ALL_WORDS_MAP[id] && !forbidden.has(id));
+      const picks = shuffleArr(safeIds).slice(0, count);
+      if (picks.length < count) {
+        const extra = shuffleArr(ALL_WORDS.map(w => w.id).filter(id => !forbidden.has(id) && !picks.includes(id)));
+        while (picks.length < count && extra.length) picks.push(extra.shift());
+      }
+      return picks;
+    }
+
+    function triggerHeroAnim(cls) {
+      fdHeroAvatar.classList.remove("hero-happy", "hero-silly");
+      void fdHeroAvatar.offsetWidth;
+      fdHeroAvatar.classList.add(cls);
+    }
+
+    function renderFeedOptions(task) {
+      const distractorCount = fdOptCount - 1;
+      const distractors = pickFeedDistractors(task, distractorCount);
+      const optionIds = shuffleArr([task.targetId, ...distractors]);
+
+      fdOptionsEl.className = `feed-options cols-${fdOptCount}`;
+      fdOptionsEl.innerHTML = "";
+
+      optionIds.forEach(wid => {
+        const word = ALL_WORDS_MAP[wid];
+        if (!word) return;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "feed-opt";
+        btn.dataset.wid = wid;
+        btn.setAttribute("aria-label", word.char);
+
+        const visualHtml = word.isPictograph && word.illus
+          ? `<div class="feed-opt-visual">${word.illus}</div>`
+          : `<div class="feed-opt-emoji">${word.emoji || "✨"}</div>`;
+        const charCls = word.char.length >= 2 ? "feed-opt-char two-char" : "feed-opt-char";
+        btn.innerHTML = `${visualHtml}<span class="${charCls}">${word.char}</span>`;
+
+        btn.addEventListener("click", () => handleFeedPick(btn, wid));
+        fdOptionsEl.appendChild(btn);
+      });
+    }
+
+    function speakCurrentFeedLine() {
+      if (!fdCurrentTask) return;
+      if (fdLocked) {
+        speakCantonese(fdCurrentTask.winLine, fdCurrentTask.audioWin);
+      } else {
+        speakCantonese(fdCurrentTask.prompt, fdCurrentTask.audioPrompt);
+      }
+    }
+
+    function showFeedDoneOverlay() {
+      clearFeedTimers();
+      const themeNames = { all: "全部 15 題", feed: "魔法餵食 5 題", out: "出街玩樂 5 題", home: "屋企幫手 5 題" };
+      document.getElementById("fd-done-title").textContent = `${themeNames[fdTheme] || "呢一輪"}完成晒喇！`;
+      document.getElementById("fd-done-sub").textContent = `好叻女呀！已經累積完成 ${feedDone.size} / ${SCENARIO_TASKS.length} 個小任務！`;
+      fdDoneOverlay.classList.add("show");
+      playVictoryChime();
+      spawnStars(fdDoneOverlay);
+    }
+
+    function advanceFeedQuestion() {
+      clearFeedTimers();
+      if (fdIdx + 1 >= fdDeck.length) {
+        showFeedDoneOverlay();
+      } else {
+        fdIdx += 1;
+        loadFeedQuestion(true);
+      }
+    }
+
+    function loadFeedQuestion(autoSpeak = true, keepCurrent = false) {
+      clearFeedTimers();
+      stopAllSpeech();
+      fdRoundId += 1;
+      fdLocked = false;
+      fdDoneOverlay.classList.remove("show");
+
+      if (!fdDeck.length) fdDeck = getFeedThemeTasks(fdTheme);
+      if (fdIdx < 0 || fdIdx >= fdDeck.length) fdIdx = 0;
+      const task = keepCurrent && fdCurrentTask ? fdCurrentTask : fdDeck[fdIdx];
+      fdCurrentTask = task;
+
+      const targetWord = ALL_WORDS_MAP[task.targetId];
+      fdHeroAvatar.classList.remove("hero-happy", "hero-silly");
+      fdHeroAvatar.textContent = task.heroEmoji;
+      fdHeroName.textContent = `${task.heroEmoji} ${task.heroName}`;
+      fdBubble.className = "feed-bubble";
+      fdBubble.textContent = task.prompt;
+      fdProgPill.textContent = `🍽️ 完成 ${feedDone.size} / ${SCENARIO_TASKS.length}`;
+
+      fdHintEl.style.display = "";
+      fdHintEl.textContent = `第 ${fdIdx + 1} / ${fdDeck.length} 題・點下面張卡幫佢搵嘢！`;
+      fdNextBtn.classList.remove("show");
+
+      fdEnBubble.textContent = targetWord ? targetWord.en : "";
+      fdEnBubble.classList.remove("show");
+      fdEnBtn.classList.remove("active");
+
+      renderFeedOptions(task);
+
+      // Background preload current & next question audio clips
+      preloadMp3Clip(task.audioPrompt);
+      preloadMp3Clip(task.audioWin);
+      preloadMp3Clip(task.audioWrong);
+      const nextTask = fdDeck[(fdIdx + 1) % fdDeck.length];
+      if (nextTask && nextTask !== task) preloadMp3Clip(nextTask.audioPrompt);
+
+      if (autoSpeak) {
+        speakCantonese(task.prompt, task.audioPrompt);
+      }
+    }
+
+    function handleFeedPick(btn, wid) {
+      if (fdLocked || !fdCurrentTask) return;
+      ensureAudioCtx();
+      const task = fdCurrentTask;
+
+      if (wid === task.targetId) {
+        fdLocked = true;
+        clearFeedTimers();
+        const myRound = fdRoundId;
+
+        fdOptionsEl.querySelectorAll(".feed-opt").forEach(card => {
+          if (card === btn) {
+            card.classList.remove("wrong-flash");
+            card.classList.add("is-fly-win");
+          } else {
+            card.classList.add("is-dimmed");
+          }
+        });
+        triggerHeroAnim("hero-happy");
+        spawnStars(fdHeroAvatar);
+        playWordSFX(task.targetId);
+        setTimeout(() => {
+          if (myRound === fdRoundId) playVictoryChime();
+        }, 160);
+
+        fdBubble.className = "feed-bubble is-win";
+        fdBubble.textContent = task.winLine;
+        fdHintEl.style.display = "none";
+        fdNextBtn.classList.add("show");
+        fdEnBubble.classList.remove("show");
+        fdEnBtn.classList.remove("active");
+
+        if (!feedDone.has(task.targetId)) {
+          feedDone.add(task.targetId);
+          saveAllProgress();
+        } else {
+          updateHubAndHeaderBadges();
+        }
+        fdProgPill.textContent = `🍽️ 完成 ${feedDone.size} / ${SCENARIO_TASKS.length}`;
+
+        let advanced = false;
+        const scheduleNext = (delayMs) => {
+          if (advanced || myRound !== fdRoundId) return;
+          advanced = true;
+          clearFeedTimers();
+          fdNextTimer = setTimeout(() => {
+            if (myRound === fdRoundId && activeView === "feed") {
+              advanceFeedQuestion();
+            }
+          }, delayMs);
+        };
+
+        // Safety timeout (~11.5s) prevents hanging if audio is muted or unavailable
+        fdSafetyTimer = setTimeout(() => scheduleNext(200), 11500);
+        speakCantonese(task.winLine, task.audioWin, () => scheduleNext(720));
+      } else {
+        // Wrong answer: gentle wobble + funny Cantonese reaction; NEVER lock screen!
+        btn.classList.remove("wrong-flash");
+        void btn.offsetWidth;
+        btn.classList.add("wrong-flash");
+        if (btn._wobbleTimer) clearTimeout(btn._wobbleTimer);
+        btn._wobbleTimer = setTimeout(() => btn.classList.remove("wrong-flash"), 540);
+
+        triggerHeroAnim("hero-silly");
+        playSoftTryAgain();
+        fdBubble.className = "feed-bubble is-wrong";
+        fdBubble.textContent = task.wrongLine;
+        // speakCantonese automatically interrupts previous speech cleanly
+        speakCantonese(task.wrongLine, task.audioWrong);
+      }
+    }
+
+    document.querySelectorAll("#fd-theme-bar .feed-theme-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        ensureAudioCtx();
+        document.querySelectorAll("#fd-theme-bar .feed-theme-btn").forEach(x => x.classList.remove("active"));
+        btn.classList.add("active");
+        fdTheme = btn.dataset.ftheme;
+        fdDeck = getFeedThemeTasks(fdTheme);
+        fdIdx = 0;
+        loadFeedQuestion(true);
+      });
+    });
+    document.querySelectorAll("#fd-count-group .match-opt-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        ensureAudioCtx();
+        document.querySelectorAll("#fd-count-group .match-opt-btn").forEach(x => x.classList.remove("active"));
+        btn.classList.add("active");
+        fdOptCount = parseInt(btn.dataset.fcount, 10);
+        if (fdCurrentTask && !fdLocked) {
+          renderFeedOptions(fdCurrentTask);
+        } else {
+          loadFeedQuestion(false, true);
+        }
+      });
+    });
+    document.getElementById("fd-replay-btn").addEventListener("click", () => {
+      ensureAudioCtx();
+      triggerHeroAnim("hero-happy");
+      speakCurrentFeedLine();
+    });
+    fdHeroAvatar.addEventListener("click", () => {
+      ensureAudioCtx();
+      triggerHeroAnim("hero-happy");
+      speakCurrentFeedLine();
+    });
+    document.getElementById("fd-skip-btn").addEventListener("click", () => {
+      ensureAudioCtx();
+      fdIdx = (fdIdx + 1) % fdDeck.length;
+      loadFeedQuestion(true);
+    });
+    fdNextBtn.addEventListener("click", () => {
+      ensureAudioCtx();
+      advanceFeedQuestion();
+    });
+    document.getElementById("fd-again-btn").addEventListener("click", () => {
+      ensureAudioCtx();
+      fdDeck = getFeedThemeTasks(fdTheme);
+      fdIdx = 0;
+      loadFeedQuestion(true);
+    });
+    document.getElementById("fd-home-btn").addEventListener("click", () => {
+      ensureAudioCtx();
+      switchView("hub");
+    });
+    fdEnBtn.addEventListener("click", () => {
+      ensureAudioCtx();
+      if (!fdCurrentTask) return;
+      const w = ALL_WORDS_MAP[fdCurrentTask.targetId];
+      if (!w) return;
+      fdEnBubble.textContent = w.en;
+      const show = fdEnBubble.classList.toggle("show");
+      fdEnBtn.classList.toggle("active", show);
+      if (show) speakEnglish(w.en);
+    });
+
+    /* =====================================================================
        10. DRAWERS, VOICE MODAL (1.5s Parent Long-Press Gate) & WELCOME
     ===================================================================== */
     const drawerModal = document.getElementById("drawer-modal");
@@ -4541,7 +5428,7 @@
     });
     document.getElementById("reset-progress-btn").addEventListener("click", () => {
       if (confirm("確定要重設全部星星、認字同貼紙進度？")) {
-        pictoStars.clear(); flashSeen.clear(); trainDone.clear(); unlockedStickers.clear(); quizCorrectCount = 0; matchWins = 0;
+        pictoStars.clear(); flashSeen.clear(); trainDone.clear(); feedDone.clear(); unlockedStickers.clear(); quizCorrectCount = 0; matchWins = 0;
         saveAllProgress();
         if (activeView === "picto") document.getElementById("p-star-badge").classList.remove("visible");
         if (activeView === "flash") document.getElementById("f-star-badge").classList.remove("visible");
@@ -4549,6 +5436,7 @@
         if (activeView === "quiz") document.getElementById("q-score-pill").textContent = "答啱 0 題";
         if (activeView === "match") startMatchRound();
         if (activeView === "train") loadTrainQuestion(false);
+        if (activeView === "feed") { fdIdx = 0; loadFeedQuestion(false); }
         showToast("已重設全部進度");
       }
     });
