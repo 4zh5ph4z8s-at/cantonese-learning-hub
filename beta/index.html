@@ -1874,16 +1874,16 @@
         <button type="button" class="match-lvl-btn" data-mlvl="3">③ 翻牌記憶</button>
       </div>
       <div class="match-opts-bar">
+        <div class="match-opt-group" id="m-pairs-group">
+          <button type="button" class="match-opt-btn active" data-mpairs="2">2 對</button>
+          <button type="button" class="match-opt-btn" data-mpairs="3">3 對</button>
+        </div>
         <div class="match-opt-group" id="m-scope-group">
           <button type="button" class="match-opt-btn active" data-mscope="picto">象形</button>
           <button type="button" class="match-opt-btn" data-mscope="life">生活</button>
           <button type="button" class="match-opt-btn" data-mscope="all">全部</button>
         </div>
         <span class="match-opt-lock hidden" id="m-scope-lock">🖌️ 象形</span>
-        <div class="match-opt-group hidden" id="m-pairs-group">
-          <button type="button" class="match-opt-btn active" data-mpairs="2">2 對</button>
-          <button type="button" class="match-opt-btn" data-mpairs="3">3 對</button>
-        </div>
         <div class="match-opt-group" id="m-diff-group">
           <button type="button" class="match-opt-btn active" data-mdiff="easy">🌱 新手</button>
           <button type="button" class="match-opt-btn" data-mdiff="challenge">👀 眼力</button>
@@ -3339,7 +3339,7 @@
       const isLvl2 = mLevel === 2;
       document.getElementById("m-scope-group").classList.toggle("hidden", isLvl2);
       document.getElementById("m-scope-lock").classList.toggle("hidden", !isLvl2);
-      document.getElementById("m-pairs-group").classList.toggle("hidden", !isLvl2);
+      document.getElementById("m-pairs-group").classList.toggle("hidden", mLevel === 3);
       document.getElementById("m-diff-group").classList.toggle("hidden", !isLvl2 && mScope === "life");
 
       document.querySelectorAll("#m-scope-group .match-opt-btn").forEach(b => b.classList.toggle("active", b.dataset.mscope === mScope));
@@ -3353,7 +3353,7 @@
       stopAllSpeech();
       syncMatchControlsUI();
 
-      mTotalPairs = mLevel === 1 ? 2 : (mLevel === 2 ? mLevel2Pairs : 3);
+      mTotalPairs = mLevel === 3 ? 3 : mLevel2Pairs;
       mMatchedCount = 0;
       mSelectedIdx = null;
       mRoundDone = false;
