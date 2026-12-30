@@ -769,6 +769,385 @@
       color: var(--ink);
     }
 
+    /* ================= VIEW: COMPOUND TRAIN (詞語小火車) ================= */
+    .train-wrap {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      gap: 8px;
+    }
+    .train-routes {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .train-route-btn {
+      padding: 8px 4px;
+      border-radius: 16px;
+      border: 2.5px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: clamp(11.5px, 3vw, 14px);
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      white-space: nowrap;
+      transition: transform 0.12s ease, all 0.14s ease;
+    }
+    .train-route-btn:active { transform: scale(0.95); }
+    .train-route-btn.active {
+      background: linear-gradient(135deg, #A78BFA, #8E7AB5);
+      border-color: #8E7AB5;
+      color: #FFF;
+      box-shadow: 0 5px 12px rgba(142, 122, 181, 0.28);
+    }
+    .train-stage {
+      flex: 1;
+      min-height: 0;
+      background: var(--card);
+      border: 3px solid var(--line);
+      border-radius: 28px;
+      box-shadow: var(--shadow-md);
+      padding: 10px 12px 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+    .train-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .train-prog-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--plum-light);
+      color: #5B21B6;
+      font-size: 12.5px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .train-top-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .train-dest-banner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #FFFDF7 0%, #FEF3C7 100%);
+      border: 2px solid #FDE68A;
+      border-radius: 20px;
+      padding: 6px 14px;
+      flex-shrink: 0;
+    }
+    .train-dest-label {
+      font-size: clamp(13px, 3.4vw, 16px);
+      font-weight: 900;
+      color: #92400E;
+    }
+    .train-dest-emoji {
+      font-size: clamp(32px, 8.5vw, 46px);
+      line-height: 1;
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.08));
+    }
+    .train-dest-speak {
+      border: 2px solid #FCD34D;
+      background: #FFF;
+      color: #B45309;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .train-dest-speak:active { transform: scale(0.94); }
+    .train-track-zone {
+      flex: 1.05;
+      min-height: 118px;
+      background: linear-gradient(180deg, #E8F3FC 0%, #F7FBFF 68%, #E7F5DC 68%, #D8ECC8 100%);
+      border: 2.5px solid #D5E6F6;
+      border-radius: 22px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 10px 8px 18px 8px;
+      overflow: hidden;
+    }
+    .train-rail {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 12px;
+      height: 8px;
+      background: repeating-linear-gradient(90deg, #8B5E3C 0 12px, transparent 12px 24px);
+      border-top: 3px solid #64748B;
+      border-radius: 3px;
+    }
+    .train-consist {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 6px;
+      position: relative;
+      z-index: 2;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .train-consist.snapped {
+      gap: 2px;
+      animation: trainChug 0.55s ease;
+    }
+    @keyframes trainChug {
+      0% { transform: translateX(0); }
+      35% { transform: translateX(-8px) scale(1.03); }
+      70% { transform: translateX(4px); }
+      100% { transform: translateX(0); }
+    }
+    .train-engine {
+      width: clamp(58px, 16vw, 84px);
+      height: clamp(62px, 17vw, 88px);
+      position: relative;
+      flex-shrink: 0;
+    }
+    .train-smoke {
+      position: absolute;
+      top: -16px;
+      left: 10px;
+      font-size: 20px;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .train-consist.snapped .train-smoke {
+      animation: smokePuff 0.9s ease-out forwards;
+    }
+    @keyframes smokePuff {
+      0% { opacity: 0; transform: translate(0, 8px) scale(0.5); }
+      30% { opacity: 1; transform: translate(-6px, -6px) scale(1.15); }
+      100% { opacity: 0; transform: translate(-16px, -24px) scale(1.3); }
+    }
+    .train-car {
+      width: clamp(86px, 24vw, 118px);
+      height: clamp(80px, 21vw, 108px);
+      border-radius: 20px 20px 14px 14px;
+      border: 3.5px solid var(--line);
+      background: #FFFDF9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: 0 5px 12px rgba(58, 48, 42, 0.08);
+      margin-bottom: 6px;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .train-car::before, .train-car::after {
+      content: "";
+      position: absolute;
+      bottom: -9px;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: #475569;
+      border: 3px solid #CBD5E1;
+      box-sizing: border-box;
+    }
+    .train-car::before { left: 14px; }
+    .train-car::after { right: 14px; }
+    .train-car.car-left {
+      border-color: #F59E0B;
+      background: linear-gradient(165deg, #FFFDF7 0%, #FEF3C7 100%);
+    }
+    .train-car.car-right {
+      border: 3.5px dashed #EC4899;
+      background: rgba(255, 255, 255, 0.92);
+      animation: slotGlow 1.6s ease-in-out infinite;
+    }
+    .train-car.car-right.filled {
+      border-style: solid;
+      border-color: #10B981;
+      background: linear-gradient(165deg, #FFFFFF 0%, #D1FAE5 100%);
+      animation: none;
+    }
+    @keyframes slotGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.28); }
+      50% { box-shadow: 0 0 0 6px rgba(236, 72, 153, 0.06); }
+    }
+    .train-car-mini {
+      position: absolute;
+      top: 4px;
+      right: 6px;
+      font-size: 15px;
+      line-height: 1;
+    }
+    .train-car-char {
+      font-family: var(--kaiti);
+      font-size: clamp(40px, 11vw, 58px);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1;
+    }
+    .train-car-q {
+      font-size: clamp(32px, 8.5vw, 44px);
+      font-weight: 900;
+      color: #EC4899;
+      opacity: 0.78;
+    }
+    .train-coupler {
+      font-size: clamp(18px, 5vw, 24px);
+      font-weight: 900;
+      color: #E07A5F;
+      margin-bottom: 34px;
+      flex-shrink: 0;
+    }
+    .train-platform {
+      flex: 0.95;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .train-plat-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--ink-soft);
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .train-options {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: clamp(8px, 2.2vw, 14px);
+    }
+    .train-options.cols-3 { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .train-opt-card {
+      background: linear-gradient(165deg, #FFFFFF 0%, #FDF2F8 100%);
+      border: 3px solid #F9A8D4;
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      box-shadow: 0 5px 12px rgba(236, 72, 153, 0.12);
+      transition: transform 0.14s ease, border-color 0.14s ease;
+      padding: 6px;
+      min-height: 0;
+    }
+    .train-opt-card:active { transform: scale(0.94); }
+    .train-opt-card.correct {
+      border-color: #10B981;
+      background: #ECFDF5;
+      transform: scale(1.03);
+    }
+    .train-opt-card.wrong {
+      border-color: #F59E0B;
+      background: #FFFBEB;
+    }
+    .train-opt-char {
+      font-family: var(--kaiti);
+      font-size: clamp(44px, 12.5vw, 68px);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.05;
+    }
+    .train-options.cols-3 .train-opt-char {
+      font-size: clamp(38px, 10.5vw, 58px);
+    }
+    .train-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+      min-height: 30px;
+    }
+    .train-feedback {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .train-feedback.good { color: #059669; }
+    .train-feedback.retry { color: #D97706; }
+    /* Compound result celebration overlay */
+    .train-result-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 22;
+      background: rgba(255, 253, 249, 0.94);
+      backdrop-filter: blur(4px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 18px;
+      text-align: center;
+    }
+    .train-result-overlay.show { display: flex; }
+    .train-res-emoji {
+      font-size: clamp(64px, 17vw, 92px);
+      line-height: 1;
+      animation: mergePop 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .train-res-word {
+      font-family: var(--kaiti);
+      font-size: clamp(48px, 13vw, 68px);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.08;
+      letter-spacing: 0.06em;
+    }
+    .train-res-phrase {
+      font-size: clamp(15px, 4vw, 19px);
+      font-weight: 900;
+      color: #6D28D9;
+      background: var(--plum-light);
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 2px solid #DDD6FE;
+      margin: 0;
+    }
+    .train-res-next {
+      margin-top: 4px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #F59E0B, #E07A5F);
+      color: #FFF;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(224, 122, 95, 0.28);
+    }
+    .train-res-next:active { transform: scale(0.95); }
+
     /* Shared Category Strip */
     .cat-strip {
       display: flex;
@@ -1624,6 +2003,9 @@
       .match-opts-bar { justify-content: flex-start; gap: 5px; }
       .match-opt-btn { font-size: 11.5px; padding: 4px 7px; }
       .top-bar.is-subview .beta-pill { display: none; }
+      .train-stage { border-radius: 24px; padding: 8px 10px; gap: 6px; }
+      .train-dest-banner { padding: 5px 10px; gap: 8px; }
+      .train-track-zone { min-height: 104px; padding: 8px 6px 16px 6px; }
     }
     @media (max-height: 700px) {
       .visual-stage { max-height: 210px; min-height: 140px; }
@@ -1633,6 +2015,9 @@
       .hub-card { padding: 8px 6px; gap: 4px; }
       .hub-card.hub-top .hub-card-desc { display: none; }
       .hub-emoji { font-size: 36px; }
+      .train-dest-emoji { font-size: 28px; }
+      .train-track-zone { min-height: 96px; }
+      .train-car { height: 72px; }
     }
   </style>
 </head>
@@ -1930,6 +2315,90 @@
     </div>
   </section>
 
+  <!-- ==================== VIEW 7: COMPOUND TRAIN (詞語小火車) ==================== -->
+  <section id="view-train" class="view">
+    <div class="train-wrap">
+      <div class="train-routes" id="t-route-bar">
+        <button type="button" class="train-route-btn active" data-troute="A">A 象形</button>
+        <button type="button" class="train-route-btn" data-troute="B">B 大小</button>
+        <button type="button" class="train-route-btn" data-troute="C">C 生活</button>
+        <button type="button" class="train-route-btn" data-troute="all">全部 18</button>
+      </div>
+
+      <div class="train-stage">
+        <div class="train-top-row">
+          <span class="train-prog-pill" id="t-prog-pill">🚂 已砌 0 / 18 詞</span>
+          <div class="train-top-right">
+            <div class="match-opt-group" id="t-count-group">
+              <button type="button" class="match-opt-btn active" data-tcount="2">2 字</button>
+              <button type="button" class="match-opt-btn" data-tcount="3">3 字</button>
+            </div>
+            <button type="button" class="match-refresh-btn" id="t-next-btn">⏭️ 換題</button>
+          </div>
+        </div>
+
+        <div class="train-dest-banner">
+          <span class="train-dest-label">下一站砌出：</span>
+          <span class="train-dest-emoji" id="t-dest-emoji">🚂</span>
+          <button type="button" class="train-dest-speak" id="t-speak-first-btn">🔊 聽第 1 字</button>
+        </div>
+
+        <div class="train-track-zone">
+          <div class="train-consist" id="t-consist">
+            <!-- Cute pastel storybook locomotive -->
+            <div class="train-engine" aria-hidden="true">
+              <span class="train-smoke">✨⭐💨</span>
+              <svg viewBox="0 0 96 96" style="width:100%;height:100%;display:block;">
+                <rect x="18" y="16" width="16" height="24" rx="5" fill="#F472B6" stroke="#9D174D" stroke-width="3.5"/>
+                <rect x="14" y="12" width="24" height="8" rx="4" fill="#FBCFE8" stroke="#9D174D" stroke-width="3"/>
+                <rect x="44" y="20" width="42" height="54" rx="12" fill="#FB923C" stroke="#9A3412" stroke-width="3.5"/>
+                <rect x="52" y="29" width="26" height="20" rx="6" fill="#E0F2FE" stroke="#9A3412" stroke-width="3"/>
+                <rect x="12" y="40" width="44" height="34" rx="11" fill="#F472B6" stroke="#9D174D" stroke-width="3.5"/>
+                <path d="M12 68 L4 76 L16 76 Z" fill="#FBBF24" stroke="#B45309" stroke-width="3" stroke-linejoin="round"/>
+                <circle cx="28" cy="78" r="10" fill="#475569" stroke="#CBD5E1" stroke-width="3.5"/>
+                <circle cx="66" cy="78" r="11" fill="#475569" stroke="#CBD5E1" stroke-width="3.5"/>
+                <circle cx="28" cy="78" r="3" fill="#FDE047"/>
+                <circle cx="66" cy="78" r="3.5" fill="#FDE047"/>
+              </svg>
+            </div>
+            <!-- Carriage 1 (Locked 1st char) -->
+            <button type="button" class="train-car car-left" id="t-car-left" aria-label="第 1 個字">
+              <span class="train-car-mini" id="t-car-left-icon">🔥</span>
+              <span class="train-car-char" id="t-car-left-char">火</span>
+            </button>
+            <span class="train-coupler" id="t-coupler">＋</span>
+            <!-- Carriage 2 (Empty slot waiting for 2nd char) -->
+            <div class="train-car car-right" id="t-car-right">
+              <span class="train-car-q" id="t-car-right-content">？</span>
+            </div>
+          </div>
+          <div class="train-rail"></div>
+        </div>
+
+        <div class="train-platform">
+          <div class="train-plat-title">👇 月台揀第 2 個字上車</div>
+          <div class="train-options" id="t-options"></div>
+        </div>
+
+        <div class="train-foot">
+          <span class="train-feedback" id="t-feedback">點下面嘅字卡，砌成詞語小火車！</span>
+          <div class="en-wrap" style="position:static;">
+            <span class="en-bubble" id="t-en-bubble">Train</span>
+            <button type="button" class="en-btn" id="t-en-btn" aria-label="顯示英文提示">EN</button>
+          </div>
+        </div>
+
+        <!-- Compound Magic Result Overlay -->
+        <div class="train-result-overlay" id="t-result-overlay">
+          <div class="train-res-emoji" id="t-res-emoji">🚂</div>
+          <div class="train-res-word" id="t-res-word">火車</div>
+          <p class="train-res-phrase" id="t-res-phrase">火，加，車，變咗——火車。</p>
+          <button type="button" class="train-res-next" id="t-res-next-btn">下一題 ⏭️</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Confetti & Toast -->
   <div class="confetti-layer" id="confetti-layer"></div>
   <div class="toast" id="toast"></div>
@@ -2008,6 +2477,55 @@
     const LIFE_WORDS = [{"id": "cat", "char": "貓", "flashCat": "animal", "en": "Cat", "emoji": "🐱", "sfx": "cat", "phrase": "貓，喵喵叫嘅貓仔。"}, {"id": "dog", "char": "狗", "flashCat": "animal", "en": "Dog", "emoji": "🐶", "sfx": "dog", "phrase": "狗，汪汪叫嘅狗仔。"}, {"id": "duck", "char": "鴨", "flashCat": "animal", "en": "Duck", "emoji": "🦆", "sfx": "duck", "phrase": "鴨，呱呱叫嘅黃色鴨仔。"}, {"id": "rabbit", "char": "兔", "flashCat": "animal", "en": "Rabbit", "emoji": "🐰", "sfx": "rabbit", "phrase": "兔，長耳仔跳呀跳嘅白兔。"}, {"id": "bear", "char": "熊", "flashCat": "animal", "en": "Bear", "emoji": "🐻", "sfx": "bear", "phrase": "熊，大大隻毛茸茸嘅熊仔。"}, {"id": "frog", "char": "蛙", "flashCat": "animal", "en": "Frog", "emoji": "🐸", "sfx": "frog", "phrase": "蛙，呱呱叫跳高高嘅青蛙。"}, {"id": "apple", "char": "蘋果", "flashCat": "food", "en": "Apple", "emoji": "🍎", "sfx": "apple", "phrase": "蘋果，紅卜卜脆卜卜嘅蘋果。"}, {"id": "banana", "char": "香蕉", "flashCat": "food", "en": "Banana", "emoji": "🍌", "sfx": "banana", "phrase": "香蕉，彎彎黃黃香甜嘅香蕉。"}, {"id": "milk", "char": "奶", "flashCat": "food", "en": "Milk", "emoji": "🥛", "sfx": "milk", "phrase": "奶，每朝飲嘅白滑牛奶。"}, {"id": "rice", "char": "飯", "flashCat": "food", "en": "Rice", "emoji": "🍚", "sfx": "rice", "phrase": "飯，熱辣辣香噴噴嘅白飯。"}, {"id": "egg", "char": "蛋", "flashCat": "food", "en": "Egg", "emoji": "🥚", "sfx": "egg", "phrase": "蛋，圓碌碌好有營養嘅雞蛋。"}, {"id": "bread", "char": "包", "flashCat": "food", "en": "Bread", "emoji": "🍞", "sfx": "bread", "phrase": "包，軟綿綿香噴噴嘅麵包。"}, {"id": "bus", "char": "巴士", "flashCat": "transport", "en": "Bus", "emoji": "🚌", "sfx": "bus", "phrase": "巴士，大架雙層周圍去嘅巴士。"}, {"id": "train", "char": "火車", "flashCat": "transport", "en": "Train", "emoji": "🚂", "sfx": "train", "phrase": "火車，嗚嗚聲喺路軌行嘅火車。"}, {"id": "boat", "char": "船", "flashCat": "transport", "en": "Boat", "emoji": "🚢", "sfx": "boat", "phrase": "船，喺大海上面行嘅大船。"}, {"id": "plane", "char": "飛機", "flashCat": "transport", "en": "Aeroplane", "emoji": "✈️", "sfx": "plane", "phrase": "飛機，喺個天飛得高高嘅飛機。"}, {"id": "taxi", "char": "的士", "flashCat": "transport", "en": "Taxi", "emoji": "🚕", "sfx": "taxi", "phrase": "的士，紅紅地車我哋返屋企嘅的士。"}, {"id": "bike", "char": "單車", "flashCat": "transport", "en": "Bicycle", "emoji": "🚲", "sfx": "bike", "phrase": "單車，叮叮響踩腳踏嘅單車。"}, {"id": "dad", "char": "爸爸", "flashCat": "life", "en": "Daddy", "emoji": "👨", "sfx": "dad", "phrase": "爸爸，最錫你嘅好爸爸。"}, {"id": "mum", "char": "媽媽", "flashCat": "life", "en": "Mummy", "emoji": "👩", "sfx": "mum", "phrase": "媽媽，溫柔錫你嘅好媽媽。"}, {"id": "star", "char": "星", "flashCat": "life", "en": "Star", "emoji": "⭐", "sfx": "star", "phrase": "星，夜晚閃下閃下嘅星星。"}, {"id": "ball", "char": "波", "flashCat": "life", "en": "Ball", "emoji": "⚽", "sfx": "ball", "phrase": "波，彈下彈下好好玩嘅皮波。"}, {"id": "book", "char": "書", "flashCat": "life", "en": "Book", "emoji": "📚", "sfx": "book", "phrase": "書，講好多好玩故事嘅圖書。"}, {"id": "cup", "char": "杯", "flashCat": "life", "en": "Cup", "emoji": "🥤", "sfx": "cup", "phrase": "杯，用嚟裝水飲嘅水杯。"}];
     const STICKERS = [{"id": "stk1", "stars": 5, "emoji": "🌟", "name": "閃閃小星"}, {"id": "stk2", "stars": 10, "emoji": "🐱", "name": "乖巧小貓"}, {"id": "stk3", "stars": 15, "emoji": "🌈", "name": "彩虹寶寶"}, {"id": "stk4", "stars": 20, "emoji": "🐼", "name": "熊貓朋友"}, {"id": "stk5", "stars": 25, "emoji": "🚀", "name": "太空火箭"}, {"id": "stk6", "stars": 30, "emoji": "🦄", "name": "夢幻獨角獸"}, {"id": "stk7", "stars": 35, "emoji": "🐬", "name": "快樂海豚"}, {"id": "stk8", "stars": 40, "emoji": "🍦", "name": "甜筒雪糕"}, {"id": "stk9", "stars": 45, "emoji": "🦖", "name": "恐龍勇士"}, {"id": "stk10", "stars": 50, "emoji": "🏰", "name": "魔法城堡"}, {"id": "stk11", "stars": 55, "emoji": "🎨", "name": "畫家調色盤"}, {"id": "stk12", "stars": 60, "emoji": "👑", "name": "粵語小達人皇冠"}];
 
+    const COMPOUND_PARTS = [
+      {"id": "big", "char": "大", "en": "Big", "emoji": "🌟", "isNew": true},
+      {"id": "small", "char": "小", "en": "Small", "emoji": "✨", "isNew": true},
+      {"id": "wu", "char": "烏", "en": "Black", "emoji": "🖤", "isNew": true},
+      {"id": "min", "char": "綿", "en": "Fluffy", "emoji": "☁️", "isNew": true},
+      {"id": "hoi", "char": "開", "en": "Open", "emoji": "🔓", "isNew": true},
+      {"id": "paak", "char": "拍", "en": "Clap", "emoji": "🙌", "isNew": true},
+      {"id": "yam", "char": "飲", "en": "Drink", "emoji": "🥛", "isNew": true},
+      {"id": "fire", "char": "火", "en": "Fire", "emoji": "🔥", "isNew": false},
+      {"id": "car", "char": "車", "en": "Car", "emoji": "🚗", "isNew": false},
+      {"id": "mountain", "char": "山", "en": "Mountain", "emoji": "⛰️", "isNew": false},
+      {"id": "tree", "char": "木", "en": "Tree", "emoji": "🌳", "isNew": false},
+      {"id": "horse", "char": "馬", "en": "Horse", "emoji": "🐴", "isNew": false},
+      {"id": "door", "char": "門", "en": "Door", "emoji": "🚪", "isNew": false},
+      {"id": "mouth", "char": "口", "en": "Mouth", "emoji": "👄", "isNew": false},
+      {"id": "sheep", "char": "羊", "en": "Sheep", "emoji": "🐑", "isNew": false},
+      {"id": "rain", "char": "雨", "en": "Rain", "emoji": "🌧️", "isNew": false},
+      {"id": "umbrella", "char": "傘", "en": "Umbrella", "emoji": "☂️", "isNew": false},
+      {"id": "elephant", "char": "象", "en": "Elephant", "emoji": "🐘", "isNew": false},
+      {"id": "bird", "char": "鳥", "en": "Bird", "emoji": "🐦", "isNew": false},
+      {"id": "fish", "char": "魚", "en": "Fish", "emoji": "🐟", "isNew": false},
+      {"id": "heart", "char": "心", "en": "Heart", "emoji": "❤️", "isNew": false},
+      {"id": "turtle", "char": "龜", "en": "Turtle", "emoji": "🐢", "isNew": false},
+      {"id": "hand", "char": "手", "en": "Hand", "emoji": "✋", "isNew": false},
+      {"id": "water", "char": "水", "en": "Water", "emoji": "💧", "isNew": false}
+    ];
+    const COMPOUND_PARTS_MAP = Object.fromEntries(COMPOUND_PARTS.map(p => [p.id, p]));
+
+    const COMPOUND_WORDS = [
+      {"id": "train", "route": "A", "word": "火車", "first": "fire", "second": "car", "en": "Train", "emoji": "🚂", "sfx": "train", "phrase": "火，加，車，變咗——火車。"},
+      {"id": "volcano", "route": "A", "word": "火山", "first": "fire", "second": "mountain", "en": "Volcano", "emoji": "🌋", "sfx": "fire", "phrase": "火，加，山，變咗——火山。"},
+      {"id": "rocking_horse", "route": "A", "word": "木馬", "first": "tree", "second": "horse", "en": "Rocking horse", "emoji": "🎠", "sfx": "horse", "phrase": "木，加，馬，變咗——木馬。"},
+      {"id": "carriage", "route": "A", "word": "馬車", "first": "horse", "second": "car", "en": "Carriage", "emoji": "🐎", "sfx": "horse", "phrase": "馬，加，車，變咗——馬車。"},
+      {"id": "doorway", "route": "A", "word": "門口", "first": "door", "second": "mouth", "en": "Doorway", "emoji": "🚪", "sfx": "door", "phrase": "門，加，口，變咗——門口。"},
+      {"id": "goat", "route": "A", "word": "山羊", "first": "mountain", "second": "sheep", "en": "Goat", "emoji": "🐐", "sfx": "sheep", "phrase": "山，加，羊，變咗——山羊。"},
+      {"id": "rain_umbrella", "route": "A", "word": "雨傘", "first": "rain", "second": "umbrella", "en": "Umbrella", "emoji": "☂️", "sfx": "umbrella", "phrase": "雨，加，傘，變咗——雨傘，即係遮呀。"},
+      {"id": "big_elephant", "route": "B", "word": "大象", "first": "big", "second": "elephant", "en": "Elephant", "emoji": "🐘", "sfx": "elephant", "phrase": "大，加，象，變咗——大象。"},
+      {"id": "heavy_rain", "route": "B", "word": "大雨", "first": "big", "second": "rain", "en": "Heavy rain", "emoji": "⛈️", "sfx": "rain", "phrase": "大，加，雨，變咗——大雨。"},
+      {"id": "front_door", "route": "B", "word": "大門", "first": "big", "second": "door", "en": "Front door", "emoji": "🏛️", "sfx": "door", "phrase": "大，加，門，變咗——大門。"},
+      {"id": "little_bird", "route": "B", "word": "小鳥", "first": "small", "second": "bird", "en": "Little bird", "emoji": "🐥", "sfx": "bird", "phrase": "小，加，鳥，變咗——小鳥，即係雀仔呀。"},
+      {"id": "little_fish", "route": "B", "word": "小魚", "first": "small", "second": "fish", "en": "Little fish", "emoji": "🐠", "sfx": "fish", "phrase": "小，加，魚，變咗——小魚。"},
+      {"id": "be_careful", "route": "B", "word": "小心", "first": "small", "second": "heart", "en": "Be careful", "emoji": "⚠️", "sfx": "heart", "phrase": "小，加，心，變咗——小心。行路要小心呀。"},
+      {"id": "sea_turtle", "route": "C", "word": "烏龜", "first": "wu", "second": "turtle", "en": "Turtle", "emoji": "🐢", "sfx": "turtle", "phrase": "烏，加，龜，變咗——烏龜。"},
+      {"id": "fluffy_sheep", "route": "C", "word": "綿羊", "first": "min", "second": "sheep", "en": "Sheep", "emoji": "🐑", "sfx": "sheep", "phrase": "綿，加，羊，變咗——綿羊。"},
+      {"id": "open_door", "route": "C", "word": "開門", "first": "hoi", "second": "door", "en": "Open the door", "emoji": "🚪", "sfx": "door", "phrase": "開，加，門，變咗——開門。"},
+      {"id": "clap_hands", "route": "C", "word": "拍手", "first": "paak", "second": "hand", "en": "Clap hands", "emoji": "👏", "sfx": "hand", "phrase": "拍，加，手，變咗——拍手。"},
+      {"id": "drink_water", "route": "C", "word": "飲水", "first": "yam", "second": "water", "en": "Drink water", "emoji": "🥤", "sfx": "water", "phrase": "飲，加，水，變咗——飲水。"}
+    ];
+
     const ALL_WORDS = [
       ...PICTOGRAPHS.map(w => ({ ...w, isPictograph: true, audioSrc: `audio/${w.id}.mp3` })),
       ...LIFE_WORDS.map(w => ({ ...w, isPictograph: false, audioSrc: `audio/${w.id}.mp3` }))
@@ -2023,6 +2541,7 @@
       flashSeen: "beta_yue_hub_flashcards_v1",
       quizCorrect: "beta_yue_hub_quiz_correct_v1",
       matchWins: "beta_yue_hub_match_wins_v1",
+      trainDone: "beta_yue_hub_train_done_v1",
       stickers: "beta_yue_hub_stickers_v1",
       mp3Mode: "beta_yue_hub_mp3_mode_v2",
       mp3Voice: "beta_yue_hub_mp3_voice_v1",
@@ -2038,6 +2557,7 @@
 
     let pictoStars = readSet(KEYS.pictoStars);
     let flashSeen = readSet(KEYS.flashSeen);
+    let trainDone = readSet(KEYS.trainDone);
     let unlockedStickers = readSet(KEYS.stickers);
     let quizCorrectCount = parseInt(localStorage.getItem(KEYS.quizCorrect) || "0", 10) || 0;
     let matchWins = parseInt(localStorage.getItem(KEYS.matchWins) || "0", 10) || 0;
@@ -2054,9 +2574,9 @@
     let speechSessionId = 0;
 
     function getTotalStars() {
-      // 1 star per completed pictograph + 1 star per 2 tapped flashcards + 1 star per correct quiz + 1 star per match round win
+      // 1 star per completed pictograph + 1 star per 2 tapped flashcards + 1 star per correct quiz + 1 star per match win + 1 star per newly built compound word
       const flashBonus = Math.floor(flashSeen.size / 2);
-      return pictoStars.size + flashBonus + quizCorrectCount + matchWins;
+      return pictoStars.size + flashBonus + quizCorrectCount + matchWins + trainDone.size;
     }
 
     function saveAllProgress() {
@@ -2065,6 +2585,7 @@
         localStorage.setItem(KEYS.flashSeen, JSON.stringify([...flashSeen]));
         localStorage.setItem(KEYS.quizCorrect, String(quizCorrectCount));
         localStorage.setItem(KEYS.matchWins, String(matchWins));
+        localStorage.setItem(KEYS.trainDone, JSON.stringify([...trainDone]));
         localStorage.setItem(KEYS.stickers, JSON.stringify([...unlockedStickers]));
       } catch (_) {}
       checkStickerUnlocks();
@@ -2097,6 +2618,8 @@
       document.getElementById("hub-quiz-badge").textContent = `答啱 ${quizCorrectCount} 題`;
       const matchBadge = document.getElementById("hub-match-badge");
       if (matchBadge) matchBadge.textContent = `玩咗 ${matchWins} 局`;
+      const trainBadge = document.getElementById("hub-train-badge");
+      if (trainBadge) trainBadge.textContent = `已砌 ${trainDone.size} / ${COMPOUND_WORDS.length}`;
       const nextStk = STICKERS.find(s => !unlockedStickers.has(s.id));
       document.getElementById("hub-progress-line").textContent = nextStk
         ? `已儲到 ${total} 粒星，仲差 ${nextStk.stars - total} 粒星解鎖「${nextStk.name}」貼紙！`
@@ -2675,6 +3198,7 @@
       flash: { icon: "卡", title: "點讀認字卡", short: "認字卡", showHome: true },
       quiz: { icon: "搵", title: "聽聲搵字大挑戰", short: "聽聲搵字", showHome: true },
       match: { icon: "友", title: "搵朋友", short: "搵朋友", showHome: true },
+      train: { icon: "車", title: "詞語火車", short: "詞語火車", showHome: true },
       sticker: { icon: "賞", title: "我的貼紙簿", short: "貼紙簿", showHome: true }
     };
 
@@ -2699,11 +3223,6 @@
     }
 
     function switchView(name, opts = {}) {
-      if (name === "train" && !document.getElementById("view-train")) {
-        showToast("🚂 詞語小火車準備緊，Phase 2 就開出喇！");
-        playWordSFX("train");
-        return;
-      }
       if (!VIEW_META[name]) return;
       if (name === activeView && !opts.force) return;
       stopAllSpeech();
@@ -2712,6 +3231,7 @@
         qNextTimer = null;
       }
       if (typeof clearMatchTimers === "function") clearMatchTimers();
+      if (typeof clearTrainTimers === "function") clearTrainTimers();
 
       const prevView = activeView;
       if (name === "hub") {
@@ -2752,6 +3272,11 @@
       if (name === "match") {
         if (!opts.isBack || !mCards.length || mRoundDone) {
           startMatchRound();
+        }
+      }
+      if (name === "train") {
+        if (!opts.isBack || !tTarget || tLocked) {
+          loadTrainQuestion(false);
         }
       }
       if (name === "sticker") {
@@ -3625,6 +4150,260 @@
     });
 
     /* =====================================================================
+       9C. MODULE F: 詞語小火車 (3 Routes, 18 Compounds, Anti-Collision Guard)
+    ===================================================================== */
+    // Real-Cantonese collision table: prevents distractors that form another valid everyday compound word!
+    const TRAIN_CONFLICT_SECONDS = {
+      fire: ["car", "mountain", "heart"],
+      tree: ["horse", "door", "fish", "car"],
+      horse: ["car", "mouth"],
+      door: ["mouth"],
+      mountain: ["sheep", "water", "fire", "bird", "door"],
+      rain: ["umbrella", "water"],
+      big: ["elephant", "rain", "door", "mountain", "fire", "water", "tree", "horse", "sheep", "bird", "fish", "turtle"],
+      small: ["bird", "fish", "heart", "elephant", "horse", "sheep", "turtle", "mouth"],
+      wu: ["turtle"],
+      min: ["sheep"],
+      hoi: ["door", "mouth", "car", "heart", "water", "fire"],
+      paak: ["hand", "door"],
+      yam: ["water"]
+    };
+    const TRAIN_PLATFORM_POOL = ["car", "mountain", "horse", "mouth", "sheep", "umbrella", "elephant", "rain", "door", "bird", "fish", "heart", "turtle", "hand", "water"];
+
+    let tRoute = "A";          // "A" | "B" | "C" | "all"
+    let tOptCount = 2;         // 2 | 3
+    let tTarget = null;
+    let tLocked = false;
+    let tRoundId = 0;
+    let tNextTimer = null;
+    let tBounceTimer = null;
+    let tRouteCursor = { A: 0, B: 0, C: 0, all: 0 };
+
+    const tConsistEl = document.getElementById("t-consist");
+    const tCarLeftChar = document.getElementById("t-car-left-char");
+    const tCarLeftIcon = document.getElementById("t-car-left-icon");
+    const tCarRight = document.getElementById("t-car-right");
+    const tCarRightContent = document.getElementById("t-car-right-content");
+    const tCoupler = document.getElementById("t-coupler");
+    const tDestEmoji = document.getElementById("t-dest-emoji");
+    const tOptionsEl = document.getElementById("t-options");
+    const tFeedbackEl = document.getElementById("t-feedback");
+    const tProgPill = document.getElementById("t-prog-pill");
+    const tEnBubble = document.getElementById("t-en-bubble");
+    const tEnBtn = document.getElementById("t-en-btn");
+    const tResultOverlay = document.getElementById("t-result-overlay");
+
+    function clearTrainTimers() {
+      if (tNextTimer) { clearTimeout(tNextTimer); tNextTimer = null; }
+      if (tBounceTimer) { clearTimeout(tBounceTimer); tBounceTimer = null; }
+    }
+
+    function getTrainRouteWords() {
+      if (tRoute === "all") return COMPOUND_WORDS;
+      return COMPOUND_WORDS.filter(cw => cw.route === tRoute);
+    }
+
+    function pickTrainDistractors(item, count) {
+      const forbidden = new Set([item.second, item.first]);
+      // Automatically forbid EVERY second character of any compound sharing the same first character
+      COMPOUND_WORDS.forEach(cw => {
+        if (cw.first === item.first) forbidden.add(cw.second);
+      });
+      // Forbid real-Cantonese colliding second characters
+      (TRAIN_CONFLICT_SECONDS[item.first] || []).forEach(id => forbidden.add(id));
+
+      const safe = shuffleArr(TRAIN_PLATFORM_POOL.filter(id => !forbidden.has(id)));
+      const picks = safe.slice(0, count);
+      // Fallback (should never trigger, since every first has >= 5 safe distractors)
+      if (picks.length < count) {
+        const extra = shuffleArr(TRAIN_PLATFORM_POOL.filter(id => id !== item.second && !picks.includes(id)));
+        while (picks.length < count && extra.length) picks.push(extra.shift());
+      }
+      return picks;
+    }
+
+    function speakTrainFirstPart() {
+      if (!tTarget) return;
+      const p = COMPOUND_PARTS_MAP[tTarget.first];
+      if (!p) return;
+      speakCantonese(p.char, `part_${p.id}`);
+    }
+
+    function loadTrainQuestion(autoSpeak = false) {
+      clearTrainTimers();
+      stopAllSpeech();
+      tRoundId += 1;
+      tLocked = false;
+      tResultOverlay.classList.remove("show");
+      tConsistEl.classList.remove("snapped");
+      tCarRight.classList.remove("filled", "wobble-anim");
+      tCoupler.textContent = "＋";
+      tCarRightContent.className = "train-car-q";
+      tCarRightContent.textContent = "？";
+
+      const list = getTrainRouteWords();
+      const idx = tRouteCursor[tRoute] % list.length;
+      tRouteCursor[tRoute] = (idx + 1) % list.length;
+      tTarget = list[idx];
+
+      const p1 = COMPOUND_PARTS_MAP[tTarget.first];
+      tCarLeftChar.textContent = p1.char;
+      tCarLeftIcon.textContent = p1.emoji;
+      tDestEmoji.textContent = tTarget.emoji;
+      tProgPill.textContent = `🚂 已砌 ${trainDone.size} / ${COMPOUND_WORDS.length} 詞`;
+
+      tEnBubble.textContent = tTarget.en;
+      tEnBubble.classList.remove("show");
+      tEnBtn.classList.remove("active");
+
+      tFeedbackEl.className = "train-feedback";
+      tFeedbackEl.textContent = `邊個字同「${p1.char}」拍埋一齊呀？`;
+
+      const distractors = pickTrainDistractors(tTarget, tOptCount - 1);
+      const choiceIds = shuffleArr([tTarget.second, ...distractors]);
+
+      tOptionsEl.className = `train-options${tOptCount === 3 ? " cols-3" : ""}`;
+      tOptionsEl.innerHTML = "";
+      choiceIds.forEach(partId => {
+        const part = COMPOUND_PARTS_MAP[partId];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "train-opt-card";
+        btn.dataset.partId = partId;
+        btn.innerHTML = `<span class="train-opt-char">${part.char}</span>`;
+        btn.addEventListener("click", () => handleTrainPick(part, btn));
+        tOptionsEl.appendChild(btn);
+      });
+
+      // Preload first part, compound phrase, and retry clip in background
+      if (hasUnlockedAudio) {
+        preloadMp3Clip(`part_${tTarget.first}`);
+        preloadMp3Clip(`cmp_${tTarget.id}`);
+        preloadMp3Clip("sys_train_retry");
+        choiceIds.forEach(pid => preloadMp3Clip(`part_${pid}`));
+      }
+      if (autoSpeak && hasUnlockedAudio) speakTrainFirstPart();
+    }
+
+    function handleTrainPick(part, btn) {
+      ensureAudioCtx();
+      if (tLocked || !tTarget) return;
+
+      if (part.id === tTarget.second) {
+        // MAGIC SNAP!
+        tLocked = true;
+        const myRound = tRoundId;
+        btn.classList.add("correct");
+        triggerPop(btn);
+        tCarRight.classList.add("filled");
+        tCarRightContent.className = "train-car-char";
+        tCarRightContent.textContent = part.char;
+        tCoupler.textContent = "✨";
+        tConsistEl.classList.add("snapped");
+
+        const isNew = !trainDone.has(tTarget.id);
+        trainDone.add(tTarget.id);
+        saveAllProgress();
+        tProgPill.textContent = `🚂 已砌 ${trainDone.size} / ${COMPOUND_WORDS.length} 詞`;
+
+        tFeedbackEl.className = "train-feedback good";
+        tFeedbackEl.textContent = isNew ? `🎉 砌成「${tTarget.word}」！獎勵 ⭐ +1！` : `🎉 砌成「${tTarget.word}」！好叻呀！`;
+
+        playWordSFX(tTarget.sfx);
+        playVictoryChime();
+        spawnStars(tConsistEl);
+
+        document.getElementById("t-res-emoji").textContent = tTarget.emoji;
+        document.getElementById("t-res-word").textContent = tTarget.word;
+        document.getElementById("t-res-phrase").textContent = tTarget.phrase;
+
+        // Show magic result showcase right after carriage snaps (~380ms)
+        tBounceTimer = setTimeout(() => {
+          if (myRound === tRoundId && activeView === "train") {
+            tResultOverlay.classList.add("show");
+            spawnStars(tResultOverlay);
+          }
+        }, 380);
+
+        let scheduled = false;
+        const scheduleNext = (delayMs) => {
+          if (scheduled || myRound !== tRoundId) return;
+          scheduled = true;
+          clearTimeout(tNextTimer);
+          tNextTimer = setTimeout(() => {
+            if (activeView === "train" && tLocked && myRound === tRoundId) {
+              loadTrainQuestion(false);
+            }
+          }, delayMs);
+        };
+
+        const spoken = tTarget.phrase.replace(/——/g, "，");
+        speakCantonese(spoken, `cmp_${tTarget.id}`, () => scheduleNext(950));
+        // Safety fallback so missing audio or iOS hiccup never freezes the train
+        if (!scheduled) {
+          tNextTimer = setTimeout(() => scheduleNext(0), 11000);
+        }
+      } else {
+        // Gentle bounce back (zero red X, zero penalty!)
+        tLocked = true;
+        btn.classList.add("wrong");
+        tCarRightContent.className = "train-car-char";
+        tCarRightContent.textContent = part.char;
+        tCarRight.classList.remove("wobble-anim");
+        void tCarRight.offsetWidth;
+        tCarRight.classList.add("wobble-anim");
+        playSoftTryAgain();
+        tFeedbackEl.className = "train-feedback retry";
+        tFeedbackEl.textContent = "咦，未砌到一齊喎，再試下搵另一個字啦！";
+        speakCantonese("咦，未砌到一齊喎，再試下啦。", "sys_train_retry");
+
+        const myRound = tRoundId;
+        tBounceTimer = setTimeout(() => {
+          if (myRound !== tRoundId) return;
+          btn.classList.remove("wrong");
+          tCarRight.classList.remove("wobble-anim");
+          tCarRightContent.className = "train-car-q";
+          tCarRightContent.textContent = "？";
+          tLocked = false;
+        }, 720);
+      }
+    }
+
+    document.querySelectorAll("#t-route-bar .train-route-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        ensureAudioCtx();
+        document.querySelectorAll("#t-route-bar .train-route-btn").forEach(x => x.classList.remove("active"));
+        btn.classList.add("active");
+        tRoute = btn.dataset.troute;
+        loadTrainQuestion(false);
+      });
+    });
+    document.querySelectorAll("#t-count-group .match-opt-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        ensureAudioCtx();
+        document.querySelectorAll("#t-count-group .match-opt-btn").forEach(x => x.classList.remove("active"));
+        btn.classList.add("active");
+        tOptCount = parseInt(btn.dataset.tcount, 10);
+        // Rewind cursor 1 step so switching 2/3 options stays on same word cleanly
+        const list = getTrainRouteWords();
+        tRouteCursor[tRoute] = (tRouteCursor[tRoute] - 1 + list.length) % list.length;
+        loadTrainQuestion(false);
+      });
+    });
+    document.getElementById("t-car-left").addEventListener("click", () => { ensureAudioCtx(); triggerPop(document.getElementById("t-car-left")); speakTrainFirstPart(); });
+    document.getElementById("t-speak-first-btn").addEventListener("click", () => { ensureAudioCtx(); speakTrainFirstPart(); });
+    document.getElementById("t-next-btn").addEventListener("click", () => { ensureAudioCtx(); loadTrainQuestion(false); });
+    document.getElementById("t-res-next-btn").addEventListener("click", () => { ensureAudioCtx(); loadTrainQuestion(false); });
+    tEnBtn.addEventListener("click", () => {
+      ensureAudioCtx();
+      if (!tTarget) return;
+      tEnBubble.textContent = tTarget.en;
+      const show = tEnBubble.classList.toggle("show");
+      tEnBtn.classList.toggle("active", show);
+      if (show) speakEnglish(tTarget.en);
+    });
+
+    /* =====================================================================
        10. DRAWERS, VOICE MODAL (1.5s Parent Long-Press Gate) & WELCOME
     ===================================================================== */
     const drawerModal = document.getElementById("drawer-modal");
@@ -3761,13 +4540,14 @@
     });
     document.getElementById("reset-progress-btn").addEventListener("click", () => {
       if (confirm("確定要重設全部星星、認字同貼紙進度？")) {
-        pictoStars.clear(); flashSeen.clear(); unlockedStickers.clear(); quizCorrectCount = 0; matchWins = 0;
+        pictoStars.clear(); flashSeen.clear(); trainDone.clear(); unlockedStickers.clear(); quizCorrectCount = 0; matchWins = 0;
         saveAllProgress();
         if (activeView === "picto") document.getElementById("p-star-badge").classList.remove("visible");
         if (activeView === "flash") document.getElementById("f-star-badge").classList.remove("visible");
         if (activeView === "sticker") renderStickers();
         if (activeView === "quiz") document.getElementById("q-score-pill").textContent = "答啱 0 題";
         if (activeView === "match") startMatchRound();
+        if (activeView === "train") loadTrainQuestion(false);
         showToast("已重設全部進度");
       }
     });

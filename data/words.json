@@ -1132,5 +1132,375 @@
       "audioSrc": "audio/cup.mp3",
       "highlight": null
     }
+  ],
+  "compoundParts": [
+    {
+      "id": "big",
+      "char": "大",
+      "en": "Big",
+      "emoji": "🌟",
+      "isNew": true
+    },
+    {
+      "id": "small",
+      "char": "小",
+      "en": "Small",
+      "emoji": "✨",
+      "isNew": true
+    },
+    {
+      "id": "wu",
+      "char": "烏",
+      "en": "Black",
+      "emoji": "🖤",
+      "isNew": true
+    },
+    {
+      "id": "min",
+      "char": "綿",
+      "en": "Fluffy",
+      "emoji": "☁️",
+      "isNew": true
+    },
+    {
+      "id": "hoi",
+      "char": "開",
+      "en": "Open",
+      "emoji": "🔓",
+      "isNew": true
+    },
+    {
+      "id": "paak",
+      "char": "拍",
+      "en": "Clap",
+      "emoji": "🙌",
+      "isNew": true
+    },
+    {
+      "id": "yam",
+      "char": "飲",
+      "en": "Drink",
+      "emoji": "🥛",
+      "isNew": true
+    },
+    {
+      "id": "fire",
+      "char": "火",
+      "en": "Fire",
+      "emoji": "🔥",
+      "isNew": false
+    },
+    {
+      "id": "car",
+      "char": "車",
+      "en": "Car",
+      "emoji": "🚗",
+      "isNew": false
+    },
+    {
+      "id": "mountain",
+      "char": "山",
+      "en": "Mountain",
+      "emoji": "⛰️",
+      "isNew": false
+    },
+    {
+      "id": "tree",
+      "char": "木",
+      "en": "Tree",
+      "emoji": "🌳",
+      "isNew": false
+    },
+    {
+      "id": "horse",
+      "char": "馬",
+      "en": "Horse",
+      "emoji": "🐴",
+      "isNew": false
+    },
+    {
+      "id": "door",
+      "char": "門",
+      "en": "Door",
+      "emoji": "🚪",
+      "isNew": false
+    },
+    {
+      "id": "mouth",
+      "char": "口",
+      "en": "Mouth",
+      "emoji": "👄",
+      "isNew": false
+    },
+    {
+      "id": "sheep",
+      "char": "羊",
+      "en": "Sheep",
+      "emoji": "🐑",
+      "isNew": false
+    },
+    {
+      "id": "rain",
+      "char": "雨",
+      "en": "Rain",
+      "emoji": "🌧️",
+      "isNew": false
+    },
+    {
+      "id": "umbrella",
+      "char": "傘",
+      "en": "Umbrella",
+      "emoji": "☂️",
+      "isNew": false
+    },
+    {
+      "id": "elephant",
+      "char": "象",
+      "en": "Elephant",
+      "emoji": "🐘",
+      "isNew": false
+    },
+    {
+      "id": "bird",
+      "char": "鳥",
+      "en": "Bird",
+      "emoji": "🐦",
+      "isNew": false
+    },
+    {
+      "id": "fish",
+      "char": "魚",
+      "en": "Fish",
+      "emoji": "🐟",
+      "isNew": false
+    },
+    {
+      "id": "heart",
+      "char": "心",
+      "en": "Heart",
+      "emoji": "❤️",
+      "isNew": false
+    },
+    {
+      "id": "turtle",
+      "char": "龜",
+      "en": "Turtle",
+      "emoji": "🐢",
+      "isNew": false
+    },
+    {
+      "id": "hand",
+      "char": "手",
+      "en": "Hand",
+      "emoji": "✋",
+      "isNew": false
+    },
+    {
+      "id": "water",
+      "char": "水",
+      "en": "Water",
+      "emoji": "💧",
+      "isNew": false
+    }
+  ],
+  "compoundWords": [
+    {
+      "id": "train",
+      "route": "A",
+      "word": "火車",
+      "first": "fire",
+      "second": "car",
+      "en": "Train",
+      "emoji": "🚂",
+      "sfx": "train",
+      "phrase": "火，加，車，變咗——火車。"
+    },
+    {
+      "id": "volcano",
+      "route": "A",
+      "word": "火山",
+      "first": "fire",
+      "second": "mountain",
+      "en": "Volcano",
+      "emoji": "🌋",
+      "sfx": "fire",
+      "phrase": "火，加，山，變咗——火山。"
+    },
+    {
+      "id": "rocking_horse",
+      "route": "A",
+      "word": "木馬",
+      "first": "tree",
+      "second": "horse",
+      "en": "Rocking horse",
+      "emoji": "🎠",
+      "sfx": "horse",
+      "phrase": "木，加，馬，變咗——木馬。"
+    },
+    {
+      "id": "carriage",
+      "route": "A",
+      "word": "馬車",
+      "first": "horse",
+      "second": "car",
+      "en": "Carriage",
+      "emoji": "🐎",
+      "sfx": "horse",
+      "phrase": "馬，加，車，變咗——馬車。"
+    },
+    {
+      "id": "doorway",
+      "route": "A",
+      "word": "門口",
+      "first": "door",
+      "second": "mouth",
+      "en": "Doorway",
+      "emoji": "🚪",
+      "sfx": "door",
+      "phrase": "門，加，口，變咗——門口。"
+    },
+    {
+      "id": "goat",
+      "route": "A",
+      "word": "山羊",
+      "first": "mountain",
+      "second": "sheep",
+      "en": "Goat",
+      "emoji": "🐐",
+      "sfx": "sheep",
+      "phrase": "山，加，羊，變咗——山羊。"
+    },
+    {
+      "id": "rain_umbrella",
+      "route": "A",
+      "word": "雨傘",
+      "first": "rain",
+      "second": "umbrella",
+      "en": "Umbrella",
+      "emoji": "☂️",
+      "sfx": "umbrella",
+      "phrase": "雨，加，傘，變咗——雨傘，即係遮呀。"
+    },
+    {
+      "id": "big_elephant",
+      "route": "B",
+      "word": "大象",
+      "first": "big",
+      "second": "elephant",
+      "en": "Elephant",
+      "emoji": "🐘",
+      "sfx": "elephant",
+      "phrase": "大，加，象，變咗——大象。"
+    },
+    {
+      "id": "heavy_rain",
+      "route": "B",
+      "word": "大雨",
+      "first": "big",
+      "second": "rain",
+      "en": "Heavy rain",
+      "emoji": "⛈️",
+      "sfx": "rain",
+      "phrase": "大，加，雨，變咗——大雨。"
+    },
+    {
+      "id": "front_door",
+      "route": "B",
+      "word": "大門",
+      "first": "big",
+      "second": "door",
+      "en": "Front door",
+      "emoji": "🏛️",
+      "sfx": "door",
+      "phrase": "大，加，門，變咗——大門。"
+    },
+    {
+      "id": "little_bird",
+      "route": "B",
+      "word": "小鳥",
+      "first": "small",
+      "second": "bird",
+      "en": "Little bird",
+      "emoji": "🐥",
+      "sfx": "bird",
+      "phrase": "小，加，鳥，變咗——小鳥，即係雀仔呀。"
+    },
+    {
+      "id": "little_fish",
+      "route": "B",
+      "word": "小魚",
+      "first": "small",
+      "second": "fish",
+      "en": "Little fish",
+      "emoji": "🐠",
+      "sfx": "fish",
+      "phrase": "小，加，魚，變咗——小魚。"
+    },
+    {
+      "id": "be_careful",
+      "route": "B",
+      "word": "小心",
+      "first": "small",
+      "second": "heart",
+      "en": "Be careful",
+      "emoji": "⚠️",
+      "sfx": "heart",
+      "phrase": "小，加，心，變咗——小心。行路要小心呀。"
+    },
+    {
+      "id": "sea_turtle",
+      "route": "C",
+      "word": "烏龜",
+      "first": "wu",
+      "second": "turtle",
+      "en": "Turtle",
+      "emoji": "🐢",
+      "sfx": "turtle",
+      "phrase": "烏，加，龜，變咗——烏龜。"
+    },
+    {
+      "id": "fluffy_sheep",
+      "route": "C",
+      "word": "綿羊",
+      "first": "min",
+      "second": "sheep",
+      "en": "Sheep",
+      "emoji": "🐑",
+      "sfx": "sheep",
+      "phrase": "綿，加，羊，變咗——綿羊。"
+    },
+    {
+      "id": "open_door",
+      "route": "C",
+      "word": "開門",
+      "first": "hoi",
+      "second": "door",
+      "en": "Open the door",
+      "emoji": "🚪",
+      "sfx": "door",
+      "phrase": "開，加，門，變咗——開門。"
+    },
+    {
+      "id": "clap_hands",
+      "route": "C",
+      "word": "拍手",
+      "first": "paak",
+      "second": "hand",
+      "en": "Clap hands",
+      "emoji": "👏",
+      "sfx": "hand",
+      "phrase": "拍，加，手，變咗——拍手。"
+    },
+    {
+      "id": "drink_water",
+      "route": "C",
+      "word": "飲水",
+      "first": "yam",
+      "second": "water",
+      "en": "Drink water",
+      "emoji": "🥤",
+      "sfx": "water",
+      "phrase": "飲，加，水，變咗——飲水。"
+    }
   ]
 }

@@ -42,6 +42,8 @@ def build_jobs(data: dict, voice_key: str) -> list[tuple[str, str]]:
         (os.path.join(out_dir, "sys_correct_3.mp3"), "啱晒喎！"),
         (os.path.join(out_dir, "sys_retry.mp3"), "爭少少喎，再試多次啦！"),
         (os.path.join(out_dir, "sys_test.mp3"), VOICES[voice_key]["test_text"]),
+        (os.path.join(out_dir, "sys_match_win.mp3"), "搵啱朋友喇！"),
+        (os.path.join(out_dir, "sys_train_retry.mp3"), "咦，未砌到一齊喎，再試下啦。"),
     ]
     for s in data.get("stickers", []):
         jobs.append((
@@ -51,6 +53,12 @@ def build_jobs(data: dict, voice_key: str) -> list[tuple[str, str]]:
     for w in data.get("words", []):
         jobs.append((os.path.join(out_dir, f"{w['id']}.mp3"), clean_tts(w["phrase"])))
         jobs.append((os.path.join(out_dir, f"q_{w['id']}.mp3"), f"邊個係{w['char']}呀。"))
+    for p in data.get("compoundParts", []):
+        jobs.append((os.path.join(out_dir, f"part_{p['id']}.mp3"), f"{p['char']}。"))
+    for cw in data.get("compoundWords", []):
+        # Replace em-dash pause with comma pause so edge-tts reads smoothly in Cantonese
+        spoken = clean_tts(cw["phrase"]).replace("——", "，")
+        jobs.append((os.path.join(out_dir, f"cmp_{cw['id']}.mp3"), spoken))
     return jobs
 
 
