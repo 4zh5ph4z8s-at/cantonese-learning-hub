@@ -1,40 +1,24 @@
 {
   "edge_tts_version": "7.4.3",
-  "elapsed_sec": 252.3,
+  "elapsed_sec": 38.8,
   "voices": {
     "hiumaan": {
       "total": 211,
-      "generated": 40,
-      "skipped": 166,
-      "failed": 5
+      "generated": 4,
+      "skipped": 206,
+      "failed": 1
     },
     "hiugaai": {
       "total": 211,
-      "generated": 45,
-      "skipped": 166,
+      "generated": 0,
+      "skipped": 211,
       "failed": 0
     }
   },
   "aborted": false,
   "errors": [
     {
-      "path": "audio/hiumaan/scn_fish.mp3",
-      "error": "audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md"
-    },
-    {
-      "path": "audio/hiumaan/scn_win_milk.mp3",
-      "error": "audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md"
-    },
-    {
       "path": "audio/hiumaan/scn_moon.mp3",
-      "error": "TimeoutExpired(15s)"
-    },
-    {
-      "path": "audio/hiumaan/scn_door.mp3",
-      "error": "audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md"
-    },
-    {
-      "path": "audio/hiumaan/scn_wrong_door.mp3",
       "error": "audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md"
     }
   ]
