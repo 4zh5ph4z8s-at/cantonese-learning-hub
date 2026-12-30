@@ -439,23 +439,26 @@
     }
     .match-levels {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
       flex-shrink: 0;
     }
     .match-lvl-btn {
-      padding: 8px 6px;
-      border-radius: 18px;
+      padding: 7px 3px;
+      border-radius: 16px;
       border: 2.5px solid var(--line);
       background: var(--card);
       color: var(--ink);
       font-family: inherit;
-      font-size: clamp(12.5px, 3.2vw, 15px);
+      font-size: clamp(11.5px, 3vw, 14.5px);
       font-weight: 900;
       cursor: pointer;
       box-shadow: var(--shadow-sm);
       white-space: nowrap;
       transition: transform 0.12s ease, all 0.14s ease;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .match-lvl-btn:active { transform: scale(0.95); }
     .match-lvl-btn.active {
@@ -532,37 +535,75 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .match-status-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       flex-shrink: 0;
     }
     .match-status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 11px;
+      gap: 5px;
+      padding: 4px 10px;
       border-radius: 999px;
       background: var(--coral-light);
       color: #B84227;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 900;
+      white-space: nowrap;
+    }
+    .match-pic-hint-btn {
+      border: 2px solid var(--line);
+      background: rgba(255, 253, 248, 0.95);
+      color: var(--ink-soft);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.2s ease;
+    }
+    .match-pic-hint-btn.hidden { display: none; }
+    .match-pic-hint-btn:active { transform: scale(0.95); }
+    .match-pic-hint-btn.active {
+      background: #FEF3C7;
+      border-color: #F59E0B;
+      color: #92400E;
+    }
+    .match-pic-hint-btn.pulse-nudge {
+      border-color: #F59E0B;
+      color: #92400E;
+      background: #FFFBEB;
+      animation: hintGlowPulse 1.6s ease-in-out infinite;
+    }
+    @keyframes hintGlowPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.0); }
+      50% { box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.32); }
     }
     .match-refresh-btn {
       border: 2px solid var(--line);
       background: var(--bg);
       color: var(--ink);
       border-radius: 999px;
-      padding: 4px 11px;
+      padding: 4px 10px;
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 800;
       cursor: pointer;
+      white-space: nowrap;
     }
     .match-refresh-btn:active { transform: scale(0.94); }
     .match-board {
       flex: 1;
       min-height: 0;
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: clamp(8px, 2vw, 14px);
       width: 100%;
     }
@@ -581,7 +622,11 @@
       box-shadow: 0 5px 14px rgba(58, 48, 42, 0.06);
       transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, opacity 0.28s ease;
       overflow: hidden;
+      min-width: 0;
       min-height: 0;
+    }
+    .match-card.is-en-card {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F7FBFF 100%);
     }
     .match-card:active { transform: scale(0.95); }
     .match-card.selected {
@@ -621,6 +666,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      position: relative;
+      min-width: 0;
     }
     .match-svg {
       width: 88%;
@@ -640,12 +687,77 @@
       font-weight: 700;
       color: var(--ink);
       line-height: 1.05;
+      transition: transform 0.2s ease;
     }
     .match-char.two-char { font-size: clamp(38px, 10.5vw, 66px); }
     .match-board.rows-3 .match-char { font-size: clamp(44px, 12vw, 72px); }
     .match-board.rows-3 .match-char.two-char { font-size: clamp(32px, 8.8vw, 52px); }
     .match-board.rows-3 .match-emoji { font-size: clamp(42px, 11vw, 66px); }
     .match-board.rows-3 .match-svg { max-width: 112px; max-height: 112px; }
+    /* Level 4 English pure-text card (adaptive British English typography) */
+    .match-en {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Helvetica Neue", Arial, sans-serif;
+      font-size: clamp(24px, 6.2vw, 38px);
+      font-weight: 900;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+      line-height: 1.1;
+      white-space: nowrap;
+      word-break: keep-all;
+      text-align: center;
+      max-width: 100%;
+    }
+    .match-en.en-med { font-size: clamp(21px, 5.4vw, 34px); }
+    .match-en.en-long { font-size: clamp(18.5px, 4.8vw, 29px); letter-spacing: -0.01em; }
+    .match-en.en-xlong { font-size: clamp(16.5px, 4.3vw, 26px); letter-spacing: -0.02em; }
+    .match-board.rows-3 .match-en { font-size: clamp(23px, 6vw, 35px); }
+    .match-board.rows-3 .match-en.en-med { font-size: clamp(20px, 5.1vw, 31px); }
+    .match-board.rows-3 .match-en.en-long { font-size: clamp(17.5px, 4.5vw, 27px); }
+    .match-board.rows-3 .match-en.en-xlong { font-size: clamp(16px, 4.1vw, 24px); }
+    /* Level 4 Chinese card picture hint (zero layout height jump via absolute positioning) */
+    .match-char-hint {
+      position: absolute;
+      top: 5px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.85);
+      width: clamp(34px, 7.2vh, 56px);
+      height: clamp(34px, 7.2vh, 56px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .match-board.rows-3 .match-char-hint {
+      top: 3px;
+      width: clamp(28px, 5.2vh, 44px);
+      height: clamp(28px, 5.2vh, 44px);
+    }
+    .match-char-hint svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .match-char-hint-emoji {
+      font-size: clamp(26px, 5.6vh, 44px);
+      line-height: 1;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.08));
+    }
+    .match-board.rows-3 .match-char-hint-emoji {
+      font-size: clamp(22px, 4.2vh, 34px);
+    }
+    .match-card.hint-shown .match-char-hint {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+    .match-card.hint-shown .match-char {
+      transform: translateY(15px) scale(0.82);
+    }
+    .match-board.rows-3 .match-card.hint-shown .match-char {
+      transform: translateY(12px) scale(0.78);
+    }
+    .en-wrap.hidden { display: none !important; }
     .match-foot {
       display: flex;
       align-items: center;
@@ -2347,7 +2459,11 @@
       .quiz-opt.text-only .quiz-opt-char { font-size: clamp(44px, 14vw, 72px); }
       .quiz-opt.text-only .quiz-opt-char.two-char { font-size: clamp(28px, 8.2vw, 48px); }
       .quiz-opt.text-only .quiz-opt-char.three-char { font-size: clamp(22px, 6.2vw, 35px); }
+      .match-levels { gap: 5px; }
+      .match-lvl-btn { padding: 6px 2px; border-radius: 14px; font-size: clamp(11px, 3vw, 13.5px); }
       .match-stage { border-radius: 24px; padding: 9px 10px; }
+      .match-status-pill { font-size: 11.5px; padding: 4px 8px; }
+      .match-pic-hint-btn, .match-refresh-btn { font-size: 11.5px; padding: 4px 8px; }
       .match-card { border-radius: 20px; padding: 6px; }
       .match-opts-bar { justify-content: flex-start; gap: 5px; }
       .match-opt-btn { font-size: 11.5px; padding: 4px 7px; }
@@ -2637,9 +2753,10 @@
   <section id="view-match" class="view">
     <div class="match-wrap">
       <div class="match-levels" id="m-level-bar">
-        <button type="button" class="match-lvl-btn active" data-mlvl="1">① 圖畫搵字</button>
+        <button type="button" class="match-lvl-btn active" data-mlvl="1">① 圖畫</button>
         <button type="button" class="match-lvl-btn" data-mlvl="2">② 古文字</button>
-        <button type="button" class="match-lvl-btn" data-mlvl="3">③ 翻牌記憶</button>
+        <button type="button" class="match-lvl-btn" data-mlvl="3">③ 翻牌</button>
+        <button type="button" class="match-lvl-btn" data-mlvl="4">④ 英中</button>
       </div>
       <div class="match-opts-bar">
         <div class="match-opt-group" id="m-pairs-group">
@@ -2665,14 +2782,17 @@
       <div class="match-stage">
         <div class="match-status-row">
           <span class="match-status-pill" id="m-status-pill">🧩 已配對 0 / 2 對</span>
-          <button type="button" class="match-refresh-btn" id="m-new-round-btn">🔄 換一局</button>
+          <div class="match-status-actions">
+            <button type="button" class="match-pic-hint-btn hidden" id="m-pic-hint-btn">💡 圖畫提示</button>
+            <button type="button" class="match-refresh-btn" id="m-new-round-btn">🔄 換一局</button>
+          </div>
         </div>
 
         <div class="match-board rows-2" id="m-board"></div>
 
         <div class="match-foot">
           <span class="match-hint-text" id="m-hint-text">點一張圖，再點佢嘅中文字朋友！</span>
-          <div class="en-wrap" style="position:static;">
+          <div class="en-wrap" id="m-en-wrap" style="position:static;">
             <span class="en-bubble" id="m-en-bubble">Sun</span>
             <button type="button" class="en-btn" id="m-en-btn" aria-label="顯示英文提示">EN</button>
           </div>
@@ -4328,11 +4448,11 @@
     }
 
     /* =====================================================================
-       9B. MODULE E: 搵朋友配對 (3 Levels, shapeGroup, 0.8s Morph Merge)
+       9B. MODULE E: 搵朋友配對 (4 Levels, shapeGroup, 0.8s Morph Merge, 英字搵中)
     ===================================================================== */
-    let mLevel = 1;          // 1: 圖畫搵字 (2對), 2: 古文字搵字 (2或3對, 只抽象形), 3: 翻牌記憶 (3對)
+    let mLevel = 1;          // 1: 圖畫, 2: 古文字, 3: 翻牌記憶 (3對), 4: 英字搵中 (2或3對)
     let mScope = "picto";    // "picto" | "life" | "all"
-    let mLevel2Pairs = 2;    // 2 | 3 (only for Level 2)
+    let mLevel2Pairs = 2;    // 2 | 3 (for Levels 1, 2, 4)
     let mDiff = "easy";      // "easy" (新手避同組) | "challenge" (眼力刻意同組)
     let mVoiceMode = "warmup"; // "warmup" (撳卡發聲) | "silent" (靜音, 配啱爆音)
 
@@ -4344,10 +4464,14 @@
     let mRoundDone = false;
     let mLastWord = null;
     let mTimers = [];
+    let mHintVisible = false;
+    let mStreakWrong = 0;
 
     const mBoardEl = document.getElementById("m-board");
     const mStatusPill = document.getElementById("m-status-pill");
+    const mPicHintBtn = document.getElementById("m-pic-hint-btn");
     const mHintText = document.getElementById("m-hint-text");
+    const mEnWrap = document.getElementById("m-en-wrap");
     const mEnBubble = document.getElementById("m-en-bubble");
     const mEnBtn = document.getElementById("m-en-btn");
     const mMergeOverlay = document.getElementById("m-merge-overlay");
@@ -4457,10 +4581,26 @@
         b.classList.toggle("active", parseInt(b.dataset.mlvl, 10) === mLevel);
       });
       const isLvl2 = mLevel === 2;
+      const isLvl4 = mLevel === 4;
       document.getElementById("m-scope-group").classList.toggle("hidden", isLvl2);
       document.getElementById("m-scope-lock").classList.toggle("hidden", !isLvl2);
       document.getElementById("m-pairs-group").classList.toggle("hidden", mLevel === 3);
       document.getElementById("m-diff-group").classList.toggle("hidden", !isLvl2 && mScope === "life");
+
+      // Level 4: show picture hint toggle & hide redundant EN safety-net button
+      if (mPicHintBtn) {
+        mPicHintBtn.classList.toggle("hidden", !isLvl4);
+        mPicHintBtn.classList.toggle("active", isLvl4 && mHintVisible);
+        mPicHintBtn.classList.toggle("pulse-nudge", isLvl4 && mStreakWrong >= 2 && !mHintVisible);
+        mPicHintBtn.textContent = mHintVisible ? "💡 收起圖畫" : "💡 圖畫提示";
+      }
+      if (mEnWrap) {
+        mEnWrap.classList.toggle("hidden", isLvl4);
+        if (isLvl4) {
+          mEnBubble.classList.remove("show");
+          mEnBtn.classList.remove("active");
+        }
+      }
 
       document.querySelectorAll("#m-scope-group .match-opt-btn").forEach(b => b.classList.toggle("active", b.dataset.mscope === mScope));
       document.querySelectorAll("#m-pairs-group .match-opt-btn").forEach(b => b.classList.toggle("active", parseInt(b.dataset.mpairs, 10) === mLevel2Pairs));
@@ -4468,15 +4608,38 @@
       document.querySelectorAll("#m-voice-group .match-opt-btn").forEach(b => b.classList.toggle("active", b.dataset.mvoice === mVoiceMode));
     }
 
+    function playMatchCardTapAudio(card) {
+      if (mLevel === 4) {
+        if (card.kind === "en") {
+          // Left English card: read British English in warmup mode; completely silent in silent mode
+          if (mVoiceMode === "warmup") {
+            speakEnglish(card.word.en);
+          }
+        } else {
+          // Right Chinese card (anti-spoiler): NEVER speak Cantonese answer or word SFX
+          tone(520, 0, 0.045, "triangle", 0.055, 580);
+        }
+        return;
+      }
+      if (mVoiceMode === "warmup") {
+        playWordSFX(card.word.sfx);
+        speakCantonese(card.word.phrase, card.word.id);
+      } else {
+        tone(587, 0, 0.06, "triangle", 0.08, 700);
+      }
+    }
+
     function startMatchRound() {
       clearMatchTimers();
       stopAllSpeech();
-      syncMatchControlsUI();
 
       mTotalPairs = mLevel === 3 ? 3 : mLevel2Pairs;
       mMatchedCount = 0;
       mSelectedIdx = null;
       mRoundDone = false;
+      mHintVisible = false;
+      mStreakWrong = 0;
+      syncMatchControlsUI();
       mWinOverlay.classList.remove("show");
       mEnBubble.classList.remove("show");
       mEnBtn.classList.remove("active");
@@ -4488,20 +4651,23 @@
       // Preload word MP3s & praise clips in background for instant gapless playback
       if (hasUnlockedAudio) {
         words.forEach(w => preloadMp3Clip(w.id));
+        preloadMp3Clip("sys_match_win");
+        preloadMp3Clip("sys_retry");
         preloadMp3Clip("sys_correct_1");
         preloadMp3Clip("sys_correct_2");
         preloadMp3Clip("sys_correct_3");
       }
 
-      const visualSide = words.map(w => ({ word: w, kind: "visual", matched: false, flipped: mLevel !== 3 }));
+      const leftKind = mLevel === 4 ? "en" : "visual";
+      const leftSide = words.map(w => ({ word: w, kind: leftKind, matched: false, flipped: mLevel !== 3 }));
       const charSide = words.map(w => ({ word: w, kind: "char", matched: false, flipped: mLevel !== 3 }));
 
       if (mLevel === 3) {
         // Level 3: 6 face-down memory cards shuffled across 2×3
-        mCards = shuffleArr([...visualSide, ...charSide]);
+        mCards = shuffleArr([...leftSide, ...charSide]);
       } else {
-        // Level 1 & 2: Left column = visual, Right column = shuffled char (avoid identical row alignment when possible)
-        const left = shuffleArr(visualSide);
+        // Levels 1, 2, 4: Left column = visual/en, Right column = shuffled char (avoid identical row alignment)
+        const left = shuffleArr(leftSide);
         let right = shuffleArr(charSide);
         if (left.length >= 2 && right.every((c, idx) => c.word.id === left[idx].word.id)) {
           right = [...right.slice(1), right[0]];
@@ -4514,17 +4680,30 @@
 
       mBoardEl.className = `match-board ${mTotalPairs === 3 ? "rows-3" : "rows-2"}`;
       mStatusPill.textContent = `🧩 已配對 0 / ${mTotalPairs} 對`;
-      mHintText.textContent = mLevel === 3
-        ? "翻開兩張卡，搵出圖畫同中文字好朋友！"
-        : (mLevel === 2 ? "睇古文字提示，搵出佢嘅中文字朋友！" : "點一張圖，再點佢嘅中文字朋友！");
+      mHintText.textContent = mLevel === 4
+        ? "點左邊英文字，再搵右邊對應中文字！"
+        : (mLevel === 3
+          ? "翻開兩張卡，搵出圖畫同中文字好朋友！"
+          : (mLevel === 2 ? "睇古文字提示，搵出佢嘅中文字朋友！" : "點一張圖，再點佢嘅中文字朋友！"));
 
       renderMatchBoard();
     }
 
     function renderMatchCardFace(card) {
       const w = card.word;
+      if (card.kind === "en") {
+        const len = (w.en || "").length;
+        const sizeCls = len >= 10 ? " en-xlong" : (len >= 8 ? " en-long" : (len >= 6 ? " en-med" : ""));
+        return `<span class="match-en${sizeCls}">${w.en}</span>`;
+      }
       if (card.kind === "char") {
         const lenCls = w.char.length >= 2 ? " two-char" : "";
+        if (mLevel === 4) {
+          const hintVisual = w.isPictograph && w.illus
+            ? wrapMatchSVG(w.illus, "match-hint-svg")
+            : `<span class="match-char-hint-emoji">${w.emoji || "✨"}</span>`;
+          return `<span class="match-char-hint" aria-hidden="true">${hintVisual}</span><span class="match-char${lenCls}">${w.char}</span>`;
+        }
         return `<span class="match-char${lenCls}">${w.char}</span>`;
       }
       if (mLevel === 2 && w.isPictograph) {
@@ -4542,10 +4721,14 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "match-card";
+        if (card.kind === "en") btn.classList.add("is-en-card");
         if (card.matched) btn.classList.add("matched");
         if (mSelectedIdx === idx) btn.classList.add("selected");
         if (mLevel === 3 && !card.flipped && !card.matched) btn.classList.add("face-down");
+        if (mLevel === 4 && mHintVisible && card.kind === "char" && !card.matched) btn.classList.add("hint-shown");
         btn.dataset.midx = String(idx);
+        btn.dataset.mkind = card.kind;
+        btn.dataset.wid = card.word.id;
         btn.innerHTML = `
           <div class="match-back">
             <span class="match-back-icon">🌟</span>
@@ -4564,8 +4747,12 @@
       spawnStars(mMergeCard);
       playWordSFX(w.sfx);
       playVictoryChime();
-      const praiseIdx = ((matchWins + mMatchedCount) % 3) + 1;
-      speakCantonese(`答啱喇！${w.phrase}`, [`sys_correct_${praiseIdx}`, w.id]);
+      if (mLevel === 4) {
+        speakCantonese(`搵啱朋友喇！${w.phrase}`, ["sys_match_win", w.id]);
+      } else {
+        const praiseIdx = ((matchWins + mMatchedCount) % 3) + 1;
+        speakCantonese(`答啱喇！${w.phrase}`, [`sys_correct_${praiseIdx}`, w.id]);
+      }
 
       if (w.isPictograph) {
         // Rapid 4-step morph: illus -> simple -> skel -> char (~0.85s)
@@ -4604,7 +4791,7 @@
       mEnBubble.classList.remove("show");
       mEnBtn.classList.remove("active");
 
-      // Tapping the already-selected card on Level 1/2 simply deselects (or replays in warmup)
+      // Tapping the already-selected card on Levels 1/2/4 simply deselects
       if (mSelectedIdx === idx) {
         if (mLevel !== 3) {
           mSelectedIdx = null;
@@ -4613,15 +4800,10 @@
         return;
       }
 
-      // On Level 1/2, tapping another card in the SAME column switches selection gently instead of penalizing
+      // On Levels 1/2/4, tapping another card in the SAME column switches selection gently instead of penalizing
       if (mLevel !== 3 && mSelectedIdx !== null && mCards[mSelectedIdx].kind === card.kind) {
         mSelectedIdx = idx;
-        if (mVoiceMode === "warmup") {
-          playWordSFX(card.word.sfx);
-          speakCantonese(card.word.phrase, card.word.id);
-        } else {
-          tone(587, 0, 0.06, "triangle", 0.08, 700);
-        }
+        playMatchCardTapAudio(card);
         renderMatchBoard();
         return;
       }
@@ -4631,12 +4813,7 @@
 
       if (mSelectedIdx === null) {
         mSelectedIdx = idx;
-        if (mVoiceMode === "warmup") {
-          playWordSFX(card.word.sfx);
-          speakCantonese(card.word.phrase, card.word.id);
-        } else {
-          tone(587, 0, 0.06, "triangle", 0.08, 700);
-        }
+        playMatchCardTapAudio(card);
         renderMatchBoard();
         return;
       }
@@ -4648,11 +4825,14 @@
       renderMatchBoard();
 
       if (firstCard.word.id === card.word.id && firstCard.kind !== card.kind) {
-        // MATCH!
+        // MATCH! Auto-hide picture hint & reset wrong streak
         firstCard.matched = true;
         card.matched = true;
         mSelectedIdx = null;
         mMatchedCount += 1;
+        mHintVisible = false;
+        mStreakWrong = 0;
+        syncMatchControlsUI();
         mStatusPill.textContent = `🧩 已配對 ${mMatchedCount} / ${mTotalPairs} 對`;
         mHintText.textContent = `🎉 啱晒！「${card.word.char}」搵到好朋友喇！`;
         renderMatchBoard();
@@ -4670,6 +4850,8 @@
         });
       } else {
         // MISMATCH (gentle wobble, zero red X, zero penalty)
+        mStreakWrong += 1;
+        syncMatchControlsUI();
         const el1 = mBoardEl.querySelector(`[data-midx="${firstIdx}"]`);
         const el2 = mBoardEl.querySelector(`[data-midx="${idx}"]`);
         [el1, el2].forEach(el => {
@@ -4729,9 +4911,27 @@
         ensureAudioCtx();
         mVoiceMode = btn.dataset.mvoice;
         syncMatchControlsUI();
-        showToast(mVoiceMode === "warmup" ? "🔊 熱身模式：撳卡即讀廣東話" : "🤫 眼力靜音模式：配啱一刻先爆音");
+        if (mLevel === 4) {
+          showToast(mVoiceMode === "warmup" ? "🔊 熱身模式：撳左邊英文即讀英式發音" : "🤫 靜音模式：純睇字配對，配啱先爆音");
+        } else {
+          showToast(mVoiceMode === "warmup" ? "🔊 熱身模式：撳卡即讀廣東話" : "🤫 眼力靜音模式：配啱一刻先爆音");
+        }
       });
     });
+    if (mPicHintBtn) {
+      mPicHintBtn.addEventListener("click", () => {
+        if (mLevel !== 4 || mBusy || mRoundDone) return;
+        ensureAudioCtx();
+        tone(660, 0, 0.07, "sine", 0.08, 880);
+        mHintVisible = !mHintVisible;
+        mStreakWrong = 0;
+        syncMatchControlsUI();
+        mBoardEl.querySelectorAll('.match-card[data-mkind="char"]').forEach(cardEl => {
+          const isMatched = cardEl.classList.contains("matched");
+          cardEl.classList.toggle("hint-shown", mHintVisible && !isMatched);
+        });
+      });
+    }
     document.getElementById("m-new-round-btn").addEventListener("click", () => { ensureAudioCtx(); startMatchRound(); });
     document.getElementById("m-again-btn").addEventListener("click", () => { ensureAudioCtx(); startMatchRound(); });
     document.getElementById("m-home-btn").addEventListener("click", () => { ensureAudioCtx(); switchView("hub"); });
