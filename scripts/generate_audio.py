@@ -59,6 +59,15 @@ def build_jobs(data: dict, voice_key: str) -> list[tuple[str, str]]:
         # Replace em-dash pause with comma pause so edge-tts reads smoothly in Cantonese
         spoken = clean_tts(cw["phrase"]).replace("——", "，")
         jobs.append((os.path.join(out_dir, f"cmp_{cw['id']}.mp3"), spoken))
+    for st in data.get("scenarioTasks", []):
+        tid = st["targetId"]
+        jobs.append((os.path.join(out_dir, f"scn_{tid}.mp3"), clean_tts(st["prompt"])))
+        jobs.append((os.path.join(out_dir, f"scn_win_{tid}.mp3"), clean_tts(st["winLine"])))
+        jobs.append((os.path.join(out_dir, f"scn_wrong_{tid}.mp3"), clean_tts(st["wrongLine"])))
+    # Safety check: prevent edge-tts Cantonese pitch shift (呀？ -> 吖)
+    for path, text in jobs:
+        if "呀？" in text or "呀?" in text:
+            raise ValueError(f"Unsafe Cantonese question mark after '呀' in {path}: {text}")
     return jobs
 
 
