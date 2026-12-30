@@ -1,17 +1,17 @@
 {
   "edge_tts_version": "7.4.3",
-  "elapsed_sec": 55.5,
+  "elapsed_sec": 37.0,
   "voices": {
     "hiumaan": {
-      "total": 158,
-      "generated": 44,
-      "skipped": 114,
+      "total": 166,
+      "generated": 8,
+      "skipped": 158,
       "failed": 0
     },
     "hiugaai": {
-      "total": 158,
-      "generated": 44,
-      "skipped": 114,
+      "total": 166,
+      "generated": 8,
+      "skipped": 158,
       "failed": 0
     }
   },
