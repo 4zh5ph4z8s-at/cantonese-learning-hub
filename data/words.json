@@ -1,6 +1,6 @@
 {
   "appName": "粵語認字樂園",
-  "version": "2.2.0",
+  "version": "2.4.0",
   "locale": "zh-HK",
   "note": "全部 48 個繁體中文＋香港廣東話字詞（24 個象形字＋24 個生活點讀字）。預留 audioSrc: 'audio/{id}.mp3' 方便日後批量加入預錄粵語 MP3。",
   "pictographCategories": {
@@ -145,6 +145,54 @@
       "stars": 60,
       "emoji": "👑",
       "name": "粵語小達人皇冠"
+    },
+    {
+      "id": "stk13",
+      "stars": 65,
+      "emoji": "🦋",
+      "name": "粉紅蝴蝶"
+    },
+    {
+      "id": "stk14",
+      "stars": 70,
+      "emoji": "🐰",
+      "name": "長耳兔仔"
+    },
+    {
+      "id": "stk15",
+      "stars": 75,
+      "emoji": "🍓",
+      "name": "士多啤梨"
+    },
+    {
+      "id": "stk16",
+      "stars": 80,
+      "emoji": "🦊",
+      "name": "精靈小狐狸"
+    },
+    {
+      "id": "stk17",
+      "stars": 85,
+      "emoji": "🦩",
+      "name": "粉紅紅鶴"
+    },
+    {
+      "id": "stk18",
+      "stars": 90,
+      "emoji": "🎀",
+      "name": "蝴蝶結公主"
+    },
+    {
+      "id": "stk19",
+      "stars": 95,
+      "emoji": "🎡",
+      "name": "夢幻摩天輪"
+    },
+    {
+      "id": "stk20",
+      "stars": 100,
+      "emoji": "🏆",
+      "name": "超級認字大獎盃"
     }
   ],
   "words": [

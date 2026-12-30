@@ -1,6 +1,6 @@
 // 每次更新網頁、data/words.json 或新增 audio/*.mp3 後，只需改下面呢行版號（例如 v2.1.0 -> v2.1.1），
 // iPhone / iPad 主畫面 PWA 下次開啟時就會自動清除舊快取並刷新到最新版。
-const CACHE_VERSION = 'v2.3.5';
+const CACHE_VERSION = 'v2.4.0';
 const CACHE_NAME = `yue-hub-${CACHE_VERSION}`;
 
 const CORE_ASSETS = [
