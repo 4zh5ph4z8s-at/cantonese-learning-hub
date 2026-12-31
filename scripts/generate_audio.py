@@ -44,6 +44,7 @@ def build_jobs(data: dict, voice_key: str) -> list[tuple[str, str]]:
         (os.path.join(out_dir, "sys_test.mp3"), VOICES[voice_key]["test_text"]),
         (os.path.join(out_dir, "sys_match_win.mp3"), "搵啱朋友喇！"),
         (os.path.join(out_dir, "sys_train_retry.mp3"), "咦，未砌到一齊喎，再試下啦。"),
+        (os.path.join(out_dir, "sys_remote_wrong.mp3"), "咦，變咗相反嗰邊喎，再試下撳隔離嗰粒字啦。"),
     ]
     for s in data.get("stickers", []):
         jobs.append((
@@ -64,8 +65,18 @@ def build_jobs(data: dict, voice_key: str) -> list[tuple[str, str]]:
         jobs.append((os.path.join(out_dir, f"scn_{tid}.mp3"), clean_tts(st["prompt"])))
         jobs.append((os.path.join(out_dir, f"scn_win_{tid}.mp3"), clean_tts(st["winLine"])))
         jobs.append((os.path.join(out_dir, f"scn_wrong_{tid}.mp3"), clean_tts(st["wrongLine"])))
-    # Safety check: prevent edge-tts Cantonese pitch shift (呀？ -> 吖)
+    for rp in data.get("remotePairs", []):
+        for it in rp.get("items", []):
+            rid = it["id"]
+            jobs.append((os.path.join(out_dir, f"rmt_act_{rid}.mp3"), clean_tts(it["actionLine"])))
+            jobs.append((os.path.join(out_dir, f"rmt_q_{rid}.mp3"), clean_tts(it["promptLine"])))
+            jobs.append((os.path.join(out_dir, f"rmt_win_{rid}.mp3"), clean_tts(it["winLine"])))
+    # Safety checks: prevent duplicate MP3 filenames & Cantonese pitch shift (呀？ -> 吖)
+    seen_paths: set[str] = set()
     for path, text in jobs:
+        if path in seen_paths:
+            raise ValueError(f"Duplicate MP3 output path: {path}")
+        seen_paths.add(path)
         if "呀？" in text or "呀?" in text:
             raise ValueError(f"Unsafe Cantonese question mark after '呀' in {path}: {text}")
     return jobs

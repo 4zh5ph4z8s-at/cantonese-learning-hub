@@ -2279,5 +2279,139 @@
       "audioWin": "scn_win_door",
       "audioWrong": "scn_wrong_door"
     }
+  ],
+  "remotePairs": [
+    {
+      "pairId": "up_down",
+      "title": "上下",
+      "items": [
+        {
+          "id": "up",
+          "char": "上",
+          "en": "Up",
+          "actionLine": "上，貓仔跳咗去個箱上面喇。",
+          "promptLine": "幫貓仔跳去個箱上面，快啲搵個「上」字啦。",
+          "winLine": "好嘢！貓仔跳咗上箱上面喇。"
+        },
+        {
+          "id": "down",
+          "char": "下",
+          "en": "Down",
+          "actionLine": "下，貓仔捐咗落個箱下面喇。",
+          "promptLine": "幫貓仔捐落個箱下面，快啲搵個「下」字啦。",
+          "winLine": "醒目！貓仔捐咗落箱下面，同你玩捉迷藏呀。"
+        }
+      ]
+    },
+    {
+      "pairId": "open_close",
+      "title": "開關",
+      "items": [
+        {
+          "id": "open",
+          "char": "開",
+          "en": "Open",
+          "actionLine": "開，度門打開咗，小狗出嚟打招呼呀。",
+          "promptLine": "有人敲門呀，快啲撳「開」字，打開度門啦。",
+          "winLine": "汪汪！度門打開咗，小狗好開心呀。"
+        },
+        {
+          "id": "close",
+          "char": "關",
+          "en": "Close",
+          "actionLine": "關，度門關埋，即係閂埋咗喇。",
+          "promptLine": "出面好大風呀，快啲撳「關」字，關埋度門啦。",
+          "winLine": "好叻呀！度門關得好實淨喇。"
+        }
+      ]
+    },
+    {
+      "pairId": "big_small",
+      "title": "大小",
+      "items": [
+        {
+          "id": "big",
+          "char": "大",
+          "en": "Big",
+          "actionLine": "大，個氣球吹到好大好大呀。",
+          "promptLine": "幫個氣球吹到好大好大，快啲搵個「大」字啦。",
+          "winLine": "嘩！個氣球變到勁大個呀。"
+        },
+        {
+          "id": "small",
+          "char": "小",
+          "en": "Small",
+          "actionLine": "小，個氣球縮到好細好細呀。",
+          "promptLine": "幫個氣球變細佢，快啲搵個「小」字啦。",
+          "winLine": "得意呀！個氣球縮到細細粒喇。"
+        }
+      ]
+    },
+    {
+      "pairId": "many_few",
+      "title": "多少",
+      "items": [
+        {
+          "id": "many",
+          "char": "多",
+          "en": "Many",
+          "actionLine": "多，個籃入面有好多好多蘋果呀。",
+          "promptLine": "裝好多好多蘋果落個籃，快啲搵個「多」字啦。",
+          "winLine": "好多蘋果呀，成個籃滿晒喇。"
+        },
+        {
+          "id": "few",
+          "char": "少",
+          "en": "Few",
+          "actionLine": "少，個籃入面得返好少蘋果，得一個咋。",
+          "promptLine": "留返好少蘋果就夠喇，快啲搵個「少」字啦。",
+          "winLine": "啱晒！淨返好少，得一個蘋果咋。"
+        }
+      ]
+    },
+    {
+      "pairId": "have_none",
+      "title": "有冇",
+      "items": [
+        {
+          "id": "have",
+          "char": "有",
+          "en": "Have",
+          "actionLine": "有，魔術帽入面變咗個蛋糕出嚟呀。",
+          "promptLine": "變個蛋糕出嚟啦，快啲搵個「有」字。",
+          "winLine": "嘩！魔術帽入面真係有個蛋糕呀。"
+        },
+        {
+          "id": "none",
+          "char": "冇",
+          "en": "None",
+          "actionLine": "冇，魔術帽倒轉咗，入面乜都冇喇。",
+          "promptLine": "變走個蛋糕，令頂帽入面乜都冇，快啲搵個「冇」字。",
+          "winLine": "哈哈！蛋糕唔見咗，入面乜都冇喇。"
+        }
+      ]
+    },
+    {
+      "pairId": "out_in",
+      "title": "出入",
+      "items": [
+        {
+          "id": "out",
+          "char": "出",
+          "en": "Out",
+          "actionLine": "出，兔仔跳咗出嚟外面玩喇。",
+          "promptLine": "叫兔仔出嚟帳幕外面玩，快啲搵個「出」字啦。",
+          "winLine": "好嘢！兔仔跳咗出嚟同你玩呀。"
+        },
+        {
+          "id": "in",
+          "char": "入",
+          "en": "In",
+          "actionLine": "入，兔仔捐咗入帳幕入面喇。",
+          "promptLine": "叫兔仔行入帳幕入面，快啲搵個「入」字啦。",
+          "winLine": "好乖呀！兔仔入咗去帳幕入面抖吓喇。"
+        }
+      ]
+    }
   ]
 }
