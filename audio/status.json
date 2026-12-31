@@ -1,30 +1,22 @@
 {
   "edge_tts_version": "7.4.3",
-  "elapsed_sec": 93.5,
+  "elapsed_sec": 39.1,
   "voices": {
     "hiumaan": {
       "total": 260,
-      "generated": 9,
-      "skipped": 248,
-      "failed": 3
+      "generated": 1,
+      "skipped": 258,
+      "failed": 1
     },
     "hiugaai": {
       "total": 260,
-      "generated": 12,
-      "skipped": 248,
+      "generated": 0,
+      "skipped": 260,
       "failed": 0
     }
   },
   "aborted": false,
   "errors": [
-    {
-      "path": "audio/hiumaan/rmt_act_small_lv3.mp3",
-      "error": "TimeoutExpired(15s)"
-    },
-    {
-      "path": "audio/hiumaan/rmt_act_few_lv2.mp3",
-      "error": "audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md"
-    },
     {
       "path": "audio/hiumaan/rmt_act_few_lv3.mp3",
       "error": "audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md"
