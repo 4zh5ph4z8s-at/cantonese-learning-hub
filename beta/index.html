@@ -280,6 +280,11 @@
       border-color: #FCD34D;
       color: #B45309;
     }
+    .pill-btn.stars.is-active {
+      background: #FDE68A;
+      border-color: #F59E0B;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.24);
+    }
     .pill-btn.stars.has-new-sticker {
       animation: starPulse 1.5s ease-in-out infinite;
       border-color: #F59E0B;
@@ -292,6 +297,16 @@
       position: relative;
       overflow: hidden;
       z-index: 1;
+    }
+    .pill-btn.parent-gate.icon-only {
+      width: 40px;
+      height: 40px;
+      min-width: 40px;
+      min-height: 40px;
+      padding: 0;
+      justify-content: center;
+      font-size: 19px;
+      line-height: 1;
     }
     .pill-btn.parent-gate::before {
       content: "";
@@ -2430,6 +2445,7 @@
       .brand { gap: 5px; }
       .brand-text { font-size: 15px; }
       .pill-btn { padding: 6px 9px; font-size: 12.5px; }
+      .pill-btn.parent-gate.icon-only { width: 38px; height: 38px; min-width: 38px; min-height: 38px; padding: 0; font-size: 18px; }
       .home-btn { padding: 0 10px; font-size: 13.5px; height: 36px; }
       .back-btn { padding: 0 10px; font-size: 13.5px; height: 36px; }
       .back-btn .back-target { display: none; }
@@ -2544,7 +2560,7 @@
     </div>
     <div class="top-actions">
       <button class="pill-btn stars" id="global-star-btn" aria-label="睇貼紙簿">⭐ 0</button>
-      <button class="pill-btn parent-gate" id="open-voice-btn" title="長撳 1.5 秒開啟家長設定">⚙️ 廣東話</button>
+      <button class="pill-btn parent-gate icon-only" id="open-voice-btn" aria-label="家長設定（長撳 1.5 秒）" title="長撳 1.5 秒開啟家長設定">⚙️</button>
     </div>
   </header>
 
@@ -3415,20 +3431,23 @@
         badge.textContent = `✓ 自然香港女聲 MP3：${getMp3VoiceLabel()}`;
         desc.textContent = "已啟用預錄香港粵語神經網絡女聲（曉曼／曉佳隨時切換），並封鎖所有普通話／國語。";
         openBtn.classList.remove("voice-warn");
-        openBtn.textContent = `⚙️ ${mp3Voice === "hiugaai" ? "曉佳" : "曉曼"}`;
+        openBtn.textContent = "⚙️";
+        openBtn.title = `長撳 1.5 秒開啟家長設定（目前：${mp3Voice === "hiugaai" ? "曉佳" : "曉曼"}）`;
       } else if (hkVoices.length > 0) {
         const chosen = hkVoices.find(v => v.voiceURI === selectedVoiceURI) || hkVoices[0];
         badge.className = "status-badge status-ok";
         badge.textContent = `✓ 已鎖定純正香港廣東話：${chosen.name}`;
         desc.textContent = "已自動封鎖所有普通話同國語聲線，放心俾囡囡撳嚟聽。";
         openBtn.classList.remove("voice-warn");
-        openBtn.textContent = "⚙️ 廣東話";
+        openBtn.textContent = "⚙️";
+        openBtn.title = "長撳 1.5 秒開啟家長設定（廣東話）";
       } else {
         badge.className = "status-badge status-warn";
         badge.textContent = "⚠ 未搵到內置香港廣東話聲線";
         desc.textContent = "為免誤讀普通話，程式已停用預設中文語音，改用粵語串流備援。建議開啟上方「自然粵語 MP3」或下載「Sinji（增強版）」。";
         openBtn.classList.add("voice-warn");
-        openBtn.textContent = "⚠ 裝廣東話";
+        openBtn.textContent = "⚠";
+        openBtn.title = "長撳 1.5 秒開啟家長設定（未裝廣東話聲線）";
       }
     }
 
@@ -3993,8 +4012,12 @@
           loadFeedQuestion(true);
         }
       }
+      const starBtn = document.getElementById("global-star-btn");
+      if (starBtn) {
+        starBtn.classList.toggle("is-active", name === "sticker");
+        starBtn.setAttribute("aria-label", name === "sticker" ? "關閉貼紙簿返回上一頁" : "睇貼紙簿");
+      }
       if (name === "sticker") {
-        const starBtn = document.getElementById("global-star-btn");
         if (starBtn) starBtn.classList.remove("has-new-sticker");
         renderStickers();
       }
@@ -4020,7 +4043,14 @@
     });
     document.getElementById("global-star-btn").addEventListener("click", () => {
       ensureAudioCtx();
-      switchView("sticker");
+      if (activeView === "sticker") {
+        tone(523, 0, 0.07, "triangle", 0.08, 440);
+        const prev = navHistory.pop();
+        switchView(prev || "hub", { isBack: true });
+      } else {
+        tone(587, 0, 0.07, "triangle", 0.08, 784);
+        switchView("sticker");
+      }
     });
 
     /* =====================================================================
