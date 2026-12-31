@@ -408,8 +408,8 @@
     /* Row 2 (Match/Quiz: Sky / Coral) */
     .hub-card.c-quiz { border-color: #BBD9F5; background: linear-gradient(160deg, #FAFDFF 0%, #E8F3FC 100%); }
     .hub-card.c-match { border-color: #F5C3B5; background: linear-gradient(160deg, #FFFBF9 0%, #FDECE6 100%); }
-    /* Row 3 (Compounds/Scenarios: Plum / Warm Peach-Berry) */
-    .hub-card.c-train { border-color: #D9CCF0; background: linear-gradient(160deg, #FCFAFF 0%, #F1ECF8 100%); }
+    /* Row 3 (Interactive Magic: Plum / Warm Peach-Berry) */
+    .hub-card.c-remote { border-color: #D9CCF0; background: linear-gradient(160deg, #FCFAFF 0%, #F1ECF8 100%); }
     .hub-card.c-feed { border-color: #F3B6C8; background: linear-gradient(160deg, #FFFBFD 0%, #FCE8EF 100%); }
     .hub-emoji {
       font-size: clamp(36px, 6.2vh, 58px);
@@ -2441,6 +2441,505 @@
       border: 2px solid var(--line);
     }
 
+    /* ================= VIEW 7: MAGIC REMOTE (⚡ 魔法遙控掣) ================= */
+    .rmt-wrap {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      gap: clamp(6px, 1.1vh, 10px);
+    }
+    .rmt-mode-bar {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .rmt-mode-btn {
+      border: 2.5px solid var(--line);
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--ink-soft);
+      border-radius: 18px;
+      padding: 7px 10px;
+      font-family: inherit;
+      font-size: clamp(13px, 3.4vw, 15.5px);
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      white-space: nowrap;
+      transition: transform 0.12s ease, background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+    .rmt-mode-btn:active { transform: scale(0.96); }
+    .rmt-mode-btn.active {
+      background: linear-gradient(135deg, #9B87C4 0%, #7C63AE 100%);
+      border-color: #7C63AE;
+      color: #FFF;
+      box-shadow: 0 5px 14px rgba(124, 99, 174, 0.28);
+    }
+    .rmt-scene-bar {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .rmt-scene-bar.hidden { display: none; }
+    .rmt-scene-btn {
+      border: 2px solid var(--line);
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--ink-soft);
+      border-radius: 14px;
+      padding: 6px 2px;
+      font-family: inherit;
+      font-size: clamp(12px, 3.2vw, 14.5px);
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+      text-align: center;
+      min-width: 0;
+      transition: transform 0.12s ease, background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .rmt-scene-btn:active { transform: scale(0.94); }
+    .rmt-scene-btn.active {
+      background: #F1ECF8;
+      border-color: #8E7AB5;
+      color: #5B3F91;
+      box-shadow: 0 3px 8px rgba(142, 122, 181, 0.2);
+    }
+    .rmt-stage-card {
+      flex: 1;
+      min-height: 0;
+      background: var(--card);
+      border: 3px solid #D9CCF0;
+      border-radius: 28px;
+      padding: clamp(9px, 1.4vh, 16px) clamp(10px, 2vw, 18px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: clamp(7px, 1.1vh, 12px);
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+    .rmt-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .rmt-prog-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #F1ECF8;
+      color: #5B3F91;
+      border: 1.5px solid #D9CCF0;
+      font-size: 12.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .rmt-top-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .rmt-replay-btn {
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #F59E0B 0%, #E07A5F 100%);
+      color: #FFF;
+      padding: 5px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(224, 122, 95, 0.25);
+      white-space: nowrap;
+    }
+    .rmt-replay-btn:active { transform: scale(0.95); }
+    .rmt-skip-btn.hidden { display: none; }
+    .rmt-theater {
+      flex: 1.2;
+      min-height: 0;
+      background: linear-gradient(180deg, #F9F5FF 0%, #FFFDF8 100%);
+      border: 2px solid #E4DAF5;
+      border-radius: 22px;
+      padding: clamp(6px, 1vh, 12px) 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      position: relative;
+      overflow: hidden;
+    }
+    .rmt-canvas {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .rmt-bubble {
+      width: 100%;
+      max-width: 560px;
+      background: #FFF;
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: clamp(6px, 0.9vh, 10px) 12px;
+      text-align: center;
+      font-size: clamp(14px, 2.3vw, 18px);
+      line-height: 1.35;
+      font-weight: 800;
+      color: var(--ink);
+      flex-shrink: 0;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+    .rmt-bubble.is-win { background: #FEF9E7; border-color: #F5C249; color: #8A5404; }
+    .rmt-bubble.is-wrong { background: #FFF5EE; border-color: #F4B99B; color: #A44522; }
+    .rmt-bubble.is-act { background: #F7F3FC; border-color: #C7B6E6; color: #5B3F91; }
+
+    /* Physical toy remote control housing + 2 huge pure-Hanzi buttons */
+    .rmt-console {
+      background: linear-gradient(180deg, #F3ECE2 0%, #EAE0D2 100%);
+      border: 2.5px solid #DCCEB9;
+      border-radius: 26px;
+      padding: clamp(8px, 1.3vh, 14px) clamp(10px, 2vw, 18px);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(10px, 2.5vw, 18px);
+      flex-shrink: 0;
+      box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.7), 0 4px 10px rgba(92, 58, 33, 0.08);
+    }
+    .rmt-key {
+      height: clamp(78px, 13.5vh, 126px);
+      border-radius: 22px;
+      border: 3px solid #D9CCF0;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAF7FF 100%);
+      color: var(--wood);
+      font-family: var(--kaiti);
+      font-size: clamp(44px, 7.6vh, 72px);
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 7px 0 #CBBCE6, 0 10px 18px rgba(91, 63, 145, 0.14);
+      transform: translateY(0);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .rmt-key:active,
+    .rmt-key.is-pressed {
+      transform: translateY(5px);
+      border-color: #F59E0B;
+      background: linear-gradient(180deg, #FFFDF2 0%, #FEF3C7 100%);
+      box-shadow: 0 2px 0 #D97706, 0 0 0 5px rgba(245, 158, 11, 0.28);
+      color: #78350F;
+    }
+    .rmt-key.is-wrong {
+      border-color: #E07A5F;
+      background: #FFF4EE;
+      box-shadow: 0 5px 0 #D98E75;
+      animation: feedCardWobble 0.46s ease;
+    }
+    .rmt-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+      min-height: 34px;
+    }
+    .rmt-foot-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+    .rmt-hint {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ----- 6 Pure CSS/SVG Magic Remote Stage Scenes (60fps) ----- */
+    .rmt-scene {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 130px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .rmt-floor {
+      position: absolute;
+      bottom: 8px;
+      left: 12%;
+      right: 12%;
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(142, 122, 181, 0.14);
+    }
+
+    /* Scene 1: 上下 (Cat + Cardboard Box) */
+    .s-updown-box {
+      position: absolute;
+      bottom: 14px;
+      width: clamp(92px, 16vh, 130px);
+      height: clamp(66px, 11.5vh, 92px);
+      transition: transform 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 2;
+    }
+    .s-updown-cat {
+      position: absolute;
+      bottom: 20px;
+      font-size: clamp(46px, 8.8vh, 72px);
+      line-height: 1;
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 3;
+      filter: drop-shadow(0 5px 6px rgba(0, 0, 0, 0.12));
+    }
+    .rmt-scene[data-state="neutral"] .s-updown-cat { transform: translate(-72px, 0) scale(0.95); }
+    .rmt-scene[data-state="up"] .s-updown-cat { transform: translate(0, -64px) scale(1.1); animation: rmtHappyBob 0.9s ease-in-out infinite 0.5s; }
+    .rmt-scene[data-state="up"] .s-updown-box { transform: translateY(0); }
+    .rmt-scene[data-state="down"] .s-updown-box { transform: translateY(-34px) rotate(-4deg); }
+    .rmt-scene[data-state="down"] .s-updown-cat { transform: translate(0, 12px) scale(0.92); z-index: 1; }
+    @keyframes rmtHappyBob {
+      0%, 100% { transform: translate(0, -64px) scale(1.1) rotate(-3deg); }
+      50% { transform: translate(0, -72px) scale(1.12) rotate(3deg); }
+    }
+
+    /* Scene 2: 開關 (Wooden Door + Puppy) */
+    .s-door-frame {
+      position: relative;
+      width: clamp(92px, 16vh, 132px);
+      height: clamp(112px, 20vh, 156px);
+      background: #FEF3C7;
+      border: 6px solid #8B5A2B;
+      border-bottom-width: 0;
+      border-radius: 14px 14px 0 0;
+      box-shadow: inset 0 0 24px rgba(245, 158, 11, 0.35);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      perspective: 420px;
+    }
+    .s-door-dog {
+      font-size: clamp(44px, 8.2vh, 66px);
+      line-height: 1;
+      margin-bottom: 10px;
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+      transform: scale(0.72) translateY(8px);
+      opacity: 0.45;
+    }
+    .s-door-stars {
+      position: absolute;
+      top: 10px;
+      font-size: 22px;
+      opacity: 0;
+      transform: scale(0.4);
+      transition: opacity 0.35s ease, transform 0.4s ease;
+    }
+    .s-door-leaf {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #C68642 0%, #A86B32 100%);
+      border-radius: 8px 8px 0 0;
+      transform-origin: left center;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: inset -3px 0 0 rgba(0, 0, 0, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 12px;
+    }
+    .s-door-panel {
+      position: absolute;
+      top: 14px; left: 14px; right: 14px; height: 36%;
+      border: 3px solid rgba(92, 58, 33, 0.32);
+      border-radius: 6px;
+      background: rgba(255, 248, 220, 0.25);
+    }
+    .s-door-knob {
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: #FCD34D;
+      border: 2px solid #92400E;
+      box-shadow: 0 2px 3px rgba(0, 0, 0, 0.2);
+      z-index: 2;
+    }
+    .rmt-scene[data-state="neutral"] .s-door-leaf { transform: rotateY(-24deg); }
+    .rmt-scene[data-state="open"] .s-door-leaf { transform: rotateY(-108deg); }
+    .rmt-scene[data-state="open"] .s-door-dog { transform: scale(1.18) translateY(-6px); opacity: 1; }
+    .rmt-scene[data-state="open"] .s-door-stars { opacity: 1; transform: scale(1.1); }
+    .rmt-scene[data-state="close"] .s-door-leaf { transform: rotateY(0deg); animation: rmtDoorShut 0.32s ease 0.2s; }
+    .rmt-scene[data-state="close"] .s-door-dog { transform: scale(0.6); opacity: 0; }
+    @keyframes rmtDoorShut {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.08); }
+    }
+
+    /* Scene 3: 大小 (Red Balloon) */
+    .s-balloon {
+      width: clamp(78px, 14vh, 110px);
+      height: clamp(102px, 18vh, 142px);
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+      filter: drop-shadow(0 8px 14px rgba(239, 68, 68, 0.24));
+    }
+    .rmt-scene[data-state="neutral"] .s-balloon { transform: scale(0.92); }
+    .rmt-scene[data-state="big"] .s-balloon { transform: scale(1.42); animation: rmtBalloonFloat 1.6s ease-in-out infinite 0.5s; }
+    .rmt-scene[data-state="small"] .s-balloon { transform: scale(0.38) translateY(16px); }
+    @keyframes rmtBalloonFloat {
+      0%, 100% { transform: scale(1.42) translateY(0); }
+      50% { transform: scale(1.46) translateY(-6px); }
+    }
+
+    /* Scene 4: 多少 (Basket + 6 Apples) */
+    .s-basket-wrap {
+      position: relative;
+      width: clamp(136px, 24vh, 186px);
+      height: clamp(108px, 18vh, 146px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .s-basket-svg {
+      width: 100%;
+      height: 62%;
+      position: relative;
+      z-index: 3;
+      display: block;
+    }
+    .s-apples {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+    }
+    .s-apple {
+      position: absolute;
+      font-size: clamp(28px, 5.2vh, 42px);
+      line-height: 1;
+      transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+    }
+    .s-apple.a1 { left: 37%; bottom: 38%; }
+    .s-apple.a2 { left: 16%; bottom: 38%; transition-delay: 0.05s; }
+    .s-apple.a3 { left: 58%; bottom: 38%; transition-delay: 0.1s; }
+    .s-apple.a4 { left: 26%; bottom: 60%; transition-delay: 0.16s; }
+    .s-apple.a5 { left: 49%; bottom: 60%; transition-delay: 0.22s; }
+    .s-apple.a6 { left: 37%; bottom: 78%; transition-delay: 0.28s; }
+    .rmt-scene[data-state="neutral"] .s-apple { opacity: 0; transform: translateY(-28px) scale(0.3); }
+    .rmt-scene[data-state="many"] .s-apple { opacity: 1; transform: translateY(0) scale(1); }
+    .rmt-scene[data-state="few"] .s-apple.a1 { opacity: 1; transform: translateY(0) scale(1.08); }
+    .rmt-scene[data-state="few"] .s-apple:not(.a1) { opacity: 0; transform: translateY(-34px) scale(0.25); transition-delay: 0s; }
+
+    /* Scene 5: 有冇 (Magician Hat + Cupcake) */
+    .s-magic-wrap {
+      position: relative;
+      width: clamp(120px, 22vh, 166px);
+      height: clamp(120px, 21vh, 162px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .s-hat-svg {
+      width: 78%;
+      height: 62%;
+      position: relative;
+      z-index: 3;
+      transition: transform 0.52s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-origin: center center;
+    }
+    .s-cupcake {
+      position: absolute;
+      bottom: 44%;
+      font-size: clamp(44px, 8vh, 66px);
+      line-height: 1;
+      z-index: 2;
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+      opacity: 0;
+      transform: translateY(22px) scale(0.35);
+    }
+    .s-magic-fx {
+      position: absolute;
+      top: 4px;
+      font-size: 24px;
+      opacity: 0;
+      transition: opacity 0.3s ease, transform 0.4s ease;
+      z-index: 4;
+    }
+    .rmt-scene[data-state="have"] .s-cupcake { opacity: 1; transform: translateY(-28px) scale(1.16); }
+    .rmt-scene[data-state="have"] .s-magic-fx { opacity: 1; transform: scale(1.15); }
+    .rmt-scene[data-state="none"] .s-hat-svg { transform: translateY(-16px) rotate(180deg); animation: rmtEmptyShake 0.48s ease 0.38s; }
+    .rmt-scene[data-state="none"] .s-cupcake { opacity: 0; transform: translateY(16px) scale(0.2); }
+    @keyframes rmtEmptyShake {
+      0%, 100% { transform: translateY(-16px) rotate(180deg); }
+      30% { transform: translateY(-16px) rotate(164deg); }
+      70% { transform: translateY(-16px) rotate(196deg); }
+    }
+
+    /* Scene 6: 入出 (Camping Tent + White Bunny) */
+    .s-tent-wrap {
+      position: relative;
+      width: clamp(160px, 28vh, 224px);
+      height: clamp(114px, 19.5vh, 154px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .s-tent-svg {
+      width: 66%;
+      height: 84%;
+      position: relative;
+      z-index: 2;
+      transform: translateX(-14px);
+    }
+    .s-tent-ears {
+      position: absolute;
+      bottom: 24%;
+      left: 38%;
+      width: 34px;
+      height: 36px;
+      z-index: 3;
+      opacity: 0;
+      transform: translateY(14px) scale(0.7);
+      transition: opacity 0.38s ease 0.14s, transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) 0.14s;
+    }
+    .s-bunny {
+      position: absolute;
+      bottom: 10px;
+      font-size: clamp(46px, 8.2vh, 66px);
+      line-height: 1;
+      z-index: 4;
+      transition: transform 0.52s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease;
+    }
+    .rmt-scene[data-state="neutral"] .s-bunny { transform: translate(16px, 0) scale(0.92); opacity: 0.92; }
+    .rmt-scene[data-state="in"] .s-bunny { transform: translate(-22px, -6px) scale(0.42); opacity: 0; }
+    .rmt-scene[data-state="in"] .s-tent-ears { opacity: 1; transform: translateY(0) scale(1); animation: rmtEarWiggle 1.2s ease-in-out infinite 0.5s; }
+    .rmt-scene[data-state="out"] .s-bunny { transform: translate(54px, 0) scale(1.16); opacity: 1; animation: rmtBunnyHop 0.72s ease 0.42s 2; }
+    @keyframes rmtEarWiggle {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(6deg); }
+    }
+    @keyframes rmtBunnyHop {
+      0%, 100% { transform: translate(54px, 0) scale(1.16); }
+      45% { transform: translate(54px, -18px) scale(1.2); }
+    }
+
     @media (max-width: 600px) {
       .brand { gap: 5px; }
       .brand-text { font-size: 15px; }
@@ -2484,9 +2983,6 @@
       .match-opts-bar { justify-content: flex-start; gap: 5px; }
       .match-opt-btn { font-size: 11.5px; padding: 4px 7px; }
       .top-bar.is-subview .beta-pill { display: none; }
-      .train-stage { border-radius: 24px; padding: 8px 10px; gap: 6px; }
-      .train-dest-banner { padding: 5px 10px; gap: 8px; }
-      .train-track-zone { min-height: 104px; padding: 8px 6px 16px 6px; }
       .feed-themes { justify-content: flex-start; }
       .feed-theme-btn { padding: 5px 10px; font-size: 12px; }
       .feed-stage { border-radius: 24px; padding: 9px 10px; gap: 8px; }
@@ -2498,6 +2994,15 @@
       .feed-options { gap: 8px; }
       .feed-opt { border-radius: 20px; padding: 7px 5px; gap: 4px; }
       .feed-hint { font-size: 12px; }
+      .rmt-mode-btn { padding: 6px 8px; border-radius: 15px; }
+      .rmt-scene-bar { gap: 4px; }
+      .rmt-scene-btn { padding: 5px 1px; border-radius: 12px; font-size: 12px; }
+      .rmt-stage-card { border-radius: 24px; padding: 8px 10px; gap: 7px; }
+      .rmt-prog-pill { font-size: 11.5px; padding: 4px 8px; }
+      .rmt-replay-btn { font-size: 11.5px; padding: 4px 10px; }
+      .rmt-bubble { font-size: 13.5px; padding: 6px 10px; }
+      .rmt-console { padding: 8px 10px; border-radius: 22px; gap: 10px; }
+      .rmt-key { height: clamp(74px, 13vh, 108px); border-radius: 18px; font-size: clamp(42px, 11vw, 60px); }
     }
     @media (max-height: 700px) {
       .visual-stage { max-height: 210px; min-height: 140px; }
@@ -2510,9 +3015,6 @@
       .hub-emoji { font-size: 32px; }
       .hub-card-title { font-size: 15px; }
       .hub-badge { font-size: 10.5px; padding: 2px 7px; }
-      .train-dest-emoji { font-size: 28px; }
-      .train-track-zone { min-height: 96px; }
-      .train-car { height: 72px; }
       .feed-wrap { gap: 5px; }
       .feed-stage { padding: 7px 9px; gap: 6px; }
       .feed-hero-zone { padding: 6px 9px; gap: 5px; }
@@ -2529,6 +3031,13 @@
       .feed-options.cols-3 .feed-opt-char { font-size: 23px; }
       .feed-options.cols-3 .feed-opt-char.two-char { font-size: 18px; }
       .feed-foot { min-height: 32px; }
+      .rmt-wrap { gap: 5px; }
+      .rmt-stage-card { padding: 7px 9px; gap: 5px; }
+      .rmt-theater { padding: 5px 8px; gap: 4px; }
+      .rmt-bubble { font-size: 12.5px; padding: 5px 8px; line-height: 1.28; }
+      .rmt-console { padding: 7px 9px; }
+      .rmt-key { height: 70px; font-size: 40px; }
+      .rmt-foot { min-height: 30px; }
     }
   </style>
 </head>
@@ -2538,7 +3047,7 @@
   <div id="welcome-overlay">
     <div class="welcome-badge" style="background:#EDE9FE;color:#6D28D9;border-color:#C4B5FD;">🧪 BETA 測試版・獨立進度（唔會影響正式版）</div>
     <h1 class="welcome-title">粵語認字樂園</h1>
-    <p class="welcome-sub">象形字變變變 × 點讀認字卡 × 聽聲搵字 × 搵朋友 × 詞語火車 × 魔法餵食<br />一齊儲星星換貼紙！</p>
+    <p class="welcome-sub">象形字變變變 × 點讀認字卡 × 聽聲搵字 × 搵朋友 × 魔法遙控 × 魔法餵食<br />一齊儲星星換貼紙！</p>
     <div class="welcome-preview-row">
       <div class="welcome-chip">魚</div>
       <div class="welcome-chip">貓</div>
@@ -2594,11 +3103,11 @@
           <h3 class="hub-card-title">搵朋友</h3>
           <span class="hub-badge" id="hub-match-badge">玩咗 0 局</span>
         </button>
-        <!-- 第 3 列：組詞情境（紫梅／暖桃莓色系） -->
-        <button class="hub-card c-train" id="hub-train-btn" data-nav="train">
-          <div class="hub-emoji">🚂</div>
-          <h3 class="hub-card-title">詞語火車</h3>
-          <span class="hub-badge" id="hub-train-badge">已砌 0 / 18</span>
+        <!-- 第 3 列：互動魔法（紫梅／暖桃莓色系） -->
+        <button class="hub-card c-remote" id="hub-remote-btn" data-nav="remote">
+          <div class="hub-emoji">⚡</div>
+          <h3 class="hub-card-title">魔法遙控</h3>
+          <span class="hub-badge" id="hub-remote-badge">完成 0 / 12</span>
         </button>
         <button class="hub-card c-feed" id="hub-feed-btn" data-nav="feed">
           <div class="hub-emoji">🍽️</div>
@@ -2834,85 +3343,62 @@
     </div>
   </section>
 
-  <!-- ==================== VIEW 7: COMPOUND TRAIN (詞語小火車) ==================== -->
-  <section id="view-train" class="view">
-    <div class="train-wrap">
-      <div class="train-routes" id="t-route-bar">
-        <button type="button" class="train-route-btn active" data-troute="A">A 象形</button>
-        <button type="button" class="train-route-btn" data-troute="B">B 大小</button>
-        <button type="button" class="train-route-btn" data-troute="C">C 生活</button>
-        <button type="button" class="train-route-btn" data-troute="all">全部 18</button>
+  <!-- ==================== VIEW 7: MAGIC REMOTE (⚡ 魔法遙控掣) ==================== -->
+  <section id="view-remote" class="view">
+    <div class="rmt-wrap">
+      <div class="rmt-mode-bar" id="rmt-mode-bar">
+        <button type="button" class="rmt-mode-btn active" data-rmode="free">🎮 自由玩</button>
+        <button type="button" class="rmt-mode-btn" data-rmode="quiz">🎯 聽指令</button>
       </div>
 
-      <div class="train-stage">
-        <div class="train-top-row">
-          <span class="train-prog-pill" id="t-prog-pill">🚂 已砌 0 / 18 詞</span>
-          <div class="train-top-right">
-            <div class="match-opt-group" id="t-count-group">
-              <button type="button" class="match-opt-btn active" data-tcount="2">2 字</button>
-              <button type="button" class="match-opt-btn" data-tcount="3">3 字</button>
-            </div>
-            <button type="button" class="match-refresh-btn" id="t-next-btn">⏭️ 換題</button>
+      <div class="rmt-scene-bar" id="rmt-scene-bar">
+        <button type="button" class="rmt-scene-btn active" data-rpair="up_down">上下</button>
+        <button type="button" class="rmt-scene-btn" data-rpair="open_close">開關</button>
+        <button type="button" class="rmt-scene-btn" data-rpair="big_small">大小</button>
+        <button type="button" class="rmt-scene-btn" data-rpair="many_few">多少</button>
+        <button type="button" class="rmt-scene-btn" data-rpair="have_none">有冇</button>
+        <button type="button" class="rmt-scene-btn" data-rpair="in_out">入出</button>
+      </div>
+
+      <div class="rmt-stage-card">
+        <div class="rmt-top-row">
+          <span class="rmt-prog-pill" id="rmt-prog-pill">⚡ 完成 0 / 12 字</span>
+          <div class="rmt-top-actions">
+            <button type="button" class="rmt-replay-btn" id="rmt-replay-btn">🔊 再聽一次</button>
+            <button type="button" class="match-refresh-btn rmt-skip-btn hidden" id="rmt-skip-btn">⏭️ 換題</button>
           </div>
         </div>
 
-        <div class="train-dest-banner">
-          <span class="train-dest-label">下一站砌出：</span>
-          <span class="train-dest-emoji" id="t-dest-emoji">🚂</span>
-          <button type="button" class="train-dest-speak" id="t-speak-first-btn">🔊 聽第 1 字</button>
+        <div class="rmt-theater" id="rmt-theater">
+          <div class="rmt-canvas" id="rmt-canvas"></div>
+          <div class="rmt-bubble" id="rmt-bubble">撳下面遙控掣，睇下會變咩魔術！</div>
         </div>
 
-        <div class="train-track-zone">
-          <div class="train-consist" id="t-consist">
-            <!-- Cute pastel storybook locomotive -->
-            <div class="train-engine" aria-hidden="true">
-              <span class="train-smoke">✨⭐💨</span>
-              <svg viewBox="0 0 96 96" style="width:100%;height:100%;display:block;">
-                <rect x="18" y="16" width="16" height="24" rx="5" fill="#F472B6" stroke="#9D174D" stroke-width="3.5"/>
-                <rect x="14" y="12" width="24" height="8" rx="4" fill="#FBCFE8" stroke="#9D174D" stroke-width="3"/>
-                <rect x="44" y="20" width="42" height="54" rx="12" fill="#FB923C" stroke="#9A3412" stroke-width="3.5"/>
-                <rect x="52" y="29" width="26" height="20" rx="6" fill="#E0F2FE" stroke="#9A3412" stroke-width="3"/>
-                <rect x="12" y="40" width="44" height="34" rx="11" fill="#F472B6" stroke="#9D174D" stroke-width="3.5"/>
-                <path d="M12 68 L4 76 L16 76 Z" fill="#FBBF24" stroke="#B45309" stroke-width="3" stroke-linejoin="round"/>
-                <circle cx="28" cy="78" r="10" fill="#475569" stroke="#CBD5E1" stroke-width="3.5"/>
-                <circle cx="66" cy="78" r="11" fill="#475569" stroke="#CBD5E1" stroke-width="3.5"/>
-                <circle cx="28" cy="78" r="3" fill="#FDE047"/>
-                <circle cx="66" cy="78" r="3.5" fill="#FDE047"/>
-              </svg>
-            </div>
-            <!-- Carriage 1 (Locked 1st char) -->
-            <button type="button" class="train-car car-left" id="t-car-left" aria-label="第 1 個字">
-              <span class="train-car-mini" id="t-car-left-icon">🔥</span>
-              <span class="train-car-char" id="t-car-left-char">火</span>
-            </button>
-            <span class="train-coupler" id="t-coupler">＋</span>
-            <!-- Carriage 2 (Empty slot waiting for 2nd char) -->
-            <div class="train-car car-right" id="t-car-right">
-              <span class="train-car-q" id="t-car-right-content">？</span>
-            </div>
+        <div class="rmt-console" id="rmt-console">
+          <button type="button" class="rmt-key" id="rmt-key-0">上</button>
+          <button type="button" class="rmt-key" id="rmt-key-1">下</button>
+        </div>
+
+        <div class="rmt-foot">
+          <div class="rmt-foot-left">
+            <span class="rmt-hint" id="rmt-hint">隨便撳兩粒遙控掣，睇下有咩分別！</span>
+            <button type="button" class="feed-next-btn" id="rmt-next-btn">下一題 ▶</button>
           </div>
-          <div class="train-rail"></div>
-        </div>
-
-        <div class="train-platform">
-          <div class="train-plat-title">👇 月台揀第 2 個字上車</div>
-          <div class="train-options" id="t-options"></div>
-        </div>
-
-        <div class="train-foot">
-          <span class="train-feedback" id="t-feedback">點下面嘅字卡，砌成詞語小火車！</span>
           <div class="en-wrap" style="position:static;">
-            <span class="en-bubble" id="t-en-bubble">Train</span>
-            <button type="button" class="en-btn" id="t-en-btn" aria-label="顯示英文提示">EN</button>
+            <span class="en-bubble" id="rmt-en-bubble">Up / Down</span>
+            <button type="button" class="en-btn" id="rmt-en-btn" aria-label="顯示英文提示">EN</button>
           </div>
         </div>
 
-        <!-- Compound Magic Result Overlay -->
-        <div class="train-result-overlay" id="t-result-overlay">
-          <div class="train-res-emoji" id="t-res-emoji">🚂</div>
-          <div class="train-res-word" id="t-res-word">火車</div>
-          <p class="train-res-phrase" id="t-res-phrase">火，加，車，變咗——火車。</p>
-          <button type="button" class="train-res-next" id="t-res-next-btn">下一題 ⏭️</button>
+        <!-- Challenge Round Complete Overlay -->
+        <div class="feed-done-overlay" id="rmt-done-overlay">
+          <div class="feed-done-emoji">⚡</div>
+          <h3 class="feed-done-title">12 個魔法掣全部過關喇！</h3>
+          <p class="feed-done-sub" id="rmt-done-sub">你好叻女呀！全部相反字魔術都識控制晒！</p>
+          <div class="feed-done-actions">
+            <button type="button" class="feed-done-btn primary" id="rmt-again-btn">🔄 再挑戰</button>
+            <button type="button" class="feed-done-btn secondary" id="rmt-home-btn">🏠 返首頁</button>
+          </div>
         </div>
       </div>
     </div>
@@ -3243,6 +3729,118 @@
       }
     ];
 
+    const REMOTE_PAIRS = [
+      {
+        pairId: "up_down",
+        title: "上下",
+        items: [
+          {
+            id: "up", char: "上", en: "Up",
+            actionLine: "上，貓仔跳咗去個箱上面喇。",
+            promptLine: "幫貓仔跳去個箱上面，快啲搵個「上」字啦。",
+            winLine: "好嘢！貓仔跳咗上箱上面喇。"
+          },
+          {
+            id: "down", char: "下", en: "Down",
+            actionLine: "下，貓仔捐咗落個箱下面喇。",
+            promptLine: "幫貓仔捐落個箱下面，快啲搵個「下」字啦。",
+            winLine: "醒目！貓仔捐咗落箱下面，同你玩捉迷藏呀。"
+          }
+        ]
+      },
+      {
+        pairId: "open_close",
+        title: "開關",
+        items: [
+          {
+            id: "open", char: "開", en: "Open",
+            actionLine: "開，度門打開咗，小狗出嚟打招呼呀。",
+            promptLine: "有人敲門呀，快啲撳「開」字，打開度門啦。",
+            winLine: "汪汪！度門打開咗，小狗好開心呀。"
+          },
+          {
+            id: "close", char: "關", en: "Close",
+            actionLine: "關，度門關埋，即係閂埋咗喇。",
+            promptLine: "出面好大風呀，快啲撳「關」字，關埋度門啦。",
+            winLine: "好叻呀！度門關得好實淨喇。"
+          }
+        ]
+      },
+      {
+        pairId: "big_small",
+        title: "大小",
+        items: [
+          {
+            id: "big", char: "大", en: "Big",
+            actionLine: "大，個氣球吹到好大好大呀。",
+            promptLine: "幫個氣球吹到好大好大，快啲搵個「大」字啦。",
+            winLine: "嘩！個氣球變到勁大個呀。"
+          },
+          {
+            id: "small", char: "小", en: "Small",
+            actionLine: "小，個氣球縮到好細好細呀。",
+            promptLine: "幫個氣球變細佢，快啲搵個「小」字啦。",
+            winLine: "得意呀！個氣球縮到細細粒喇。"
+          }
+        ]
+      },
+      {
+        pairId: "many_few",
+        title: "多少",
+        items: [
+          {
+            id: "many", char: "多", en: "Many",
+            actionLine: "多，個籃入面有好多好多蘋果呀。",
+            promptLine: "裝好多好多蘋果落個籃，快啲搵個「多」字啦。",
+            winLine: "好多蘋果呀，成個籃滿晒喇。"
+          },
+          {
+            id: "few", char: "少", en: "Few",
+            actionLine: "少，個籃入面得返好少蘋果，得一個咋。",
+            promptLine: "留返好少蘋果就夠喇，快啲搵個「少」字啦。",
+            winLine: "啱晒！淨返好少，得一個蘋果咋。"
+          }
+        ]
+      },
+      {
+        pairId: "have_none",
+        title: "有冇",
+        items: [
+          {
+            id: "have", char: "有", en: "Have",
+            actionLine: "有，魔術帽入面變咗個蛋糕出嚟呀。",
+            promptLine: "變個蛋糕出嚟啦，快啲搵個「有」字。",
+            winLine: "嘩！魔術帽入面真係有個蛋糕呀。"
+          },
+          {
+            id: "none", char: "冇", en: "None",
+            actionLine: "冇，魔術帽倒轉咗，入面乜都冇喇。",
+            promptLine: "變走個蛋糕，令頂帽入面乜都冇，快啲搵個「冇」字。",
+            winLine: "哈哈！蛋糕唔見咗，入面乜都冇喇。"
+          }
+        ]
+      },
+      {
+        pairId: "in_out",
+        title: "入出",
+        items: [
+          {
+            id: "in", char: "入", en: "In",
+            actionLine: "入，兔仔捐咗入帳幕入面喇。",
+            promptLine: "叫兔仔行入帳幕入面，快啲搵個「入」字啦。",
+            winLine: "好乖呀！兔仔入咗去帳幕入面抖吓喇。"
+          },
+          {
+            id: "out", char: "出", en: "Out",
+            actionLine: "出，兔仔跳咗出嚟外面玩喇。",
+            promptLine: "叫兔仔出嚟帳幕外面玩，快啲搵個「出」字啦。",
+            winLine: "好嘢！兔仔跳咗出嚟同你玩呀。"
+          }
+        ]
+      }
+    ];
+    const REMOTE_ITEMS_FLAT = REMOTE_PAIRS.flatMap(p => p.items.map(it => ({ ...it, pairId: p.pairId, pairTitle: p.title })));
+
     const ALL_WORDS = [
       ...PICTOGRAPHS.map(w => ({ ...w, isPictograph: true, audioSrc: `audio/${w.id}.mp3` })),
       ...LIFE_WORDS.map(w => ({ ...w, isPictograph: false, audioSrc: `audio/${w.id}.mp3` }))
@@ -3259,7 +3857,8 @@
       flashSeen: "beta_yue_hub_flashcards_v1",
       quizCorrect: "beta_yue_hub_quiz_correct_v1",
       matchWins: "beta_yue_hub_match_wins_v1",
-      trainDone: "beta_yue_hub_train_done_v1",
+      trainDone: "beta_yue_hub_train_done_v1",   // Preserved for historical stars even after #view-train retirement
+      remoteDone: "beta_yue_hub_remote_done_v1",
       feedDone: "beta_yue_hub_feed_done_v1",
       stickers: "beta_yue_hub_stickers_v1",
       mp3Mode: "beta_yue_hub_mp3_mode_v2",
@@ -3277,6 +3876,7 @@
     let pictoStars = readSet(KEYS.pictoStars);
     let flashSeen = readSet(KEYS.flashSeen);
     let trainDone = readSet(KEYS.trainDone);
+    let remoteDone = readSet(KEYS.remoteDone);
     let feedDone = readSet(KEYS.feedDone);
     let unlockedStickers = readSet(KEYS.stickers);
     let quizCorrectCount = parseInt(localStorage.getItem(KEYS.quizCorrect) || "0", 10) || 0;
@@ -3294,9 +3894,9 @@
     let speechSessionId = 0;
 
     function getTotalStars() {
-      // 1 star per completed pictograph + 1 star per 2 tapped flashcards + 1 star per correct quiz + 1 star per match win + 1 star per newly built compound word + 1 star per newly solved scenario task
+      // Historical trainDone.size preserved so sticker progress never drops when retiring #view-train
       const flashBonus = Math.floor(flashSeen.size / 2);
-      return pictoStars.size + flashBonus + quizCorrectCount + matchWins + trainDone.size + feedDone.size;
+      return pictoStars.size + flashBonus + quizCorrectCount + matchWins + trainDone.size + remoteDone.size + feedDone.size;
     }
 
     function saveAllProgress() {
@@ -3306,6 +3906,7 @@
         localStorage.setItem(KEYS.quizCorrect, String(quizCorrectCount));
         localStorage.setItem(KEYS.matchWins, String(matchWins));
         localStorage.setItem(KEYS.trainDone, JSON.stringify([...trainDone]));
+        localStorage.setItem(KEYS.remoteDone, JSON.stringify([...remoteDone]));
         localStorage.setItem(KEYS.feedDone, JSON.stringify([...feedDone]));
         localStorage.setItem(KEYS.stickers, JSON.stringify([...unlockedStickers]));
       } catch (_) {}
@@ -3339,8 +3940,8 @@
       document.getElementById("hub-quiz-badge").textContent = `答啱 ${quizCorrectCount} 題`;
       const matchBadge = document.getElementById("hub-match-badge");
       if (matchBadge) matchBadge.textContent = `玩咗 ${matchWins} 局`;
-      const trainBadge = document.getElementById("hub-train-badge");
-      if (trainBadge) trainBadge.textContent = `已砌 ${trainDone.size} / ${COMPOUND_WORDS.length}`;
+      const remoteBadge = document.getElementById("hub-remote-badge");
+      if (remoteBadge) remoteBadge.textContent = `完成 ${remoteDone.size} / ${REMOTE_ITEMS_FLAT.length}`;
       const feedBadge = document.getElementById("hub-feed-badge");
       if (feedBadge) feedBadge.textContent = `完成 ${feedDone.size} / ${SCENARIO_TASKS.length}`;
       const nextStk = STICKERS.find(s => !unlockedStickers.has(s.id));
@@ -3924,7 +4525,7 @@
       flash: { icon: "卡", title: "點讀認字卡", short: "認字卡", showHome: true },
       quiz: { icon: "搵", title: "聽聲搵字大挑戰", short: "聽聲搵字", showHome: true },
       match: { icon: "友", title: "搵朋友", short: "搵朋友", showHome: true },
-      train: { icon: "車", title: "詞語火車", short: "詞語火車", showHome: true },
+      remote: { icon: "控", title: "魔法遙控", short: "魔法遙控", showHome: true },
       feed: { icon: "餵", title: "魔法餵食", short: "魔法餵食", showHome: true },
       sticker: { icon: "賞", title: "我的貼紙簿", short: "貼紙簿", showHome: true }
     };
@@ -3958,7 +4559,7 @@
         qNextTimer = null;
       }
       if (typeof clearMatchTimers === "function") clearMatchTimers();
-      if (typeof clearTrainTimers === "function") clearTrainTimers();
+      if (typeof clearRemoteTimers === "function") clearRemoteTimers();
       if (typeof clearFeedTimers === "function") clearFeedTimers();
 
       const prevView = activeView;
@@ -4002,9 +4603,9 @@
           startMatchRound();
         }
       }
-      if (name === "train") {
-        if (!opts.isBack || !tTarget || tLocked) {
-          loadTrainQuestion(false);
+      if (name === "remote") {
+        if (!opts.isBack || !rmtInitialized || (rmtMode === "quiz" && rmtLocked)) {
+          enterRemoteView();
         }
       }
       if (name === "feed") {
@@ -4975,257 +5576,494 @@
     });
 
     /* =====================================================================
-       9C. MODULE F: 詞語小火車 (3 Routes, 18 Compounds, Anti-Collision Guard)
+       9C. MODULE F: ⚡ 魔法遙控掣 (6 Opposite Pairs / 12 Words, Dual-Mode)
     ===================================================================== */
-    // Real-Cantonese collision table: prevents distractors that form another valid everyday compound word!
-    const TRAIN_CONFLICT_SECONDS = {
-      fire: ["car", "mountain", "heart"],
-      tree: ["horse", "door", "fish", "car"],
-      horse: ["car", "mouth"],
-      door: ["mouth"],
-      mountain: ["sheep", "water", "fire", "bird", "door"],
-      rain: ["umbrella", "water"],
-      big: ["elephant", "rain", "door", "mountain", "fire", "water", "tree", "horse", "sheep", "bird", "fish", "turtle"],
-      small: ["bird", "fish", "heart", "elephant", "horse", "sheep", "turtle", "mouth"],
-      wu: ["turtle"],
-      min: ["sheep"],
-      hoi: ["door", "mouth", "car", "heart", "water", "fire"],
-      paak: ["hand", "door"],
-      yam: ["water"]
-    };
-    const TRAIN_PLATFORM_POOL = ["car", "mountain", "horse", "mouth", "sheep", "umbrella", "elephant", "rain", "door", "bird", "fish", "heart", "turtle", "hand", "water"];
+    let rmtInitialized = false;
+    let rmtMode = "free";         // "free" | "quiz"
+    let rmtPairId = "up_down";
+    let rmtState = "neutral";
+    let rmtLastActItem = null;
+    let rmtCurrentKeys = [];      // [itemLeft, itemRight]
+    let rmtQuizDeck = [];
+    let rmtQuizIdx = 0;
+    let rmtQuizTarget = null;
+    let rmtLocked = false;
+    let rmtRoundId = 0;
+    let rmtNextTimer = null;
+    let rmtSafetyTimer = null;
 
-    let tRoute = "A";          // "A" | "B" | "C" | "all"
-    let tOptCount = 2;         // 2 | 3
-    let tTarget = null;
-    let tLocked = false;
-    let tRoundId = 0;
-    let tNextTimer = null;
-    let tBounceTimer = null;
-    let tRouteCursor = { A: 0, B: 0, C: 0, all: 0 };
+    const rmtSceneBar = document.getElementById("rmt-scene-bar");
+    const rmtProgPill = document.getElementById("rmt-prog-pill");
+    const rmtSkipBtn = document.getElementById("rmt-skip-btn");
+    const rmtCanvas = document.getElementById("rmt-canvas");
+    const rmtBubble = document.getElementById("rmt-bubble");
+    const rmtKey0 = document.getElementById("rmt-key-0");
+    const rmtKey1 = document.getElementById("rmt-key-1");
+    const rmtHintEl = document.getElementById("rmt-hint");
+    const rmtNextBtn = document.getElementById("rmt-next-btn");
+    const rmtEnBubble = document.getElementById("rmt-en-bubble");
+    const rmtEnBtn = document.getElementById("rmt-en-btn");
+    const rmtDoneOverlay = document.getElementById("rmt-done-overlay");
 
-    const tConsistEl = document.getElementById("t-consist");
-    const tCarLeftChar = document.getElementById("t-car-left-char");
-    const tCarLeftIcon = document.getElementById("t-car-left-icon");
-    const tCarRight = document.getElementById("t-car-right");
-    const tCarRightContent = document.getElementById("t-car-right-content");
-    const tCoupler = document.getElementById("t-coupler");
-    const tDestEmoji = document.getElementById("t-dest-emoji");
-    const tOptionsEl = document.getElementById("t-options");
-    const tFeedbackEl = document.getElementById("t-feedback");
-    const tProgPill = document.getElementById("t-prog-pill");
-    const tEnBubble = document.getElementById("t-en-bubble");
-    const tEnBtn = document.getElementById("t-en-btn");
-    const tResultOverlay = document.getElementById("t-result-overlay");
-
-    function clearTrainTimers() {
-      if (tNextTimer) { clearTimeout(tNextTimer); tNextTimer = null; }
-      if (tBounceTimer) { clearTimeout(tBounceTimer); tBounceTimer = null; }
+    function clearRemoteTimers() {
+      if (rmtNextTimer) { clearTimeout(rmtNextTimer); rmtNextTimer = null; }
+      if (rmtSafetyTimer) { clearTimeout(rmtSafetyTimer); rmtSafetyTimer = null; }
     }
 
-    function getTrainRouteWords() {
-      if (tRoute === "all") return COMPOUND_WORDS;
-      return COMPOUND_WORDS.filter(cw => cw.route === tRoute);
-    }
-
-    function pickTrainDistractors(item, count) {
-      const forbidden = new Set([item.second, item.first]);
-      // Automatically forbid EVERY second character of any compound sharing the same first character
-      COMPOUND_WORDS.forEach(cw => {
-        if (cw.first === item.first) forbidden.add(cw.second);
-      });
-      // Forbid real-Cantonese colliding second characters
-      (TRAIN_CONFLICT_SECONDS[item.first] || []).forEach(id => forbidden.add(id));
-
-      const safe = shuffleArr(TRAIN_PLATFORM_POOL.filter(id => !forbidden.has(id)));
-      const picks = safe.slice(0, count);
-      // Fallback (should never trigger, since every first has >= 5 safe distractors)
-      if (picks.length < count) {
-        const extra = shuffleArr(TRAIN_PLATFORM_POOL.filter(id => id !== item.second && !picks.includes(id)));
-        while (picks.length < count && extra.length) picks.push(extra.shift());
+    function playRemoteSFX(id) {
+      switch (id) {
+        case "up":
+          tone(260, 0, 0.14, "sine", 0.13, 680);
+          tone(540, 0.12, 0.15, "triangle", 0.11, 940);
+          break;
+        case "down":
+          tone(720, 0, 0.18, "sine", 0.12, 240);
+          tone(240, 0.16, 0.11, "triangle", 0.1, 170);
+          break;
+        case "open":
+          tone(320, 0, 0.1, "triangle", 0.1, 560);
+          setTimeout(() => playWordSFX("dog"), 110);
+          break;
+        case "close":
+          tone(240, 0, 0.06, "square", 0.07, 150);
+          tone(160, 0.08, 0.08, "triangle", 0.09, 110);
+          break;
+        case "big":
+          tone(220, 0, 0.22, "sine", 0.11, 480);
+          tone(380, 0.18, 0.24, "triangle", 0.11, 700);
+          break;
+        case "small":
+          noiseBurst(0, 0.22, 2600, 0.07);
+          tone(980, 0, 0.22, "sine", 0.09, 320);
+          break;
+        case "many":
+          [0, 0.055, 0.11, 0.165, 0.22, 0.275].forEach((t, i) =>
+            tone(420 + i * 85, t, 0.07, "sine", 0.11, 620 + i * 95)
+          );
+          break;
+        case "few":
+          tone(880, 0, 0.18, "sine", 0.11, 1175);
+          break;
+        case "have":
+          [523, 659, 784, 1046, 1318].forEach((f, i) => tone(f, i * 0.055, 0.22, "triangle", 0.1));
+          break;
+        case "none":
+          noiseBurst(0, 0.18, 700, 0.08);
+          tone(340, 0.05, 0.16, "sine", 0.09, 190);
+          break;
+        case "in":
+          tone(480, 0, 0.09, "sine", 0.11, 640);
+          tone(420, 0.11, 0.12, "sine", 0.1, 280);
+          break;
+        case "out":
+          tone(380, 0, 0.09, "triangle", 0.12, 720);
+          tone(460, 0.13, 0.11, "triangle", 0.12, 880);
+          break;
+        default:
+          tone(587, 0, 0.1, "triangle", 0.1, 784);
       }
-      return picks;
     }
 
-    function speakTrainFirstPart() {
-      if (!tTarget) return;
-      const p = COMPOUND_PARTS_MAP[tTarget.first];
-      if (!p) return;
-      speakCantonese(p.char, `part_${p.id}`);
+    function buildRemoteSceneHTML(pairId, state) {
+      if (pairId === "up_down") {
+        return `
+          <div class="rmt-scene" data-pair="up_down" data-state="${state}">
+            <div class="rmt-floor"></div>
+            <div class="s-updown-cat" aria-hidden="true">🐱</div>
+            <svg class="s-updown-box" viewBox="0 0 140 96" aria-hidden="true">
+              <rect x="12" y="22" width="116" height="68" rx="10" fill="#E3B27C" stroke="#8B5A2B" stroke-width="5"/>
+              <path d="M12 28 L34 10 L106 10 L128 28 Z" fill="#F2CAA0" stroke="#8B5A2B" stroke-width="5" stroke-linejoin="round"/>
+              <rect x="56" y="22" width="28" height="24" rx="4" fill="#FDE68A" stroke="#8B5A2B" stroke-width="3.5"/>
+              <line x1="12" y1="28" x2="128" y2="28" stroke="#8B5A2B" stroke-width="4"/>
+            </svg>
+          </div>`;
+      }
+      if (pairId === "open_close") {
+        return `
+          <div class="rmt-scene" data-pair="open_close" data-state="${state}">
+            <div class="rmt-floor"></div>
+            <div class="s-door-frame">
+              <span class="s-door-stars" aria-hidden="true">✨⭐✨</span>
+              <span class="s-door-dog" aria-hidden="true">🐶</span>
+              <div class="s-door-leaf">
+                <div class="s-door-panel"></div>
+                <div class="s-door-knob"></div>
+              </div>
+            </div>
+          </div>`;
+      }
+      if (pairId === "big_small") {
+        return `
+          <div class="rmt-scene" data-pair="big_small" data-state="${state}">
+            <svg class="s-balloon" viewBox="0 0 120 156" aria-hidden="true">
+              <path d="M60 112 Q52 130 64 142 Q70 148 56 154" fill="none" stroke="#9D7A5B" stroke-width="4" stroke-linecap="round"/>
+              <polygon points="54,106 66,106 60,116" fill="#DC2626"/>
+              <ellipse cx="60" cy="58" rx="42" ry="48" fill="#EF4444" stroke="#B91C1C" stroke-width="4.5"/>
+              <ellipse cx="43" cy="40" rx="10" ry="16" transform="rotate(-18 43 40)" fill="#FCA5A5" opacity="0.72"/>
+            </svg>
+          </div>`;
+      }
+      if (pairId === "many_few") {
+        return `
+          <div class="rmt-scene" data-pair="many_few" data-state="${state}">
+            <div class="rmt-floor"></div>
+            <div class="s-basket-wrap">
+              <div class="s-apples" aria-hidden="true">
+                <span class="s-apple a1">🍎</span>
+                <span class="s-apple a2">🍎</span>
+                <span class="s-apple a3">🍎</span>
+                <span class="s-apple a4">🍎</span>
+                <span class="s-apple a5">🍎</span>
+                <span class="s-apple a6">🍎</span>
+              </div>
+              <svg class="s-basket-svg" viewBox="0 0 180 90" aria-hidden="true">
+                <path d="M16 18 L164 18 L146 80 Q142 86 132 86 L48 86 Q38 86 34 80 Z" fill="#E3A857" stroke="#8B5A2B" stroke-width="5" stroke-linejoin="round"/>
+                <rect x="8" y="8" width="164" height="16" rx="8" fill="#F2C98A" stroke="#8B5A2B" stroke-width="5"/>
+                <line x1="56" y1="24" x2="64" y2="84" stroke="#B97B35" stroke-width="4"/>
+                <line x1="90" y1="24" x2="90" y2="84" stroke="#B97B35" stroke-width="4"/>
+                <line x1="124" y1="24" x2="116" y2="84" stroke="#B97B35" stroke-width="4"/>
+                <line x1="25" y1="52" x2="155" y2="52" stroke="#B97B35" stroke-width="4"/>
+              </svg>
+            </div>
+          </div>`;
+      }
+      if (pairId === "have_none") {
+        return `
+          <div class="rmt-scene" data-pair="have_none" data-state="${state}">
+            <div class="rmt-floor"></div>
+            <div class="s-magic-wrap">
+              <span class="s-magic-fx" aria-hidden="true">✨🌟✨</span>
+              <span class="s-cupcake" aria-hidden="true">🧁</span>
+              <svg class="s-hat-svg" viewBox="0 0 140 100" aria-hidden="true">
+                <rect x="30" y="16" width="80" height="64" rx="10" fill="#4C1D95" stroke="#2E1065" stroke-width="5"/>
+                <rect x="30" y="56" width="80" height="16" fill="#F472B6"/>
+                <ellipse cx="70" cy="80" rx="60" ry="13" fill="#5B21B6" stroke="#2E1065" stroke-width="5"/>
+                <text x="70" y="46" text-anchor="middle" font-size="22" fill="#FDE047">★</text>
+              </svg>
+            </div>
+          </div>`;
+      }
+      return `
+        <div class="rmt-scene" data-pair="in_out" data-state="${state}">
+          <div class="rmt-floor"></div>
+          <div class="s-tent-wrap">
+            <svg class="s-tent-svg" viewBox="0 0 160 124" aria-hidden="true">
+              <polygon points="80,10 14,116 146,116" fill="#F9A8D4" stroke="#9D174D" stroke-width="5" stroke-linejoin="round"/>
+              <polygon points="80,10 50,116 110,116" fill="#FDE68A" stroke="#9D174D" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M58 116 Q80 48 102 116 Z" fill="#4C1D95"/>
+            </svg>
+            <svg class="s-tent-ears" viewBox="0 0 48 48" aria-hidden="true">
+              <ellipse cx="16" cy="24" rx="7" ry="19" transform="rotate(-12 16 24)" fill="#FFFFFF" stroke="#9D174D" stroke-width="3"/>
+              <ellipse cx="16" cy="25" rx="3.5" ry="12" transform="rotate(-12 16 25)" fill="#F9A8D4"/>
+              <ellipse cx="32" cy="24" rx="7" ry="19" transform="rotate(12 32 24)" fill="#FFFFFF" stroke="#9D174D" stroke-width="3"/>
+              <ellipse cx="32" cy="25" rx="3.5" ry="12" transform="rotate(12 32 25)" fill="#F9A8D4"/>
+            </svg>
+            <span class="s-bunny" aria-hidden="true">🐰</span>
+          </div>
+        </div>`;
     }
 
-    function loadTrainQuestion(autoSpeak = false) {
-      clearTrainTimers();
+    function setRemoteStage(pairId, state) {
+      rmtPairId = pairId;
+      rmtState = state;
+      const existing = rmtCanvas.querySelector(".rmt-scene");
+      if (existing && existing.dataset.pair === pairId) {
+        existing.dataset.state = state;
+      } else {
+        rmtCanvas.innerHTML = buildRemoteSceneHTML(pairId, state);
+      }
+    }
+
+    function renderRemoteKeys(items, activeId = null) {
+      rmtCurrentKeys = items;
+      [rmtKey0, rmtKey1].forEach((btn, idx) => {
+        const it = items[idx];
+        btn.textContent = it ? it.char : "";
+        btn.dataset.rid = it ? it.id : "";
+        btn.setAttribute("aria-label", it ? it.char : "");
+        btn.classList.remove("is-wrong");
+        btn.classList.toggle("is-pressed", Boolean(activeId && it && it.id === activeId));
+      });
+    }
+
+    function syncRemoteChromeUI() {
+      document.querySelectorAll("#rmt-mode-bar .rmt-mode-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.rmode === rmtMode);
+      });
+      rmtSceneBar.classList.toggle("hidden", rmtMode !== "free");
+      rmtSkipBtn.classList.toggle("hidden", rmtMode !== "quiz");
+      document.querySelectorAll("#rmt-scene-bar .rmt-scene-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.rpair === rmtPairId);
+      });
+      rmtProgPill.textContent = `⚡ 完成 ${remoteDone.size} / ${REMOTE_ITEMS_FLAT.length} 字`;
+    }
+
+    function preloadRemotePairAudio(pair) {
+      if (!pair) return;
+      pair.items.forEach(it => {
+        preloadMp3Clip(`rmt_act_${it.id}`);
+        preloadMp3Clip(`rmt_q_${it.id}`);
+        preloadMp3Clip(`rmt_win_${it.id}`);
+      });
+      preloadMp3Clip("sys_remote_wrong");
+    }
+
+    function loadRemoteFreePair(pairId) {
+      clearRemoteTimers();
       stopAllSpeech();
-      tRoundId += 1;
-      tLocked = false;
-      tResultOverlay.classList.remove("show");
-      tConsistEl.classList.remove("snapped");
-      tCarRight.classList.remove("filled", "wobble-anim");
-      tCoupler.textContent = "＋";
-      tCarRightContent.className = "train-car-q";
-      tCarRightContent.textContent = "？";
+      rmtMode = "free";
+      rmtLocked = false;
+      rmtLastActItem = null;
+      rmtDoneOverlay.classList.remove("show");
+      rmtNextBtn.classList.remove("show");
+      rmtHintEl.style.display = "";
+      rmtHintEl.textContent = "隨便撳下面兩粒字掣，睇下有咩分別！";
+      rmtEnBubble.classList.remove("show");
+      rmtEnBtn.classList.remove("active");
 
-      const list = getTrainRouteWords();
-      const idx = tRouteCursor[tRoute] % list.length;
-      tRouteCursor[tRoute] = (idx + 1) % list.length;
-      tTarget = list[idx];
+      const pair = REMOTE_PAIRS.find(p => p.pairId === pairId) || REMOTE_PAIRS[0];
+      rmtPairId = pair.pairId;
+      syncRemoteChromeUI();
+      setRemoteStage(pair.pairId, "neutral");
+      renderRemoteKeys(pair.items, null);
+      rmtBubble.className = "rmt-bubble";
+      rmtBubble.textContent = `試下撳「${pair.items[0].char}」同「${pair.items[1].char}」遙控掣啦！`;
+      rmtEnBubble.textContent = `${pair.items[0].en} / ${pair.items[1].en}`;
 
-      const p1 = COMPOUND_PARTS_MAP[tTarget.first];
-      tCarLeftChar.textContent = p1.char;
-      tCarLeftIcon.textContent = p1.emoji;
-      tDestEmoji.textContent = tTarget.emoji;
-      tProgPill.textContent = `🚂 已砌 ${trainDone.size} / ${COMPOUND_WORDS.length} 詞`;
-
-      tEnBubble.textContent = tTarget.en;
-      tEnBubble.classList.remove("show");
-      tEnBtn.classList.remove("active");
-
-      tFeedbackEl.className = "train-feedback";
-      tFeedbackEl.textContent = `邊個字同「${p1.char}」拍埋一齊呀？`;
-
-      const distractors = pickTrainDistractors(tTarget, tOptCount - 1);
-      const choiceIds = shuffleArr([tTarget.second, ...distractors]);
-
-      tOptionsEl.className = `train-options${tOptCount === 3 ? " cols-3" : ""}`;
-      tOptionsEl.innerHTML = "";
-      choiceIds.forEach(partId => {
-        const part = COMPOUND_PARTS_MAP[partId];
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "train-opt-card";
-        btn.dataset.partId = partId;
-        btn.innerHTML = `<span class="train-opt-char">${part.char}</span>`;
-        btn.addEventListener("click", () => handleTrainPick(part, btn));
-        tOptionsEl.appendChild(btn);
-      });
-
-      // Preload first part, compound phrase, and retry clip in background
-      if (hasUnlockedAudio) {
-        preloadMp3Clip(`part_${tTarget.first}`);
-        preloadMp3Clip(`cmp_${tTarget.id}`);
-        preloadMp3Clip("sys_train_retry");
-        choiceIds.forEach(pid => preloadMp3Clip(`part_${pid}`));
-      }
-      if (autoSpeak && hasUnlockedAudio) speakTrainFirstPart();
+      preloadRemotePairAudio(pair);
+      const nextPair = REMOTE_PAIRS[(REMOTE_PAIRS.findIndex(p => p.pairId === pair.pairId) + 1) % REMOTE_PAIRS.length];
+      preloadRemotePairAudio(nextPair);
     }
 
-    function handleTrainPick(part, btn) {
-      ensureAudioCtx();
-      if (tLocked || !tTarget) return;
+    function getRemoteChallengeStartState(targetId) {
+      const oppositeStarts = {
+        close: "open",
+        small: "big",
+        few: "many",
+        none: "have",
+        out: "in"
+      };
+      return oppositeStarts[targetId] || "neutral";
+    }
 
-      if (part.id === tTarget.second) {
-        // MAGIC SNAP!
-        tLocked = true;
-        const myRound = tRoundId;
-        btn.classList.add("correct");
-        triggerPop(btn);
-        tCarRight.classList.add("filled");
-        tCarRightContent.className = "train-car-char";
-        tCarRightContent.textContent = part.char;
-        tCoupler.textContent = "✨";
-        tConsistEl.classList.add("snapped");
+    function loadRemoteQuizQuestion(autoSpeak = true) {
+      clearRemoteTimers();
+      stopAllSpeech();
+      rmtMode = "quiz";
+      rmtRoundId += 1;
+      rmtLocked = false;
+      rmtDoneOverlay.classList.remove("show");
+      rmtNextBtn.classList.remove("show");
+      rmtHintEl.style.display = "";
+      rmtEnBubble.classList.remove("show");
+      rmtEnBtn.classList.remove("active");
 
-        const isNew = !trainDone.has(tTarget.id);
-        trainDone.add(tTarget.id);
-        saveAllProgress();
-        tProgPill.textContent = `🚂 已砌 ${trainDone.size} / ${COMPOUND_WORDS.length} 詞`;
+      if (!rmtQuizDeck.length || rmtQuizIdx >= rmtQuizDeck.length) {
+        rmtQuizDeck = shuffleArr(REMOTE_ITEMS_FLAT);
+        rmtQuizIdx = 0;
+      }
+      const target = rmtQuizDeck[rmtQuizIdx];
+      rmtQuizTarget = target;
+      const pair = REMOTE_PAIRS.find(p => p.pairId === target.pairId) || REMOTE_PAIRS[0];
+      rmtPairId = pair.pairId;
 
-        tFeedbackEl.className = "train-feedback good";
-        tFeedbackEl.textContent = isNew ? `🎉 砌成「${tTarget.word}」！獎勵 ⭐ +1！` : `🎉 砌成「${tTarget.word}」！好叻呀！`;
+      syncRemoteChromeUI();
+      setRemoteStage(pair.pairId, getRemoteChallengeStartState(target.id));
 
-        playWordSFX(tTarget.sfx);
+      // Randomize left/right key positions on every question to prevent positional memorization
+      const shuffledKeys = Math.random() < 0.5 ? [pair.items[0], pair.items[1]] : [pair.items[1], pair.items[0]];
+      renderRemoteKeys(shuffledKeys, null);
+
+      rmtBubble.className = "rmt-bubble";
+      rmtBubble.textContent = target.promptLine;
+      rmtHintEl.textContent = `第 ${rmtQuizIdx + 1} / ${rmtQuizDeck.length} 題・聽指令搵啱粒遙控掣！`;
+      rmtEnBubble.textContent = target.en;
+
+      preloadRemotePairAudio(pair);
+      const nextTarget = rmtQuizDeck[(rmtQuizIdx + 1) % rmtQuizDeck.length];
+      if (nextTarget) preloadMp3Clip(`rmt_q_${nextTarget.id}`);
+
+      if (autoSpeak) {
+        speakCantonese(target.promptLine, `rmt_q_${target.id}`);
+      }
+    }
+
+    function advanceRemoteQuiz() {
+      clearRemoteTimers();
+      if (rmtQuizIdx + 1 >= rmtQuizDeck.length) {
+        document.getElementById("rmt-done-sub").textContent = `已經完成 ${remoteDone.size} / ${REMOTE_ITEMS_FLAT.length} 個魔法遙控字！`;
+        rmtDoneOverlay.classList.add("show");
         playVictoryChime();
-        spawnStars(tConsistEl);
+        spawnStars(rmtDoneOverlay);
+      } else {
+        rmtQuizIdx += 1;
+        loadRemoteQuizQuestion(true);
+      }
+    }
 
-        document.getElementById("t-res-emoji").textContent = tTarget.emoji;
-        document.getElementById("t-res-word").textContent = tTarget.word;
-        document.getElementById("t-res-phrase").textContent = tTarget.phrase;
+    function handleRemoteKeyPress(btnEl) {
+      ensureAudioCtx();
+      const rid = btnEl.dataset.rid;
+      const item = rmtCurrentKeys.find(it => it.id === rid);
+      if (!item) return;
 
-        // Show magic result showcase right after carriage snaps (~380ms)
-        tBounceTimer = setTimeout(() => {
-          if (myRound === tRoundId && activeView === "train") {
-            tResultOverlay.classList.add("show");
-            spawnStars(tResultOverlay);
-          }
-        }, 380);
+      if (rmtMode === "free") {
+        rmtLastActItem = item;
+        setRemoteStage(rmtPairId, item.id);
+        renderRemoteKeys(rmtCurrentKeys, item.id);
+        playRemoteSFX(item.id);
+        rmtBubble.className = "rmt-bubble is-act";
+        rmtBubble.textContent = item.actionLine;
+        rmtEnBubble.classList.remove("show");
+        rmtEnBtn.classList.remove("active");
+        speakCantonese(item.actionLine, `rmt_act_${item.id}`);
+        return;
+      }
 
-        let scheduled = false;
+      // Challenge mode ("quiz")
+      if (rmtLocked || !rmtQuizTarget) return;
+      const target = rmtQuizTarget;
+
+      if (item.id === target.id) {
+        rmtLocked = true;
+        clearRemoteTimers();
+        const myRound = rmtRoundId;
+
+        setRemoteStage(rmtPairId, target.id);
+        renderRemoteKeys(rmtCurrentKeys, target.id);
+        playRemoteSFX(target.id);
+        spawnStars(rmtCanvas);
+        setTimeout(() => {
+          if (myRound === rmtRoundId) playVictoryChime();
+        }, 200);
+
+        rmtBubble.className = "rmt-bubble is-win";
+        rmtBubble.textContent = target.winLine;
+        rmtHintEl.style.display = "none";
+        rmtNextBtn.classList.add("show");
+        rmtEnBubble.classList.remove("show");
+        rmtEnBtn.classList.remove("active");
+
+        if (!remoteDone.has(target.id)) {
+          remoteDone.add(target.id);
+          saveAllProgress();
+        } else {
+          updateHubAndHeaderBadges();
+        }
+        rmtProgPill.textContent = `⚡ 完成 ${remoteDone.size} / ${REMOTE_ITEMS_FLAT.length} 字`;
+
+        let advanced = false;
         const scheduleNext = (delayMs) => {
-          if (scheduled || myRound !== tRoundId) return;
-          scheduled = true;
-          clearTimeout(tNextTimer);
-          tNextTimer = setTimeout(() => {
-            if (activeView === "train" && tLocked && myRound === tRoundId) {
-              loadTrainQuestion(false);
+          if (advanced || myRound !== rmtRoundId) return;
+          advanced = true;
+          clearRemoteTimers();
+          rmtNextTimer = setTimeout(() => {
+            if (myRound === rmtRoundId && activeView === "remote" && rmtMode === "quiz") {
+              advanceRemoteQuiz();
             }
           }, delayMs);
         };
 
-        const spoken = tTarget.phrase.replace(/——/g, "，");
-        speakCantonese(spoken, `cmp_${tTarget.id}`, () => scheduleNext(950));
-        // Safety fallback so missing audio or iOS hiccup never freezes the train
-        if (!scheduled) {
-          tNextTimer = setTimeout(() => scheduleNext(0), 11000);
-        }
+        rmtSafetyTimer = setTimeout(() => scheduleNext(200), 11000);
+        speakCantonese(target.winLine, `rmt_win_${target.id}`, () => scheduleNext(800));
       } else {
-        // Gentle bounce back (zero red X, zero penalty!)
-        tLocked = true;
-        btn.classList.add("wrong");
-        tCarRightContent.className = "train-car-char";
-        tCarRightContent.textContent = part.char;
-        tCarRight.classList.remove("wobble-anim");
-        void tCarRight.offsetWidth;
-        tCarRight.classList.add("wobble-anim");
-        playSoftTryAgain();
-        tFeedbackEl.className = "train-feedback retry";
-        tFeedbackEl.textContent = "咦，未砌到一齊喎，再試下搵另一個字啦！";
-        speakCantonese("咦，未砌到一齊喎，再試下啦。", "sys_train_retry");
+        // Wrong tap: playfully perform the opposite action + wobble key; NEVER lock screen!
+        setRemoteStage(rmtPairId, item.id);
+        btnEl.classList.remove("is-wrong");
+        void btnEl.offsetWidth;
+        btnEl.classList.add("is-wrong");
+        if (btnEl._rmtWobble) clearTimeout(btnEl._rmtWobble);
+        btnEl._rmtWobble = setTimeout(() => btnEl.classList.remove("is-wrong"), 500);
 
-        const myRound = tRoundId;
-        tBounceTimer = setTimeout(() => {
-          if (myRound !== tRoundId) return;
-          btn.classList.remove("wrong");
-          tCarRight.classList.remove("wobble-anim");
-          tCarRightContent.className = "train-car-q";
-          tCarRightContent.textContent = "？";
-          tLocked = false;
-        }, 720);
+        playRemoteSFX(item.id);
+        setTimeout(() => playSoftTryAgain(), 120);
+        rmtBubble.className = "rmt-bubble is-wrong";
+        rmtBubble.textContent = "咦，變咗相反嗰邊喎，再試下撳隔離嗰粒字啦。";
+        speakCantonese("咦，變咗相反嗰邊喎，再試下撳隔離嗰粒字啦。", "sys_remote_wrong");
       }
     }
 
-    document.querySelectorAll("#t-route-bar .train-route-btn").forEach(btn => {
+    function enterRemoteView() {
+      rmtInitialized = true;
+      if (rmtMode === "quiz") {
+        loadRemoteQuizQuestion(true);
+      } else {
+        loadRemoteFreePair(rmtPairId);
+      }
+    }
+
+    document.querySelectorAll("#rmt-mode-bar .rmt-mode-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         ensureAudioCtx();
-        document.querySelectorAll("#t-route-bar .train-route-btn").forEach(x => x.classList.remove("active"));
-        btn.classList.add("active");
-        tRoute = btn.dataset.troute;
-        loadTrainQuestion(false);
+        const nextMode = btn.dataset.rmode;
+        if (nextMode === "quiz") {
+          rmtQuizDeck = shuffleArr(REMOTE_ITEMS_FLAT);
+          rmtQuizIdx = 0;
+          loadRemoteQuizQuestion(true);
+        } else {
+          loadRemoteFreePair(rmtPairId);
+        }
       });
     });
-    document.querySelectorAll("#t-count-group .match-opt-btn").forEach(btn => {
+    document.querySelectorAll("#rmt-scene-bar .rmt-scene-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         ensureAudioCtx();
-        document.querySelectorAll("#t-count-group .match-opt-btn").forEach(x => x.classList.remove("active"));
-        btn.classList.add("active");
-        tOptCount = parseInt(btn.dataset.tcount, 10);
-        // Rewind cursor 1 step so switching 2/3 options stays on same word cleanly
-        const list = getTrainRouteWords();
-        tRouteCursor[tRoute] = (tRouteCursor[tRoute] - 1 + list.length) % list.length;
-        loadTrainQuestion(false);
+        loadRemoteFreePair(btn.dataset.rpair);
       });
     });
-    document.getElementById("t-car-left").addEventListener("click", () => { ensureAudioCtx(); triggerPop(document.getElementById("t-car-left")); speakTrainFirstPart(); });
-    document.getElementById("t-speak-first-btn").addEventListener("click", () => { ensureAudioCtx(); speakTrainFirstPart(); });
-    document.getElementById("t-next-btn").addEventListener("click", () => { ensureAudioCtx(); loadTrainQuestion(false); });
-    document.getElementById("t-res-next-btn").addEventListener("click", () => { ensureAudioCtx(); loadTrainQuestion(false); });
-    tEnBtn.addEventListener("click", () => {
+    [rmtKey0, rmtKey1].forEach(btn => {
+      btn.addEventListener("click", () => handleRemoteKeyPress(btn));
+    });
+    document.getElementById("rmt-replay-btn").addEventListener("click", () => {
       ensureAudioCtx();
-      if (!tTarget) return;
-      tEnBubble.textContent = tTarget.en;
-      const show = tEnBubble.classList.toggle("show");
-      tEnBtn.classList.toggle("active", show);
-      if (show) speakEnglish(tTarget.en);
+      if (rmtMode === "quiz" && rmtQuizTarget) {
+        if (rmtLocked) {
+          speakCantonese(rmtQuizTarget.winLine, `rmt_win_${rmtQuizTarget.id}`);
+        } else {
+          speakCantonese(rmtQuizTarget.promptLine, `rmt_q_${rmtQuizTarget.id}`);
+        }
+      } else if (rmtLastActItem) {
+        setRemoteStage(rmtPairId, rmtLastActItem.id);
+        playRemoteSFX(rmtLastActItem.id);
+        speakCantonese(rmtLastActItem.actionLine, `rmt_act_${rmtLastActItem.id}`);
+      } else {
+        const pair = REMOTE_PAIRS.find(p => p.pairId === rmtPairId) || REMOTE_PAIRS[0];
+        speakCantonese(`試下撳${pair.items[0].char}同${pair.items[1].char}遙控掣啦。`);
+      }
+    });
+    rmtSkipBtn.addEventListener("click", () => {
+      ensureAudioCtx();
+      rmtQuizIdx = (rmtQuizIdx + 1) % rmtQuizDeck.length;
+      loadRemoteQuizQuestion(true);
+    });
+    rmtNextBtn.addEventListener("click", () => {
+      ensureAudioCtx();
+      advanceRemoteQuiz();
+    });
+    document.getElementById("rmt-again-btn").addEventListener("click", () => {
+      ensureAudioCtx();
+      rmtQuizDeck = shuffleArr(REMOTE_ITEMS_FLAT);
+      rmtQuizIdx = 0;
+      loadRemoteQuizQuestion(true);
+    });
+    document.getElementById("rmt-home-btn").addEventListener("click", () => {
+      ensureAudioCtx();
+      switchView("hub");
+    });
+    rmtEnBtn.addEventListener("click", () => {
+      ensureAudioCtx();
+      const pair = REMOTE_PAIRS.find(p => p.pairId === rmtPairId) || REMOTE_PAIRS[0];
+      const text = rmtMode === "quiz" && rmtQuizTarget
+        ? rmtQuizTarget.en
+        : `${pair.items[0].en} / ${pair.items[1].en}`;
+      rmtEnBubble.textContent = text;
+      const show = rmtEnBubble.classList.toggle("show");
+      rmtEnBtn.classList.toggle("active", show);
+      if (show) {
+        speakEnglish(rmtMode === "quiz" && rmtQuizTarget
+          ? rmtQuizTarget.en
+          : (rmtLastActItem ? rmtLastActItem.en : `${pair.items[0].en}, ${pair.items[1].en}`));
+      }
     });
 
     /* =====================================================================
@@ -5658,14 +6496,14 @@
     });
     document.getElementById("reset-progress-btn").addEventListener("click", () => {
       if (confirm("確定要重設全部星星、認字同貼紙進度？")) {
-        pictoStars.clear(); flashSeen.clear(); trainDone.clear(); feedDone.clear(); unlockedStickers.clear(); quizCorrectCount = 0; matchWins = 0;
+        pictoStars.clear(); flashSeen.clear(); trainDone.clear(); remoteDone.clear(); feedDone.clear(); unlockedStickers.clear(); quizCorrectCount = 0; matchWins = 0;
         saveAllProgress();
         if (activeView === "picto") document.getElementById("p-star-badge").classList.remove("visible");
         if (activeView === "flash") document.getElementById("f-star-badge").classList.remove("visible");
         if (activeView === "sticker") renderStickers();
         if (activeView === "quiz") document.getElementById("q-score-pill").textContent = "答啱 0 題";
         if (activeView === "match") startMatchRound();
-        if (activeView === "train") loadTrainQuestion(false);
+        if (activeView === "remote") enterRemoteView();
         if (activeView === "feed") { fdIdx = 0; loadFeedQuestion(false); }
         showToast("已重設全部進度");
       }
