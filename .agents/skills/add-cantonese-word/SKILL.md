@@ -40,6 +40,8 @@ description: >-
    - 聽聲搵字題目：`q_{id}.mp3`
    - 單字部件：`part_{id}.mp3`
    - 詞語合體句：`cmp_{id}.mp3`
+   - 情境餵食任務：`scn_{id}.mp3`、`scn_win_{id}.mp3`、`scn_wrong_{id}.mp3`
+   - 魔法遙控掣：`rmt_act_{id}.mp3`、`rmt_q_{id}.mp3`、`rmt_win_{id}.mp3`
    - 貼紙祝賀：`stk_{id}.mp3`
    - 系統提示：`sys_*.mp3`
 2. 在本機 dry-run `build_jobs()` 確認無重複輸出路徑、無問號結尾「呀」字；既有大於 512 bytes 嘅 MP3 會自動 skip，唔會重覆覆蓋。

@@ -16,10 +16,10 @@ description: >-
 3. 如新遊戲需要新增資料結構或欄位，必須同步寫入 `data/words.json` 與 `beta/index.html`。
 
 ## 2. iPhone 直度優先與 `100dvh` 零捲動排版
-1. 確保新視圖在以下 3 個視窗尺寸皆做到 **`100dvh` 單頁零垂直捲動、零水平溢出**：
-   - iPhone SE（`375×667`）
-   - 標準 iPhone（`390×844`）
-   - iPad（`820×1180`）
+1. 確保新視圖在以下家長實機尺寸皆做到 **`100dvh` 單頁零垂直捲動、零水平溢出**：
+   - iPhone 15 Pro ／ iPhone 14 Pro（`393×852`）
+   - iPad Air（`820×1180`）
+   - iPad Pro M1（11" `834×1194` ／ 12.9" `1024×1366`）
 2. 維持 `.top-bar` 單行不換行；窄屏選項膠囊列如可能較寬，必須設 `justify-content: flex-start` 避免左側被截斷。
 3. 沿用既有 CSS 變數色盤與 `PingFang HK`／楷體字體，並保護 Safe Area 與 `touch-action: manipulation`。
 
@@ -45,6 +45,7 @@ description: >-
 3. 同時評估新增遊戲後總星獲取速度，主動提醒家長係咪需要擴充貼紙階數。
 
 ## 6. 驗證與家長實測交貨清單
-1. 使用 `node --check` 驗證內嵌 JS 語法，並以無頭瀏覽器在 `375×667`、`390×844` 及 `820×1180` 截圖檢查零捲動、零報錯、進度隔離與 `navHistory` 返回流程。
-2. 推送至 `/beta/`（保留遠端 `base_tree`）並確認 GitHub Pages `status: built`。
-3. 交貨回覆時附上一份簡明**家長 iPhone 手動驗收清單**（版面直度手感、各難度／模式切換、答啱／答錯反應與語音、跳去貼紙簿再按 `◀ 返回`），待家長實測通過先執行正式發佈。
+1. 每次推送 `/beta/` 前更新 `beta/index.html` 內嘅 `APP_BUILD_INFO`（遞增完整 Beta 版號如 `vX.Y.Z-beta.N` 及最新香港時間 `YYYY-MM-DD HH:MM HKT`），方便家長實測時即時確認已刷新到最新版。
+2. 使用 `node --check` 驗證內嵌 JS 語法，並以無頭瀏覽器在 **iPhone 15 Pro／14 Pro（`393×852`）**、**iPad Air（`820×1180`）** 及 **iPad Pro M1（`834×1194`／`1024×1366`）** 檢查零捲動、零報錯、進度隔離與 `navHistory` 返回流程。
+3. 推送至 `/beta/`（保留遠端 `base_tree`）並確認 GitHub Pages `status: built`。
+4. 交貨回覆時附上一份簡明**家長實機手動驗收清單**（版面直度手感、各難度／模式切換、答啱／答錯反應與語音、跳去貼紙簿再按 `◀ 返回`），待家長實測通過先執行正式發佈。

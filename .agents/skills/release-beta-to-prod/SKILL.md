@@ -13,13 +13,15 @@ description: >-
 ## 1. 差異比對與剝離所有 Beta 設定
 將 `beta/index.html` 同步至正式版 `index.html` 時，必須逐項檢查並確認正式版**完全不含任何 Beta 測試設定**：
 1. **`localStorage` Keys**：移除 `IS_BETA` 及所有 `beta_` 前綴，確保向後相容並完整保留正式版既有星星、認字、答題與貼紙紀錄。
-2. **圖示、標題與外觀**：恢復正式版標題、橙粉「字」`.brand-icon`、正式版 `./manifest.json` 與 `./icons/` 路徑；移除 `.beta-pill` 與測試版歡迎橫幅。
+2. **圖示、標題與版本顯示**：
+   - 恢復正式版標題、橙粉「字」`.brand-icon`、正式版 `./manifest.json` 與 `./icons/` 路徑；移除 `.beta-pill` 與測試版歡迎橫幅。
+   - 更新 `APP_BUILD_INFO` 為正式版（`channel: "prod"`、正式版版號與最新香港時間 `YYYY-MM-DD HH:MM HKT`）；正式版介面**不於主畫面顯示版號**，改為收納於**家長設定視窗底部**（連同最新更新日期時間）。
 3. **語音路徑**：`resolveMp3Url` 必須為 `./audio/${mp3Voice}/${clean}.mp3`（不可殘留 `../audio/`）。
 4. **Service Worker 註冊**：確認正式版完整保留 `navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" })`、`visibilitychange` 更新檢查與 `controllerchange` 自動重新整理邏輯。
 
 ## 2. 雙軌資料一致性核對
-1. 核對 `data/words.json` 與正式版 `index.html`（及 `beta/index.html`）的 `words`（含 `shapeGroup`）、`compoundParts`、`compoundWords` 與 `stickers` 完全一致。
-2. 執行 `node --check` 檢查 `index.html`、`beta/index.html`、`sw.js` 語法，並以無頭瀏覽器驗證正式版於 iPhone SE（`375×667`）及標準 iPhone（`390×844`）載入既有正式進度、零捲動、零報錯與 `./audio/` 路徑正確。
+1. 核對 `data/words.json` 與正式版 `index.html`（及 `beta/index.html`）的 `words`（含 `shapeGroup`）、`compoundParts`、`compoundWords`、`scenarioTasks`、`remotePairs` 與 `stickers` 完全一致。
+2. 執行 `node --check` 檢查 `index.html`、`beta/index.html`、`sw.js` 語法，並以無頭瀏覽器驗證正式版於家長實機尺寸——**iPhone 15 Pro／14 Pro（`393×852`）**、**iPad Air（`820×1180`）**、**iPad Pro M1（`834×1194`／`1024×1366`）**——載入既有正式進度、零捲動、零報錯、`./audio/` 路徑正確，且家長設定內正確顯示正式版號與最新更新日期時間。
 
 ## 3. Service Worker 版號遞增與穩定版 Tag
 1. **強制遞增 `sw.js` 的 `CACHE_VERSION`**（無論係發佈新版抑或還原舊版，版號一律只升不降，確保 iPhone 主畫面 PWA 自動清除舊快取並刷新）。
