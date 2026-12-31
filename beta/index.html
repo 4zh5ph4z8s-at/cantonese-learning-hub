@@ -2724,30 +2724,59 @@
       z-index: 4;
       pointer-events: none;
     }
+    .rmt-boost-badge {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      z-index: 6;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+      border: 2px solid #F59E0B;
+      color: #92400E;
+      font-size: 12px;
+      font-weight: 900;
+      box-shadow: 0 3px 8px rgba(245, 158, 11, 0.25);
+      opacity: 0;
+      transform: scale(0.6);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .rmt-boost-badge.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .rmt-boost-badge.lv3 {
+      background: linear-gradient(135deg, #FDE68A 0%, #FDBA74 100%);
+      border-color: #EA580C;
+      color: #7C2D12;
+      transform: scale(1.08);
+    }
+
     .rmt-scene[data-state="neutral"] .s-updown-cat { transform: translate(-72px, 0) scale(0.95); }
-    .rmt-scene[data-state="up"] .s-updown-cat { transform: translate(0, -58px) scale(1.08); animation: rmtHappyBob1 0.9s ease-in-out infinite 0.45s; }
-    .rmt-scene[data-state="up"][data-level="2"] .s-updown-cat { transform: translate(0, -90px) scale(1.18); animation: rmtHappyBob2 0.78s ease-in-out infinite 0.45s; }
-    .rmt-scene[data-state="up"][data-level="3"] .s-updown-cat { transform: translate(0, -116px) scale(1.28); animation: rmtHappyBob3 0.65s ease-in-out infinite 0.45s; }
+    .rmt-scene[data-state="up"] .s-updown-cat { transform: translate(0, -64px) scale(1.08); animation: rmtHappyBob1 0.9s ease-in-out infinite 0.45s; }
+    .rmt-scene[data-state="up"][data-level="2"] .s-updown-cat { transform: translate(0, -124px) scale(1.22); animation: rmtHappyBob2 0.75s ease-in-out infinite 0.45s; }
+    .rmt-scene[data-state="up"][data-level="3"] .s-updown-cat { transform: translate(0, -184px) scale(1.36); animation: rmtHappyBob3 0.62s ease-in-out infinite 0.45s; }
     .rmt-scene[data-state="up"][data-level="2"] .s-updown-fx { opacity: 0.9; transform: scale(1); }
-    .rmt-scene[data-state="up"][data-level="3"] .s-updown-fx { opacity: 1; transform: scale(1.25); }
+    .rmt-scene[data-state="up"][data-level="3"] .s-updown-fx { opacity: 1; transform: scale(1.32); }
     .rmt-scene[data-state="up"] .s-updown-box { transform: translateY(0); }
-    .rmt-scene[data-state="down"] .s-updown-box { transform: translateY(-32px) rotate(-4deg); }
-    .rmt-scene[data-state="down"][data-level="2"] .s-updown-box { transform: translateY(-54px) rotate(-7deg); }
-    .rmt-scene[data-state="down"][data-level="3"] .s-updown-box { transform: translateY(-74px) rotate(-10deg); }
-    .rmt-scene[data-state="down"] .s-updown-cat { transform: translate(0, 10px) scale(0.92); z-index: 1; }
-    .rmt-scene[data-state="down"][data-level="2"] .s-updown-cat { transform: translate(0, 18px) scale(0.76); z-index: 1; }
-    .rmt-scene[data-state="down"][data-level="3"] .s-updown-cat { transform: translate(0, 26px) scale(0.60); z-index: 1; }
+    .rmt-scene[data-state="down"] .s-updown-box { transform: translateY(-34px) rotate(-4deg); }
+    .rmt-scene[data-state="down"][data-level="2"] .s-updown-box { transform: translateY(-74px) rotate(-8deg); }
+    .rmt-scene[data-state="down"][data-level="3"] .s-updown-box { transform: translateY(-116px) rotate(-12deg); }
+    .rmt-scene[data-state="down"] .s-updown-cat { transform: translate(0, 8px) scale(0.92); z-index: 1; }
+    .rmt-scene[data-state="down"][data-level="2"] .s-updown-cat { transform: translate(0, 16px) scale(0.72); z-index: 1; }
+    .rmt-scene[data-state="down"][data-level="3"] .s-updown-cat { transform: translate(0, 24px) scale(0.52); z-index: 1; }
     @keyframes rmtHappyBob1 {
-      0%, 100% { transform: translate(0, -58px) scale(1.08) rotate(-3deg); }
-      50% { transform: translate(0, -66px) scale(1.1) rotate(3deg); }
+      0%, 100% { transform: translate(0, -64px) scale(1.08) rotate(-3deg); }
+      50% { transform: translate(0, -72px) scale(1.1) rotate(3deg); }
     }
     @keyframes rmtHappyBob2 {
-      0%, 100% { transform: translate(0, -90px) scale(1.18) rotate(-5deg); }
-      50% { transform: translate(0, -100px) scale(1.21) rotate(5deg); }
+      0%, 100% { transform: translate(0, -124px) scale(1.22) rotate(-5deg); }
+      50% { transform: translate(0, -134px) scale(1.25) rotate(5deg); }
     }
     @keyframes rmtHappyBob3 {
-      0%, 100% { transform: translate(0, -116px) scale(1.28) rotate(-8deg); }
-      50% { transform: translate(0, -126px) scale(1.32) rotate(8deg); }
+      0%, 100% { transform: translate(0, -184px) scale(1.36) rotate(-8deg); }
+      50% { transform: translate(0, -196px) scale(1.40) rotate(8deg); }
     }
 
     /* Scene 2: 開關 (Wooden Door + Puppy) */
@@ -2836,29 +2865,29 @@
       transition: opacity 0.25s ease, transform 0.35s ease;
       pointer-events: none;
     }
-    .rmt-scene[data-state="neutral"] .s-balloon { transform: scale(0.92); }
-    .rmt-scene[data-state="big"] .s-balloon { transform: scale(1.32); animation: rmtBalloonFloat1 1.6s ease-in-out infinite 0.48s; }
-    .rmt-scene[data-state="big"][data-level="2"] .s-balloon { transform: scale(1.66); animation: rmtBalloonFloat2 1.2s ease-in-out infinite 0.48s; }
-    .rmt-scene[data-state="big"][data-level="3"] .s-balloon { transform: scale(2.02); animation: rmtBalloonFloat3 0.72s ease-in-out infinite 0.45s; }
+    .rmt-scene[data-state="neutral"] .s-balloon { transform: scale(0.90); }
+    .rmt-scene[data-state="big"] .s-balloon { transform: scale(1.26); animation: rmtBalloonFloat1 1.6s ease-in-out infinite 0.48s; }
+    .rmt-scene[data-state="big"][data-level="2"] .s-balloon { transform: scale(1.78); animation: rmtBalloonFloat2 1.15s ease-in-out infinite 0.48s; }
+    .rmt-scene[data-state="big"][data-level="3"] .s-balloon { transform: scale(2.35); animation: rmtBalloonFloat3 0.7s ease-in-out infinite 0.45s; }
     .rmt-scene[data-state="big"][data-level="2"] .s-balloon-fx { opacity: 0.85; transform: scale(1); }
-    .rmt-scene[data-state="big"][data-level="3"] .s-balloon-fx { opacity: 1; transform: scale(1.3); }
-    .rmt-scene[data-state="small"] .s-balloon { transform: scale(0.46) translateY(14px); }
+    .rmt-scene[data-state="big"][data-level="3"] .s-balloon-fx { opacity: 1; transform: scale(1.35); }
+    .rmt-scene[data-state="small"] .s-balloon { transform: scale(0.50) translateY(12px); }
     .rmt-scene[data-state="small"][data-level="2"] .s-balloon { transform: scale(0.28) translateY(20px); }
-    .rmt-scene[data-state="small"][data-level="3"] .s-balloon { transform: scale(0.15) translateY(24px); }
+    .rmt-scene[data-state="small"][data-level="3"] .s-balloon { transform: scale(0.13) translateY(26px); }
     @keyframes rmtBalloonFloat1 {
-      0%, 100% { transform: scale(1.32) translateY(0); }
-      50% { transform: scale(1.36) translateY(-5px); }
+      0%, 100% { transform: scale(1.26) translateY(0); }
+      50% { transform: scale(1.30) translateY(-5px); }
     }
     @keyframes rmtBalloonFloat2 {
-      0%, 100% { transform: scale(1.66) translateY(0) rotate(-2deg); }
-      50% { transform: scale(1.72) translateY(-6px) rotate(2deg); }
+      0%, 100% { transform: scale(1.78) translateY(0) rotate(-2deg); }
+      50% { transform: scale(1.84) translateY(-6px) rotate(2deg); }
     }
     @keyframes rmtBalloonFloat3 {
-      0%, 100% { transform: scale(2.02) rotate(-3deg); }
-      50% { transform: scale(2.10) rotate(3deg); }
+      0%, 100% { transform: scale(2.35) rotate(-3deg); }
+      50% { transform: scale(2.44) rotate(3deg); }
     }
 
-    /* Scene 4: 多少 (Basket + up to 14 Overflowing Apples, 3-level boost) */
+    /* Scene 4: 多少 (Basket + up to 18 Overflowing Apples, 3-level boost) */
     .s-basket-wrap {
       position: relative;
       width: clamp(148px, 26vh, 200px);
@@ -2892,16 +2921,20 @@
     .s-apple.a4 { left: 29%; bottom: 52%; transition-delay: 0.13s; }
     .s-apple.a5 { left: 50%; bottom: 52%; transition-delay: 0.18s; }
     .s-apple.a6 { left: 39%; bottom: 68%; transition-delay: 0.23s; }
-    /* Level 2: +4 more apples piling high (10 total) */
-    .s-apple.a7 { left: 14%; bottom: 52%; transition-delay: 0.04s; }
-    .s-apple.a8 { left: 66%; bottom: 52%; transition-delay: 0.09s; }
-    .s-apple.a9 { left: 24%; bottom: 72%; transition-delay: 0.14s; }
-    .s-apple.a10 { left: 56%; bottom: 72%; transition-delay: 0.19s; }
-    /* Level 3: +4 overflowing peak & rolling on floor (14 total!) */
-    .s-apple.a11 { left: 39%; bottom: 86%; transition-delay: 0.04s; }
-    .s-apple.a12 { left: -4%; bottom: 6%; z-index: 4; transition-delay: 0.10s; }
-    .s-apple.a13 { left: 82%; bottom: 6%; z-index: 4; transition-delay: 0.16s; }
-    .s-apple.a14 { left: 10%; bottom: 2%; z-index: 4; transition-delay: 0.22s; }
+    /* Level 2: +5 more apples piling high (11 total) */
+    .s-apple.a7 { left: 13%; bottom: 52%; transition-delay: 0.03s; }
+    .s-apple.a8 { left: 67%; bottom: 52%; transition-delay: 0.07s; }
+    .s-apple.a9 { left: 22%; bottom: 72%; transition-delay: 0.11s; }
+    .s-apple.a10 { left: 57%; bottom: 72%; transition-delay: 0.15s; }
+    .s-apple.a11 { left: 39%; bottom: 86%; transition-delay: 0.19s; }
+    /* Level 3: +7 overflowing mountain & rolling all over the floor (18 total!) */
+    .s-apple.a12 { left: 26%; bottom: 96%; transition-delay: 0.02s; }
+    .s-apple.a13 { left: 52%; bottom: 96%; transition-delay: 0.06s; }
+    .s-apple.a14 { left: 39%; bottom: 112%; transition-delay: 0.10s; }
+    .s-apple.a15 { left: -12%; bottom: 6%; z-index: 4; transition-delay: 0.13s; }
+    .s-apple.a16 { left: 88%; bottom: 6%; z-index: 4; transition-delay: 0.16s; }
+    .s-apple.a17 { left: 4%; bottom: 2%; z-index: 4; transition-delay: 0.19s; }
+    .s-apple.a18 { left: 74%; bottom: 2%; z-index: 4; transition-delay: 0.22s; }
 
     .rmt-scene[data-state="neutral"] .s-apple { opacity: 0; transform: translateY(-28px) scale(0.3); }
     .rmt-scene[data-state="many"] .s-apple.g1 { opacity: 1; transform: translateY(0) scale(1); }
@@ -2909,10 +2942,10 @@
     .rmt-scene[data-state="many"] .s-apple.g3 { opacity: 0; transform: translateY(-32px) scale(0.25); }
     .rmt-scene[data-state="many"][data-level="2"] .s-apple.g2 { opacity: 1; transform: translateY(0) scale(1.04); }
     .rmt-scene[data-state="many"][data-level="3"] .s-apple.g2,
-    .rmt-scene[data-state="many"][data-level="3"] .s-apple.g3 { opacity: 1; transform: translateY(0) scale(1.08); }
+    .rmt-scene[data-state="many"][data-level="3"] .s-apple.g3 { opacity: 1; transform: translateY(0) scale(1.1); }
     .rmt-scene[data-state="few"] .s-apple.a1 { opacity: 1; transform: translateY(0) scale(1.06); }
-    .rmt-scene[data-state="few"][data-level="2"] .s-apple.a1 { opacity: 1; transform: translateY(4px) scale(0.76); }
-    .rmt-scene[data-state="few"][data-level="3"] .s-apple.a1 { opacity: 1; transform: translateY(8px) scale(0.50); }
+    .rmt-scene[data-state="few"][data-level="2"] .s-apple.a1 { opacity: 1; transform: translateY(5px) scale(0.68); }
+    .rmt-scene[data-state="few"][data-level="3"] .s-apple.a1 { opacity: 1; transform: translateY(9px) scale(0.40); }
     .rmt-scene[data-state="few"] .s-apple:not(.a1) { opacity: 0; transform: translateY(-34px) scale(0.25); transition-delay: 0s; }
 
     /* Scene 5: 有冇 (Magician Hat + Cupcake) */
@@ -2960,7 +2993,7 @@
       70% { transform: translateY(-16px) rotate(196deg); }
     }
 
-    /* Scene 6: 入出 (Camping Tent + White Bunny) */
+    /* Scene 6: 出入 (Camping Tent + White Bunny) */
     .s-tent-wrap {
       position: relative;
       width: clamp(160px, 28vh, 224px);
@@ -3106,10 +3139,12 @@
       .rmt-console { padding: 7px 9px; }
       .rmt-key { height: 70px; font-size: 40px; }
       .rmt-foot { min-height: 30px; }
-      .rmt-scene[data-state="up"][data-level="2"] .s-updown-cat { transform: translate(0, -76px) scale(1.14); animation: none; }
-      .rmt-scene[data-state="up"][data-level="3"] .s-updown-cat { transform: translate(0, -96px) scale(1.22); animation: none; }
-      .rmt-scene[data-state="big"][data-level="2"] .s-balloon { transform: scale(1.52); }
-      .rmt-scene[data-state="big"][data-level="3"] .s-balloon { transform: scale(1.80); }
+      .rmt-scene[data-state="up"][data-level="2"] .s-updown-cat { transform: translate(0, -88px) scale(1.16); animation: none; }
+      .rmt-scene[data-state="up"][data-level="3"] .s-updown-cat { transform: translate(0, -122px) scale(1.26); animation: none; }
+      .rmt-scene[data-state="down"][data-level="2"] .s-updown-box { transform: translateY(-56px) rotate(-7deg); }
+      .rmt-scene[data-state="down"][data-level="3"] .s-updown-box { transform: translateY(-84px) rotate(-10deg); }
+      .rmt-scene[data-state="big"][data-level="2"] .s-balloon { transform: scale(1.56); animation: none; }
+      .rmt-scene[data-state="big"][data-level="3"] .s-balloon { transform: scale(1.94); animation: none; }
     }
   </style>
 </head>
@@ -3117,7 +3152,7 @@
 
   <!-- Welcome Unlock Overlay -->
   <div id="welcome-overlay">
-    <div class="welcome-badge" style="background:#EDE9FE;color:#6D28D9;border-color:#C4B5FD;">🧪 BETA 測試版・獨立進度（唔會影響正式版）</div>
+    <div class="welcome-badge" style="background:#EDE9FE;color:#6D28D9;border-color:#C4B5FD;">🧪 BETA 測試版 r2・獨立進度（唔會影響正式版）</div>
     <h1 class="welcome-title">粵語認字樂園</h1>
     <p class="welcome-sub">象形字變變變 × 點讀認字卡 × 聽聲搵字 × 搵朋友 × 魔法遙控 × 魔法餵食<br />一齊儲星星換貼紙！</p>
     <div class="welcome-preview-row">
@@ -3137,7 +3172,7 @@
       <button class="home-btn hidden" id="go-home-btn" aria-label="返主頁">🏠 <span class="home-label">主頁</span></button>
       <div class="brand-icon" id="brand-icon">字</div>
       <div class="brand-text" id="brand-title">粵語認字樂園</div>
-      <span class="beta-pill" title="測試版（獨立進度，唔影響正式版）">BETA</span>
+      <span class="beta-pill" title="測試版（獨立進度，唔影響正式版）">BETA r2</span>
     </div>
     <div class="top-actions">
       <button class="pill-btn stars" id="global-star-btn" aria-label="睇貼紙簿">⭐ 0</button>
@@ -3429,7 +3464,7 @@
         <button type="button" class="rmt-scene-btn" data-rpair="big_small">大小</button>
         <button type="button" class="rmt-scene-btn" data-rpair="many_few">多少</button>
         <button type="button" class="rmt-scene-btn" data-rpair="have_none">有冇</button>
-        <button type="button" class="rmt-scene-btn" data-rpair="in_out">入出</button>
+        <button type="button" class="rmt-scene-btn" data-rpair="out_in">出入</button>
       </div>
 
       <div class="rmt-stage-card">
@@ -3442,6 +3477,7 @@
         </div>
 
         <div class="rmt-theater" id="rmt-theater">
+          <span class="rmt-boost-badge" id="rmt-boost-badge" aria-live="polite">✨ ×2</span>
           <div class="rmt-canvas" id="rmt-canvas"></div>
           <div class="rmt-bubble" id="rmt-bubble">撳下面遙控掣，睇下會變咩魔術！</div>
         </div>
@@ -3893,20 +3929,20 @@
         ]
       },
       {
-        pairId: "in_out",
-        title: "入出",
+        pairId: "out_in",
+        title: "出入",
         items: [
-          {
-            id: "in", char: "入", en: "In",
-            actionLine: "入，兔仔捐咗入帳幕入面喇。",
-            promptLine: "叫兔仔行入帳幕入面，快啲搵個「入」字啦。",
-            winLine: "好乖呀！兔仔入咗去帳幕入面抖吓喇。"
-          },
           {
             id: "out", char: "出", en: "Out",
             actionLine: "出，兔仔跳咗出嚟外面玩喇。",
             promptLine: "叫兔仔出嚟帳幕外面玩，快啲搵個「出」字啦。",
             winLine: "好嘢！兔仔跳咗出嚟同你玩呀。"
+          },
+          {
+            id: "in", char: "入", en: "In",
+            actionLine: "入，兔仔捐咗入帳幕入面喇。",
+            promptLine: "叫兔仔行入帳幕入面，快啲搵個「入」字啦。",
+            winLine: "好乖呀！兔仔入咗去帳幕入面抖吓喇。"
           }
         ]
       }
@@ -5667,17 +5703,18 @@
 
     const REMOTE_BOOST_PAIRS = new Set(["up_down", "big_small", "many_few"]);
     const REMOTE_BOOST_LINES = {
-      up:   { 2: "再上啲！貓仔跳到半空喇！✨", 3: "嘩！跳到最高頂喇！！🌟" },
+      up:   { 2: "再上啲！貓仔飛到半空喇！✨", 3: "嘩！貓仔飛到最高頂喇！！🌟" },
       down: { 2: "再落低啲！貓仔捐到好低呀！", 3: "哈哈！貓仔捐到最底玩捉迷藏喇！" },
-      big:  { 2: "再大啲！個氣球變到勁大個呀！✨", 3: "嘩！超級巨型氣球就快逼爆喇！！🌟" },
+      big:  { 2: "再大啲！個氣球變到勁大個呀！✨", 3: "嘩！超級巨型氣球塞滿晒喇！！🌟" },
       small:{ 2: "再細啲！個氣球縮到細細粒呀！", 3: "哈哈！變咗超級迷你粒點喇！" },
-      many: { 2: "再多啲！10 個蘋果疊到好高呀！✨", 3: "嘩！14 個蘋果多到滿瀉轆晒出嚟喇！！🌟" },
+      many: { 2: "再多啲！11 個蘋果疊到好高呀！✨", 3: "嘩！18 個蘋果多到滿瀉轆晒落地下喇！！🌟" },
       few:  { 2: "再少啲！得返一粒細細嘅蘋果咋！", 3: "哈哈！得返一粒超級迷你蘋果咋！" }
     };
 
     const rmtSceneBar = document.getElementById("rmt-scene-bar");
     const rmtProgPill = document.getElementById("rmt-prog-pill");
     const rmtSkipBtn = document.getElementById("rmt-skip-btn");
+    const rmtBoostBadge = document.getElementById("rmt-boost-badge");
     const rmtCanvas = document.getElementById("rmt-canvas");
     const rmtBubble = document.getElementById("rmt-bubble");
     const rmtKey0 = document.getElementById("rmt-key-0");
@@ -5809,10 +5846,14 @@
                 <span class="s-apple g2 a8">🍎</span>
                 <span class="s-apple g2 a9">🍎</span>
                 <span class="s-apple g2 a10">🍎</span>
-                <span class="s-apple g3 a11">🍎</span>
+                <span class="s-apple g2 a11">🍎</span>
                 <span class="s-apple g3 a12">🍎</span>
                 <span class="s-apple g3 a13">🍎</span>
                 <span class="s-apple g3 a14">🍎</span>
+                <span class="s-apple g3 a15">🍎</span>
+                <span class="s-apple g3 a16">🍎</span>
+                <span class="s-apple g3 a17">🍎</span>
+                <span class="s-apple g3 a18">🍎</span>
               </div>
               <svg class="s-basket-svg" viewBox="0 0 180 90" aria-hidden="true">
                 <path d="M16 18 L164 18 L146 80 Q142 86 132 86 L48 86 Q38 86 34 80 Z" fill="#E3A857" stroke="#8B5A2B" stroke-width="5" stroke-linejoin="round"/>
@@ -5842,7 +5883,7 @@
           </div>`;
       }
       return `
-        <div class="rmt-scene" data-pair="in_out" data-state="${state}" data-level="${level}">
+        <div class="rmt-scene" data-pair="out_in" data-state="${state}" data-level="${level}">
           <div class="rmt-floor"></div>
           <div class="s-tent-wrap">
             <svg class="s-tent-svg" viewBox="0 0 160 124" aria-hidden="true">
@@ -5871,6 +5912,15 @@
         existing.dataset.level = String(level);
       } else {
         rmtCanvas.innerHTML = buildRemoteSceneHTML(pairId, state, level);
+      }
+      if (rmtBoostBadge) {
+        if (level >= 2 && REMOTE_BOOST_PAIRS.has(pairId) && state !== "neutral") {
+          rmtBoostBadge.textContent = level >= 3 ? "🌟 ×3 超級！" : "✨ ×2 再誇張！";
+          rmtBoostBadge.classList.add("show");
+          rmtBoostBadge.classList.toggle("lv3", level >= 3);
+        } else {
+          rmtBoostBadge.classList.remove("show", "lv3");
+        }
       }
     }
 
@@ -5944,7 +5994,8 @@
         small: "big",
         few: "many",
         none: "have",
-        out: "in"
+        out: "in",
+        in: "out"
       };
       return oppositeStarts[targetId] || "neutral";
     }
