@@ -1,6 +1,6 @@
 {
   "appName": "打機學中文",
-  "version": "2.4.0",
+  "version": "2.5.0",
   "locale": "zh-HK",
   "note": "全部 48 個繁體中文＋香港廣東話字詞（24 個象形字＋24 個生活點讀字）。預留 audioSrc: 'audio/{id}.mp3' 方便日後批量加入預錄粵語 MP3。",
   "pictographCategories": {
