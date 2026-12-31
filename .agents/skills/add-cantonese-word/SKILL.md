@@ -2,7 +2,7 @@
 name: add-cantonese-word
 description: >-
   Use this skill when adding new Traditional Chinese characters, pictographs,
-  compound word parts, compound words, or reward stickers to 粵語認字樂園,
+  compound word parts, compound words, or reward stickers to 打機學中文,
   ensuring deduplication, British English, edge-tts Cantonese tone safety,
   dual-track sync, and safe GitHub Actions MP3 generation.
 ---

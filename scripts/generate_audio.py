@@ -18,12 +18,12 @@ VOICES = {
     "hiumaan": {
         "voice": "zh-HK-HiuMaanNeural",
         "rate": "-10%",
-        "test_text": "你好呀！我係曉曼姐姐，用純正香港廣東話陪你玩粵語認字樂園！",
+        "test_text": "你好呀！我係曉曼姐姐，用純正香港廣東話陪你玩打機學中文！",
     },
     "hiugaai": {
         "voice": "zh-HK-HiuGaaiNeural",
         "rate": "-10%",
-        "test_text": "你好呀！我係曉佳姐姐，用純正香港廣東話陪你玩粵語認字樂園！",
+        "test_text": "你好呀！我係曉佳姐姐，用純正香港廣東話陪你玩打機學中文！",
     },
 }
 
@@ -36,7 +36,7 @@ def build_jobs(data: dict, voice_key: str) -> list[tuple[str, str]]:
     out_dir = os.path.join("audio", voice_key)
     os.makedirs(out_dir, exist_ok=True)
     jobs: list[tuple[str, str]] = [
-        (os.path.join(out_dir, "sys_welcome.mp3"), "歡迎嚟到粵語認字樂園！今日想玩邊個遊戲呀。"),
+        (os.path.join(out_dir, "sys_welcome.mp3"), "歡迎嚟到打機學中文！今日想玩邊個遊戲呀。"),
         (os.path.join(out_dir, "sys_correct_1.mp3"), "答啱喇！"),
         (os.path.join(out_dir, "sys_correct_2.mp3"), "好叻女呀！"),
         (os.path.join(out_dir, "sys_correct_3.mp3"), "啱晒喎！"),

@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "粵語認字樂園 Beta（測試版）",
-  "short_name": "認字 Beta",
-  "description": "《粵語認字樂園》新功能測試版（獨立進度，唔影響正式版）",
+  "name": "打機學中文 Beta（測試版）",
+  "short_name": "打機學中文 Beta",
+  "description": "《打機學中文》新功能測試版（獨立進度，唔影響正式版）",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

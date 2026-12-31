@@ -6,13 +6,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="認字樂園 Beta" />
+  <meta name="apple-mobile-web-app-title" content="打機學中文 Beta" />
   <meta name="theme-color" content="#FAF6F0" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512.png" />
-  <title>[BETA] 粵語認字樂園｜測試版</title>
+  <title>[BETA] 打機學中文｜測試版</title>
   <style>
     :root {
       --bg: #FAF6F0;
@@ -3152,8 +3152,8 @@
 
   <!-- Welcome Unlock Overlay -->
   <div id="welcome-overlay">
-    <div class="welcome-badge" id="welcome-beta-badge" style="background:#EDE9FE;color:#6D28D9;border-color:#C4B5FD;">🧪 BETA 測試版 v2.5.0-beta.3｜更新：2026-12-31 16:08 HKT</div>
-    <h1 class="welcome-title">粵語認字樂園</h1>
+    <div class="welcome-badge" id="welcome-beta-badge" style="background:#EDE9FE;color:#6D28D9;border-color:#C4B5FD;">🧪 BETA 測試版 v2.5.0-beta.4｜更新：2026-12-31 16:17 HKT</div>
+    <h1 class="welcome-title">打機學中文</h1>
     <p class="welcome-sub">象形字變變變 × 點讀認字卡 × 聽聲搵字 × 搵朋友 × 魔法遙控 × 魔法餵食<br />一齊儲星星換貼紙！</p>
     <div class="welcome-preview-row">
       <div class="welcome-chip">魚</div>
@@ -3170,9 +3170,9 @@
     <div class="brand">
       <button class="back-btn hidden" id="go-back-btn" aria-label="返回上一頁">◀ 返回<span class="back-target" id="go-back-target"></span></button>
       <button class="home-btn hidden" id="go-home-btn" aria-label="返主頁">🏠 <span class="home-label">主頁</span></button>
-      <div class="brand-icon" id="brand-icon">字</div>
-      <div class="brand-text" id="brand-title">粵語認字樂園</div>
-      <span class="beta-pill" id="beta-version-pill" title="測試版 v2.5.0-beta.3｜更新：2026-12-31 16:08 HKT">v2.5.0-beta.3</span>
+      <div class="brand-icon" id="brand-icon">中</div>
+      <div class="brand-text" id="brand-title">打機學中文</div>
+      <span class="beta-pill" id="beta-version-pill" title="測試版 v2.5.0-beta.4｜更新：2026-12-31 16:17 HKT">v2.5.0-beta.4</span>
     </div>
     <div class="top-actions">
       <button class="pill-btn stars" id="global-star-btn" aria-label="睇貼紙簿">⭐ 0</button>
@@ -3636,7 +3636,7 @@
           </p>
         </div>
         <div id="app-build-meta" style="text-align:center;font-size:12px;font-weight:700;color:var(--ink-soft);padding:6px 10px;border-radius:12px;background:var(--bg-warm);border:1px solid var(--line);">
-          版本：v2.5.0-beta.3（測試版）｜最新更新：2026-12-31 16:08 HKT
+          版本：v2.5.0-beta.4（測試版）｜最新更新：2026-12-31 16:17 HKT
         </div>
       </div>
     </div>
@@ -3645,8 +3645,8 @@
   <script>
     const APP_BUILD_INFO = {
       channel: "beta",
-      version: "v2.5.0-beta.3",
-      updatedAt: "2026-12-31 16:08 HKT"
+      version: "v2.5.0-beta.4",
+      updatedAt: "2026-12-31 16:17 HKT"
     };
     (function syncAppBuildInfo() {
       const isBeta = APP_BUILD_INFO.channel === "beta";
@@ -4660,7 +4660,7 @@
        5. NAVIGATION CONTROLLER (Hub <-> Sub-Views)
     ===================================================================== */
     const VIEW_META = {
-      hub: { icon: "字", title: "粵語認字樂園", short: "主頁", showHome: false },
+      hub: { icon: "中", title: "打機學中文", short: "主頁", showHome: false },
       picto: { icon: "象", title: "象形字變變變", short: "象形字", showHome: true },
       flash: { icon: "卡", title: "點讀認字卡", short: "認字卡", showHome: true },
       quiz: { icon: "搵", title: "聽聲搵字大挑戰", short: "聽聲搵字", showHome: true },
@@ -6674,8 +6674,8 @@
         refreshVoiceUI();
         speakCantonese(
           mp3Voice === "hiugaai"
-            ? "你好呀！我係曉佳姐姐，一齊玩粵語認字樂園啦！"
-            : "你好呀！我係曉曼姐姐，一齊玩粵語認字樂園啦！",
+            ? "你好呀！我係曉佳姐姐，一齊玩打機學中文啦！"
+            : "你好呀！我係曉曼姐姐，一齊玩打機學中文啦！",
           "sys_test"
         );
       });
@@ -6687,7 +6687,7 @@
     });
     document.getElementById("test-hk-btn").addEventListener("click", () => {
       ensureAudioCtx();
-      speakCantonese("你好呀！我係純正香港廣東話。一齊玩粵語認字樂園啦！", "sys_test");
+      speakCantonese("你好呀！我係純正香港廣東話。一齊玩打機學中文啦！", "sys_test");
     });
     document.getElementById("reset-progress-btn").addEventListener("click", () => {
       if (confirm("確定要重設全部星星、認字同貼紙進度？")) {
@@ -6711,7 +6711,7 @@
       loadCantoneseVoices();
       document.getElementById("welcome-overlay").classList.add("hidden");
       playVictoryChime();
-      setTimeout(() => speakCantonese("歡迎嚟到粵語認字樂園！今日想玩邊個遊戲呀。", "sys_welcome"), 280);
+      setTimeout(() => speakCantonese("歡迎嚟到打機學中文！今日想玩邊個遊戲呀。", "sys_welcome"), 280);
     });
 
     // Keyboard shortcuts (Mac desktop preview)

@@ -1,7 +1,7 @@
 ---
 name: add-learning-game
 description: >-
-  Use this skill when designing or adding a new mini-game view to 粵語認字樂園
+  Use this skill when designing or adding a new mini-game view to 打機學中文
   in /beta/index.html, enforcing iPhone portrait zero-scroll layout, navHistory
   integration, toddler-friendly UX, Cantonese audio safety, and unified star/sticker rewards.
 ---
