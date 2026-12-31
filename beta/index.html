@@ -2696,13 +2696,13 @@
       background: rgba(142, 122, 181, 0.14);
     }
 
-    /* Scene 1: 上下 (Cat + Cardboard Box) */
+    /* Scene 1: 上下 (Cat + Cardboard Box, 3-level boost) */
     .s-updown-box {
       position: absolute;
       bottom: 14px;
       width: clamp(92px, 16vh, 130px);
       height: clamp(66px, 11.5vh, 92px);
-      transition: transform 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: transform 0.46s cubic-bezier(0.34, 1.56, 0.64, 1);
       z-index: 2;
     }
     .s-updown-cat {
@@ -2710,18 +2710,44 @@
       bottom: 20px;
       font-size: clamp(46px, 8.8vh, 72px);
       line-height: 1;
-      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: transform 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
       z-index: 3;
       filter: drop-shadow(0 5px 6px rgba(0, 0, 0, 0.12));
     }
+    .s-updown-fx {
+      position: absolute;
+      top: 6px;
+      font-size: 22px;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: opacity 0.25s ease, transform 0.35s ease;
+      z-index: 4;
+      pointer-events: none;
+    }
     .rmt-scene[data-state="neutral"] .s-updown-cat { transform: translate(-72px, 0) scale(0.95); }
-    .rmt-scene[data-state="up"] .s-updown-cat { transform: translate(0, -64px) scale(1.1); animation: rmtHappyBob 0.9s ease-in-out infinite 0.5s; }
+    .rmt-scene[data-state="up"] .s-updown-cat { transform: translate(0, -58px) scale(1.08); animation: rmtHappyBob1 0.9s ease-in-out infinite 0.45s; }
+    .rmt-scene[data-state="up"][data-level="2"] .s-updown-cat { transform: translate(0, -90px) scale(1.18); animation: rmtHappyBob2 0.78s ease-in-out infinite 0.45s; }
+    .rmt-scene[data-state="up"][data-level="3"] .s-updown-cat { transform: translate(0, -116px) scale(1.28); animation: rmtHappyBob3 0.65s ease-in-out infinite 0.45s; }
+    .rmt-scene[data-state="up"][data-level="2"] .s-updown-fx { opacity: 0.9; transform: scale(1); }
+    .rmt-scene[data-state="up"][data-level="3"] .s-updown-fx { opacity: 1; transform: scale(1.25); }
     .rmt-scene[data-state="up"] .s-updown-box { transform: translateY(0); }
-    .rmt-scene[data-state="down"] .s-updown-box { transform: translateY(-34px) rotate(-4deg); }
-    .rmt-scene[data-state="down"] .s-updown-cat { transform: translate(0, 12px) scale(0.92); z-index: 1; }
-    @keyframes rmtHappyBob {
-      0%, 100% { transform: translate(0, -64px) scale(1.1) rotate(-3deg); }
-      50% { transform: translate(0, -72px) scale(1.12) rotate(3deg); }
+    .rmt-scene[data-state="down"] .s-updown-box { transform: translateY(-32px) rotate(-4deg); }
+    .rmt-scene[data-state="down"][data-level="2"] .s-updown-box { transform: translateY(-54px) rotate(-7deg); }
+    .rmt-scene[data-state="down"][data-level="3"] .s-updown-box { transform: translateY(-74px) rotate(-10deg); }
+    .rmt-scene[data-state="down"] .s-updown-cat { transform: translate(0, 10px) scale(0.92); z-index: 1; }
+    .rmt-scene[data-state="down"][data-level="2"] .s-updown-cat { transform: translate(0, 18px) scale(0.76); z-index: 1; }
+    .rmt-scene[data-state="down"][data-level="3"] .s-updown-cat { transform: translate(0, 26px) scale(0.60); z-index: 1; }
+    @keyframes rmtHappyBob1 {
+      0%, 100% { transform: translate(0, -58px) scale(1.08) rotate(-3deg); }
+      50% { transform: translate(0, -66px) scale(1.1) rotate(3deg); }
+    }
+    @keyframes rmtHappyBob2 {
+      0%, 100% { transform: translate(0, -90px) scale(1.18) rotate(-5deg); }
+      50% { transform: translate(0, -100px) scale(1.21) rotate(5deg); }
+    }
+    @keyframes rmtHappyBob3 {
+      0%, 100% { transform: translate(0, -116px) scale(1.28) rotate(-8deg); }
+      50% { transform: translate(0, -126px) scale(1.32) rotate(8deg); }
     }
 
     /* Scene 2: 開關 (Wooden Door + Puppy) */
@@ -2794,33 +2820,56 @@
       50% { filter: brightness(1.08); }
     }
 
-    /* Scene 3: 大小 (Red Balloon) */
+    /* Scene 3: 大小 (Red Balloon, 3-level boost) */
     .s-balloon {
-      width: clamp(78px, 14vh, 110px);
-      height: clamp(102px, 18vh, 142px);
-      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+      width: clamp(74px, 13vh, 104px);
+      height: clamp(96px, 17vh, 134px);
+      transition: transform 0.52s cubic-bezier(0.34, 1.56, 0.64, 1);
       filter: drop-shadow(0 8px 14px rgba(239, 68, 68, 0.24));
     }
+    .s-balloon-fx {
+      position: absolute;
+      top: 6px;
+      font-size: 24px;
+      opacity: 0;
+      transform: scale(0.4);
+      transition: opacity 0.25s ease, transform 0.35s ease;
+      pointer-events: none;
+    }
     .rmt-scene[data-state="neutral"] .s-balloon { transform: scale(0.92); }
-    .rmt-scene[data-state="big"] .s-balloon { transform: scale(1.42); animation: rmtBalloonFloat 1.6s ease-in-out infinite 0.5s; }
-    .rmt-scene[data-state="small"] .s-balloon { transform: scale(0.38) translateY(16px); }
-    @keyframes rmtBalloonFloat {
-      0%, 100% { transform: scale(1.42) translateY(0); }
-      50% { transform: scale(1.46) translateY(-6px); }
+    .rmt-scene[data-state="big"] .s-balloon { transform: scale(1.32); animation: rmtBalloonFloat1 1.6s ease-in-out infinite 0.48s; }
+    .rmt-scene[data-state="big"][data-level="2"] .s-balloon { transform: scale(1.66); animation: rmtBalloonFloat2 1.2s ease-in-out infinite 0.48s; }
+    .rmt-scene[data-state="big"][data-level="3"] .s-balloon { transform: scale(2.02); animation: rmtBalloonFloat3 0.72s ease-in-out infinite 0.45s; }
+    .rmt-scene[data-state="big"][data-level="2"] .s-balloon-fx { opacity: 0.85; transform: scale(1); }
+    .rmt-scene[data-state="big"][data-level="3"] .s-balloon-fx { opacity: 1; transform: scale(1.3); }
+    .rmt-scene[data-state="small"] .s-balloon { transform: scale(0.46) translateY(14px); }
+    .rmt-scene[data-state="small"][data-level="2"] .s-balloon { transform: scale(0.28) translateY(20px); }
+    .rmt-scene[data-state="small"][data-level="3"] .s-balloon { transform: scale(0.15) translateY(24px); }
+    @keyframes rmtBalloonFloat1 {
+      0%, 100% { transform: scale(1.32) translateY(0); }
+      50% { transform: scale(1.36) translateY(-5px); }
+    }
+    @keyframes rmtBalloonFloat2 {
+      0%, 100% { transform: scale(1.66) translateY(0) rotate(-2deg); }
+      50% { transform: scale(1.72) translateY(-6px) rotate(2deg); }
+    }
+    @keyframes rmtBalloonFloat3 {
+      0%, 100% { transform: scale(2.02) rotate(-3deg); }
+      50% { transform: scale(2.10) rotate(3deg); }
     }
 
-    /* Scene 4: 多少 (Basket + 6 Apples) */
+    /* Scene 4: 多少 (Basket + up to 14 Overflowing Apples, 3-level boost) */
     .s-basket-wrap {
       position: relative;
-      width: clamp(136px, 24vh, 186px);
-      height: clamp(108px, 18vh, 146px);
+      width: clamp(148px, 26vh, 200px);
+      height: clamp(120px, 20vh, 162px);
       display: flex;
       align-items: flex-end;
       justify-content: center;
     }
     .s-basket-svg {
-      width: 100%;
-      height: 62%;
+      width: 86%;
+      height: 54%;
       position: relative;
       z-index: 3;
       display: block;
@@ -2832,19 +2881,38 @@
     }
     .s-apple {
       position: absolute;
-      font-size: clamp(28px, 5.2vh, 42px);
+      font-size: clamp(26px, 4.8vh, 38px);
       line-height: 1;
-      transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+      transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.28s ease;
     }
-    .s-apple.a1 { left: 37%; bottom: 38%; }
-    .s-apple.a2 { left: 16%; bottom: 38%; transition-delay: 0.05s; }
-    .s-apple.a3 { left: 58%; bottom: 38%; transition-delay: 0.1s; }
-    .s-apple.a4 { left: 26%; bottom: 60%; transition-delay: 0.16s; }
-    .s-apple.a5 { left: 49%; bottom: 60%; transition-delay: 0.22s; }
-    .s-apple.a6 { left: 37%; bottom: 78%; transition-delay: 0.28s; }
+    /* Level 1: 6 neat apples inside basket */
+    .s-apple.a1 { left: 39%; bottom: 34%; }
+    .s-apple.a2 { left: 20%; bottom: 34%; transition-delay: 0.04s; }
+    .s-apple.a3 { left: 58%; bottom: 34%; transition-delay: 0.08s; }
+    .s-apple.a4 { left: 29%; bottom: 52%; transition-delay: 0.13s; }
+    .s-apple.a5 { left: 50%; bottom: 52%; transition-delay: 0.18s; }
+    .s-apple.a6 { left: 39%; bottom: 68%; transition-delay: 0.23s; }
+    /* Level 2: +4 more apples piling high (10 total) */
+    .s-apple.a7 { left: 14%; bottom: 52%; transition-delay: 0.04s; }
+    .s-apple.a8 { left: 66%; bottom: 52%; transition-delay: 0.09s; }
+    .s-apple.a9 { left: 24%; bottom: 72%; transition-delay: 0.14s; }
+    .s-apple.a10 { left: 56%; bottom: 72%; transition-delay: 0.19s; }
+    /* Level 3: +4 overflowing peak & rolling on floor (14 total!) */
+    .s-apple.a11 { left: 39%; bottom: 86%; transition-delay: 0.04s; }
+    .s-apple.a12 { left: -4%; bottom: 6%; z-index: 4; transition-delay: 0.10s; }
+    .s-apple.a13 { left: 82%; bottom: 6%; z-index: 4; transition-delay: 0.16s; }
+    .s-apple.a14 { left: 10%; bottom: 2%; z-index: 4; transition-delay: 0.22s; }
+
     .rmt-scene[data-state="neutral"] .s-apple { opacity: 0; transform: translateY(-28px) scale(0.3); }
-    .rmt-scene[data-state="many"] .s-apple { opacity: 1; transform: translateY(0) scale(1); }
-    .rmt-scene[data-state="few"] .s-apple.a1 { opacity: 1; transform: translateY(0) scale(1.08); }
+    .rmt-scene[data-state="many"] .s-apple.g1 { opacity: 1; transform: translateY(0) scale(1); }
+    .rmt-scene[data-state="many"] .s-apple.g2,
+    .rmt-scene[data-state="many"] .s-apple.g3 { opacity: 0; transform: translateY(-32px) scale(0.25); }
+    .rmt-scene[data-state="many"][data-level="2"] .s-apple.g2 { opacity: 1; transform: translateY(0) scale(1.04); }
+    .rmt-scene[data-state="many"][data-level="3"] .s-apple.g2,
+    .rmt-scene[data-state="many"][data-level="3"] .s-apple.g3 { opacity: 1; transform: translateY(0) scale(1.08); }
+    .rmt-scene[data-state="few"] .s-apple.a1 { opacity: 1; transform: translateY(0) scale(1.06); }
+    .rmt-scene[data-state="few"][data-level="2"] .s-apple.a1 { opacity: 1; transform: translateY(4px) scale(0.76); }
+    .rmt-scene[data-state="few"][data-level="3"] .s-apple.a1 { opacity: 1; transform: translateY(8px) scale(0.50); }
     .rmt-scene[data-state="few"] .s-apple:not(.a1) { opacity: 0; transform: translateY(-34px) scale(0.25); transition-delay: 0s; }
 
     /* Scene 5: 有冇 (Magician Hat + Cupcake) */
@@ -3038,6 +3106,10 @@
       .rmt-console { padding: 7px 9px; }
       .rmt-key { height: 70px; font-size: 40px; }
       .rmt-foot { min-height: 30px; }
+      .rmt-scene[data-state="up"][data-level="2"] .s-updown-cat { transform: translate(0, -76px) scale(1.14); animation: none; }
+      .rmt-scene[data-state="up"][data-level="3"] .s-updown-cat { transform: translate(0, -96px) scale(1.22); animation: none; }
+      .rmt-scene[data-state="big"][data-level="2"] .s-balloon { transform: scale(1.52); }
+      .rmt-scene[data-state="big"][data-level="3"] .s-balloon { transform: scale(1.80); }
     }
   </style>
 </head>
@@ -5582,6 +5654,7 @@
     let rmtMode = "free";         // "free" | "quiz"
     let rmtPairId = "up_down";
     let rmtState = "neutral";
+    let rmtBoostLevel = 1;        // 1 -> 2 -> 3 on repeat taps for up_down, big_small, many_few
     let rmtLastActItem = null;
     let rmtCurrentKeys = [];      // [itemLeft, itemRight]
     let rmtQuizDeck = [];
@@ -5591,6 +5664,16 @@
     let rmtRoundId = 0;
     let rmtNextTimer = null;
     let rmtSafetyTimer = null;
+
+    const REMOTE_BOOST_PAIRS = new Set(["up_down", "big_small", "many_few"]);
+    const REMOTE_BOOST_LINES = {
+      up:   { 2: "再上啲！貓仔跳到半空喇！✨", 3: "嘩！跳到最高頂喇！！🌟" },
+      down: { 2: "再落低啲！貓仔捐到好低呀！", 3: "哈哈！貓仔捐到最底玩捉迷藏喇！" },
+      big:  { 2: "再大啲！個氣球變到勁大個呀！✨", 3: "嘩！超級巨型氣球就快逼爆喇！！🌟" },
+      small:{ 2: "再細啲！個氣球縮到細細粒呀！", 3: "哈哈！變咗超級迷你粒點喇！" },
+      many: { 2: "再多啲！10 個蘋果疊到好高呀！✨", 3: "嘩！14 個蘋果多到滿瀉轆晒出嚟喇！！🌟" },
+      few:  { 2: "再少啲！得返一粒細細嘅蘋果咋！", 3: "哈哈！得返一粒超級迷你蘋果咋！" }
+    };
 
     const rmtSceneBar = document.getElementById("rmt-scene-bar");
     const rmtProgPill = document.getElementById("rmt-prog-pill");
@@ -5610,15 +5693,17 @@
       if (rmtSafetyTimer) { clearTimeout(rmtSafetyTimer); rmtSafetyTimer = null; }
     }
 
-    function playRemoteSFX(id) {
+    function playRemoteSFX(id, level = 1) {
+      const mult = level === 3 ? 1.32 : (level === 2 ? 1.15 : 1.0);
       switch (id) {
         case "up":
-          tone(260, 0, 0.14, "sine", 0.13, 680);
-          tone(540, 0.12, 0.15, "triangle", 0.11, 940);
+          tone(260 * mult, 0, 0.14, "sine", 0.13, 680 * mult);
+          tone(540 * mult, 0.12, 0.16, "triangle", 0.11, 960 * mult);
+          if (level >= 3) tone(1180, 0.22, 0.18, "sine", 0.1, 1560);
           break;
         case "down":
-          tone(720, 0, 0.18, "sine", 0.12, 240);
-          tone(240, 0.16, 0.11, "triangle", 0.1, 170);
+          tone(720 / mult, 0, 0.18, "sine", 0.12, 220 / mult);
+          tone(240 / mult, 0.16, 0.12, "triangle", 0.1, 140 / mult);
           break;
         case "open":
           tone(320, 0, 0.1, "triangle", 0.1, 560);
@@ -5629,20 +5714,23 @@
           tone(160, 0.08, 0.08, "triangle", 0.09, 110);
           break;
         case "big":
-          tone(220, 0, 0.22, "sine", 0.11, 480);
-          tone(380, 0.18, 0.24, "triangle", 0.11, 700);
+          tone(220 / (level === 3 ? 1.25 : 1), 0, 0.22, "sine", 0.12, 480 * mult);
+          tone(380, 0.18, 0.24, "triangle", 0.12, 720 * mult);
+          if (level >= 3) tone(784, 0.34, 0.2, "triangle", 0.11, 1046);
           break;
         case "small":
-          noiseBurst(0, 0.22, 2600, 0.07);
-          tone(980, 0, 0.22, "sine", 0.09, 320);
+          noiseBurst(0, 0.22, 2400 * mult, 0.07);
+          tone(980 * mult, 0, 0.22, "sine", 0.09, 340 * mult);
           break;
-        case "many":
-          [0, 0.055, 0.11, 0.165, 0.22, 0.275].forEach((t, i) =>
-            tone(420 + i * 85, t, 0.07, "sine", 0.11, 620 + i * 95)
-          );
+        case "many": {
+          const count = level === 3 ? 10 : (level === 2 ? 8 : 6);
+          for (let i = 0; i < count; i++) {
+            tone(400 + i * 78, i * 0.048, 0.065, "sine", 0.11, 580 + i * 86);
+          }
           break;
+        }
         case "few":
-          tone(880, 0, 0.18, "sine", 0.11, 1175);
+          tone(880 * mult, 0, 0.18, "sine", 0.11, 1175 * mult);
           break;
         case "have":
           [523, 659, 784, 1046, 1318].forEach((f, i) => tone(f, i * 0.055, 0.22, "triangle", 0.1));
@@ -5664,11 +5752,12 @@
       }
     }
 
-    function buildRemoteSceneHTML(pairId, state) {
+    function buildRemoteSceneHTML(pairId, state, level = 1) {
       if (pairId === "up_down") {
         return `
-          <div class="rmt-scene" data-pair="up_down" data-state="${state}">
+          <div class="rmt-scene" data-pair="up_down" data-state="${state}" data-level="${level}">
             <div class="rmt-floor"></div>
+            <span class="s-updown-fx" aria-hidden="true">🌟✨🌟</span>
             <div class="s-updown-cat" aria-hidden="true">🐱</div>
             <svg class="s-updown-box" viewBox="0 0 140 96" aria-hidden="true">
               <rect x="12" y="22" width="116" height="68" rx="10" fill="#E3B27C" stroke="#8B5A2B" stroke-width="5"/>
@@ -5680,7 +5769,7 @@
       }
       if (pairId === "open_close") {
         return `
-          <div class="rmt-scene" data-pair="open_close" data-state="${state}">
+          <div class="rmt-scene" data-pair="open_close" data-state="${state}" data-level="${level}">
             <div class="rmt-floor"></div>
             <div class="s-door-frame">
               <span class="s-door-stars" aria-hidden="true">✨⭐✨</span>
@@ -5694,7 +5783,8 @@
       }
       if (pairId === "big_small") {
         return `
-          <div class="rmt-scene" data-pair="big_small" data-state="${state}">
+          <div class="rmt-scene" data-pair="big_small" data-state="${state}" data-level="${level}">
+            <span class="s-balloon-fx" aria-hidden="true">✨🌟✨</span>
             <svg class="s-balloon" viewBox="0 0 120 156" aria-hidden="true">
               <path d="M60 112 Q52 130 64 142 Q70 148 56 154" fill="none" stroke="#9D7A5B" stroke-width="4" stroke-linecap="round"/>
               <polygon points="54,106 66,106 60,116" fill="#DC2626"/>
@@ -5705,16 +5795,24 @@
       }
       if (pairId === "many_few") {
         return `
-          <div class="rmt-scene" data-pair="many_few" data-state="${state}">
+          <div class="rmt-scene" data-pair="many_few" data-state="${state}" data-level="${level}">
             <div class="rmt-floor"></div>
             <div class="s-basket-wrap">
               <div class="s-apples" aria-hidden="true">
-                <span class="s-apple a1">🍎</span>
-                <span class="s-apple a2">🍎</span>
-                <span class="s-apple a3">🍎</span>
-                <span class="s-apple a4">🍎</span>
-                <span class="s-apple a5">🍎</span>
-                <span class="s-apple a6">🍎</span>
+                <span class="s-apple g1 a1">🍎</span>
+                <span class="s-apple g1 a2">🍎</span>
+                <span class="s-apple g1 a3">🍎</span>
+                <span class="s-apple g1 a4">🍎</span>
+                <span class="s-apple g1 a5">🍎</span>
+                <span class="s-apple g1 a6">🍎</span>
+                <span class="s-apple g2 a7">🍎</span>
+                <span class="s-apple g2 a8">🍎</span>
+                <span class="s-apple g2 a9">🍎</span>
+                <span class="s-apple g2 a10">🍎</span>
+                <span class="s-apple g3 a11">🍎</span>
+                <span class="s-apple g3 a12">🍎</span>
+                <span class="s-apple g3 a13">🍎</span>
+                <span class="s-apple g3 a14">🍎</span>
               </div>
               <svg class="s-basket-svg" viewBox="0 0 180 90" aria-hidden="true">
                 <path d="M16 18 L164 18 L146 80 Q142 86 132 86 L48 86 Q38 86 34 80 Z" fill="#E3A857" stroke="#8B5A2B" stroke-width="5" stroke-linejoin="round"/>
@@ -5729,7 +5827,7 @@
       }
       if (pairId === "have_none") {
         return `
-          <div class="rmt-scene" data-pair="have_none" data-state="${state}">
+          <div class="rmt-scene" data-pair="have_none" data-state="${state}" data-level="${level}">
             <div class="rmt-floor"></div>
             <div class="s-magic-wrap">
               <span class="s-magic-fx" aria-hidden="true">✨🌟✨</span>
@@ -5744,7 +5842,7 @@
           </div>`;
       }
       return `
-        <div class="rmt-scene" data-pair="in_out" data-state="${state}">
+        <div class="rmt-scene" data-pair="in_out" data-state="${state}" data-level="${level}">
           <div class="rmt-floor"></div>
           <div class="s-tent-wrap">
             <svg class="s-tent-svg" viewBox="0 0 160 124" aria-hidden="true">
@@ -5763,14 +5861,16 @@
         </div>`;
     }
 
-    function setRemoteStage(pairId, state) {
+    function setRemoteStage(pairId, state, level = 1) {
       rmtPairId = pairId;
       rmtState = state;
+      rmtBoostLevel = level;
       const existing = rmtCanvas.querySelector(".rmt-scene");
       if (existing && existing.dataset.pair === pairId) {
         existing.dataset.state = state;
+        existing.dataset.level = String(level);
       } else {
-        rmtCanvas.innerHTML = buildRemoteSceneHTML(pairId, state);
+        rmtCanvas.innerHTML = buildRemoteSceneHTML(pairId, state, level);
       }
     }
 
@@ -5813,18 +5913,21 @@
       stopAllSpeech();
       rmtMode = "free";
       rmtLocked = false;
+      rmtBoostLevel = 1;
       rmtLastActItem = null;
       rmtDoneOverlay.classList.remove("show");
       rmtNextBtn.classList.remove("show");
       rmtHintEl.style.display = "";
-      rmtHintEl.textContent = "隨便撳下面兩粒字掣，睇下有咩分別！";
+      rmtHintEl.textContent = REMOTE_BOOST_PAIRS.has(pairId)
+        ? "連撳同一粒字掣，魔術會越變越誇張！"
+        : "隨便撳下面兩粒字掣，睇下有咩分別！";
       rmtEnBubble.classList.remove("show");
       rmtEnBtn.classList.remove("active");
 
       const pair = REMOTE_PAIRS.find(p => p.pairId === pairId) || REMOTE_PAIRS[0];
       rmtPairId = pair.pairId;
       syncRemoteChromeUI();
-      setRemoteStage(pair.pairId, "neutral");
+      setRemoteStage(pair.pairId, "neutral", 1);
       renderRemoteKeys(pair.items, null);
       rmtBubble.className = "rmt-bubble";
       rmtBubble.textContent = `試下撳「${pair.items[0].char}」同「${pair.items[1].char}」遙控掣啦！`;
@@ -5852,6 +5955,7 @@
       rmtMode = "quiz";
       rmtRoundId += 1;
       rmtLocked = false;
+      rmtBoostLevel = 1;
       rmtDoneOverlay.classList.remove("show");
       rmtNextBtn.classList.remove("show");
       rmtHintEl.style.display = "";
@@ -5868,7 +5972,7 @@
       rmtPairId = pair.pairId;
 
       syncRemoteChromeUI();
-      setRemoteStage(pair.pairId, getRemoteChallengeStartState(target.id));
+      setRemoteStage(pair.pairId, getRemoteChallengeStartState(target.id), 1);
 
       // Randomize left/right key positions on every question to prevent positional memorization
       const shuffledKeys = Math.random() < 0.5 ? [pair.items[0], pair.items[1]] : [pair.items[1], pair.items[0]];
@@ -5908,12 +6012,20 @@
       if (!item) return;
 
       if (rmtMode === "free") {
+        // Progressive 3-level exaggeration on repeated taps for 上下 / 大小 / 多少
+        let nextLevel = 1;
+        if (REMOTE_BOOST_PAIRS.has(rmtPairId) && rmtState === item.id) {
+          nextLevel = Math.min(3, rmtBoostLevel + 1);
+        }
         rmtLastActItem = item;
-        setRemoteStage(rmtPairId, item.id);
+        setRemoteStage(rmtPairId, item.id, nextLevel);
         renderRemoteKeys(rmtCurrentKeys, item.id);
-        playRemoteSFX(item.id);
+        playRemoteSFX(item.id, nextLevel);
+        if (nextLevel >= 2) spawnStars(rmtCanvas);
         rmtBubble.className = "rmt-bubble is-act";
-        rmtBubble.textContent = item.actionLine;
+        rmtBubble.textContent = (nextLevel >= 2 && REMOTE_BOOST_LINES[item.id] && REMOTE_BOOST_LINES[item.id][nextLevel])
+          ? REMOTE_BOOST_LINES[item.id][nextLevel]
+          : item.actionLine;
         rmtEnBubble.classList.remove("show");
         rmtEnBtn.classList.remove("active");
         speakCantonese(item.actionLine, `rmt_act_${item.id}`);
@@ -5929,9 +6041,9 @@
         clearRemoteTimers();
         const myRound = rmtRoundId;
 
-        setRemoteStage(rmtPairId, target.id);
+        setRemoteStage(rmtPairId, target.id, 1);
         renderRemoteKeys(rmtCurrentKeys, target.id);
-        playRemoteSFX(target.id);
+        playRemoteSFX(target.id, 1);
         spawnStars(rmtCanvas);
         setTimeout(() => {
           if (myRound === rmtRoundId) playVictoryChime();
