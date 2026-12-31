@@ -29,7 +29,9 @@ VOICES = {
 
 
 def clean_tts(text: str) -> str:
-    return re.sub(r"[「」『』]", "", text).strip()
+    s = re.sub(r"[「」『』✨🌟]", "", text)
+    s = s.replace("！！", "！").replace("11 個", "十一個").replace("18 個", "十八個")
+    return s.strip()
 
 
 def build_jobs(data: dict, voice_key: str) -> list[tuple[str, str]]:
@@ -71,6 +73,8 @@ def build_jobs(data: dict, voice_key: str) -> list[tuple[str, str]]:
             jobs.append((os.path.join(out_dir, f"rmt_act_{rid}.mp3"), clean_tts(it["actionLine"])))
             jobs.append((os.path.join(out_dir, f"rmt_q_{rid}.mp3"), clean_tts(it["promptLine"])))
             jobs.append((os.path.join(out_dir, f"rmt_win_{rid}.mp3"), clean_tts(it["winLine"])))
+            for lv_key, line in sorted(it.get("boostLines", {}).items()):
+                jobs.append((os.path.join(out_dir, f"rmt_act_{rid}_lv{lv_key}.mp3"), clean_tts(line)))
     # Safety checks: prevent duplicate MP3 filenames & Cantonese pitch shift (呀？ -> 吖)
     seen_paths: set[str] = set()
     for path, text in jobs:
