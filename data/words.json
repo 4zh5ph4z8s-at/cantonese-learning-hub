@@ -1,6 +1,6 @@
 {
   "appName": "打機學中文",
-  "version": "2.6.0-beta.2",
+  "version": "2.6.0",
   "locale": "zh-HK",
   "note": "全部 70 個繁體中文＋香港廣東話字詞（24 個象形字＋24 個生活點讀字＋22 個貼地日常常用詞）。預留 audioSrc: 'audio/{id}.mp3' 並支援 qPrompt 與日常例句 ex_{id}.mp3。",
   "pictographCategories": {
