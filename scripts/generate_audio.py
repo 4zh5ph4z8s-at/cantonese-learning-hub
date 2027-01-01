@@ -55,7 +55,10 @@ def build_jobs(data: dict, voice_key: str) -> list[tuple[str, str]]:
         ))
     for w in data.get("words", []):
         jobs.append((os.path.join(out_dir, f"{w['id']}.mp3"), clean_tts(w["phrase"])))
-        jobs.append((os.path.join(out_dir, f"q_{w['id']}.mp3"), f"邊個係{w['char']}呀。"))
+        q_text = clean_tts(w["qPrompt"]) if w.get("qPrompt") else f"邊個係{w['char']}呀。"
+        jobs.append((os.path.join(out_dir, f"q_{w['id']}.mp3"), q_text))
+        if w.get("sentence"):
+            jobs.append((os.path.join(out_dir, f"ex_{w['id']}.mp3"), clean_tts(w["sentence"])))
     for p in data.get("compoundParts", []):
         jobs.append((os.path.join(out_dir, f"part_{p['id']}.mp3"), f"{p['char']}。"))
     for cw in data.get("compoundWords", []):
