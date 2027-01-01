@@ -713,8 +713,10 @@
       transition: transform 0.2s ease;
     }
     .match-char.two-char { font-size: clamp(38px, 10.5vw, 66px); }
+    .match-char.three-char { font-size: clamp(30px, 8.2vw, 52px); white-space: nowrap; }
     .match-board.rows-3 .match-char { font-size: clamp(44px, 12vw, 72px); }
     .match-board.rows-3 .match-char.two-char { font-size: clamp(32px, 8.8vw, 52px); }
+    .match-board.rows-3 .match-char.three-char { font-size: clamp(24px, 6.6vw, 40px); white-space: nowrap; }
     .match-board.rows-3 .match-emoji { font-size: clamp(42px, 11vw, 66px); }
     .match-board.rows-3 .match-svg { max-width: 112px; max-height: 112px; }
     /* Level 4 English pure-text card (adaptive British English typography) */
@@ -733,10 +735,24 @@
     .match-en.en-med { font-size: clamp(21px, 5.4vw, 34px); }
     .match-en.en-long { font-size: clamp(18.5px, 4.8vw, 29px); letter-spacing: -0.01em; }
     .match-en.en-xlong { font-size: clamp(16.5px, 4.3vw, 26px); letter-spacing: -0.02em; }
+    .match-en.en-phrase {
+      white-space: normal;
+      word-break: keep-all;
+      overflow-wrap: normal;
+      text-wrap: balance;
+      line-height: 1.16;
+      font-size: clamp(19px, 4.8vw, 30px);
+      padding: 0 4px;
+    }
+    .match-en.en-phrase.en-long { font-size: clamp(17.5px, 4.5vw, 27px); }
+    .match-en.en-phrase.en-xlong { font-size: clamp(16px, 4.1vw, 25px); }
     .match-board.rows-3 .match-en { font-size: clamp(23px, 6vw, 35px); }
     .match-board.rows-3 .match-en.en-med { font-size: clamp(20px, 5.1vw, 31px); }
     .match-board.rows-3 .match-en.en-long { font-size: clamp(17.5px, 4.5vw, 27px); }
     .match-board.rows-3 .match-en.en-xlong { font-size: clamp(16px, 4.1vw, 24px); }
+    .match-board.rows-3 .match-en.en-phrase { font-size: clamp(17.5px, 4.4vw, 27px); }
+    .match-board.rows-3 .match-en.en-phrase.en-long { font-size: clamp(16.5px, 4.2vw, 25px); }
+    .match-board.rows-3 .match-en.en-phrase.en-xlong { font-size: clamp(15px, 3.8vw, 23px); }
     /* Level 4 Chinese card picture hint (zero layout height jump via absolute positioning) */
     .match-char-hint {
       position: absolute;
@@ -752,10 +768,29 @@
       opacity: 0;
       transition: opacity 0.2s ease, transform 0.2s ease;
     }
+    .match-char-hint.has-cue {
+      width: auto;
+      height: auto;
+      max-width: calc(100% - 10px);
+      top: 7px;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #FFFBEB;
+      border: 1.5px solid #FCD34D;
+      box-shadow: 0 2px 6px rgba(180, 83, 9, 0.1);
+    }
     .match-board.rows-3 .match-char-hint {
       top: 3px;
       width: clamp(28px, 5.2vh, 44px);
       height: clamp(28px, 5.2vh, 44px);
+    }
+    .match-board.rows-3 .match-char-hint.has-cue {
+      width: auto;
+      height: auto;
+      top: 5px;
+      padding: 2px 7px;
+      gap: 3px;
     }
     .match-char-hint svg {
       width: 100%;
@@ -767,8 +802,25 @@
       line-height: 1;
       filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.08));
     }
+    .match-char-hint.has-cue .match-char-hint-emoji {
+      font-size: clamp(17px, 3.4vh, 24px);
+      filter: none;
+    }
+    .match-char-hint-cue {
+      font-size: clamp(11.5px, 2.8vw, 14px);
+      font-weight: 900;
+      color: #92400E;
+      white-space: nowrap;
+      line-height: 1.1;
+    }
     .match-board.rows-3 .match-char-hint-emoji {
       font-size: clamp(22px, 4.2vh, 34px);
+    }
+    .match-board.rows-3 .match-char-hint.has-cue .match-char-hint-emoji {
+      font-size: clamp(14px, 2.7vh, 19px);
+    }
+    .match-board.rows-3 .match-char-hint.has-cue .match-char-hint-cue {
+      font-size: clamp(10.5px, 2.5vw, 12.5px);
     }
     .match-card.hint-shown .match-char-hint {
       opacity: 1;
@@ -1280,6 +1332,12 @@
       scrollbar-width: none;
       flex-shrink: 0;
       justify-content: center;
+      -webkit-overflow-scrolling: touch;
+    }
+    #flash-cat-strip {
+      justify-content: flex-start;
+      justify-content: safe center;
+      padding: 2px 6px 8px 6px;
     }
     .cat-strip::-webkit-scrollbar { display: none; }
     .cat-pill {
@@ -1307,6 +1365,10 @@
     .cat-pill[data-cat="life"].active { background: #D97706; }
     .cat-pill[data-cat="food"].active { background: #DC2626; }
     .cat-pill[data-cat="transport"].active { background: #0284C7; }
+    .cat-pill[data-cat="pronoun"].active { background: var(--plum); }
+    .cat-pill[data-cat="feeling"].active { background: var(--coral); }
+    .cat-pill[data-cat="polite"].active { background: #D97706; }
+    .match-opt-btn.hidden { display: none; }
 
     /* Shared Stage Layout */
     .stage-wrap {
@@ -1522,8 +1584,9 @@
       pointer-events: none;
     }
     .phrase-area {
+      position: relative;
       width: 100%;
-      min-height: 54px;
+      min-height: 58px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1531,6 +1594,59 @@
       gap: 4px;
       text-align: center;
       padding: 0 42px;
+    }
+    .phrase-area.sentence-open .phrase-text {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .flash-sentence-bubble {
+      position: absolute;
+      inset: 0 42px 0 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+      border: 2px solid #FCD34D;
+      border-radius: 18px;
+      padding: 6px 12px;
+      color: #78350F;
+      font-size: clamp(14px, 2.2vw, 18.5px);
+      font-weight: 800;
+      line-height: 1.3;
+      text-align: left;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(4px) scale(0.96);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.2s ease;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.14);
+    }
+    .phrase-area.sentence-open .flash-sentence-bubble {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    .flash-sentence-bubble:active { transform: scale(0.97); }
+    .flash-sentence-tag {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 900;
+      background: #F59E0B;
+      color: #FFF;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .flash-sentence-copy {
+      flex: 1;
+      min-width: 0;
+      text-align: center;
+    }
+    .flash-sentence-spk {
+      flex-shrink: 0;
+      font-size: 15px;
+      line-height: 1;
     }
     .stage-label {
       font-size: 12px;
@@ -1545,6 +1661,7 @@
       font-weight: 800;
       color: var(--ink);
       line-height: 1.35;
+      transition: opacity 0.16s ease;
     }
     .feature-note {
       font-size: 13px;
@@ -1607,18 +1724,19 @@
     /* ================= FLASHCARD VIEW ================= */
     .flash-tap-zone {
       flex: 1;
+      min-height: 0;
       width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: clamp(6px, 1.8vh, 14px);
+      gap: clamp(6px, 1.6vh, 14px);
       cursor: pointer;
       border-radius: 26px;
       background: radial-gradient(circle at 50% 45%, #FFFDF9 0%, #FAF5EC 100%);
       border: 2px dashed rgba(214, 200, 184, 0.72);
       margin: 6px 0;
-      padding: 12px;
+      padding: 10px 12px;
       position: relative;
     }
     .flash-visual {
@@ -1639,8 +1757,14 @@
     }
     .flash-char.two-char { font-size: clamp(54px, 10.5vh, 92px); }
     .flash-char.three-char { font-size: clamp(40px, 7.8vh, 72px); }
+    .flash-action-slot {
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
     .flash-picto-jump {
-      margin-top: 4px;
       background: var(--amber-light);
       color: #B45309;
       border: 2px solid #FCD34D;
@@ -1652,6 +1776,29 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
+    }
+    .flash-sentence-btn {
+      background: #F1ECF8;
+      color: #5E4B8B;
+      border: 2px solid #D9CCF0;
+      border-radius: 999px;
+      padding: 6px 15px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 3px 8px rgba(142, 122, 181, 0.14);
+      transition: transform 0.12s ease, background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+    .flash-sentence-btn:active { transform: scale(0.95); }
+    .flash-sentence-btn.active {
+      background: linear-gradient(135deg, #F59E0B 0%, #E07A5F 100%);
+      border-color: #E07A5F;
+      color: #FFF;
+      box-shadow: 0 4px 12px rgba(224, 122, 95, 0.28);
     }
     .flash-footer-row {
       display: flex;
@@ -3063,7 +3210,11 @@
       .cat-strip { justify-content: flex-start; padding: 2px 4px 8px 4px; }
       .nav-arrow { width: 38px; height: 64px; border-radius: 18px; }
       .card { border-radius: 26px; padding: 10px 12px; }
-      .phrase-area { padding: 0 36px; }
+      .phrase-area { padding: 0 36px; min-height: 54px; }
+      .flash-sentence-bubble { inset: 0 38px 0 0; padding: 5px 8px; gap: 5px; font-size: 13.5px; border-radius: 15px; }
+      .flash-sentence-tag { font-size: 10px; padding: 2px 6px; }
+      .flash-sentence-btn { font-size: 12.5px; padding: 5px 12px; }
+      .seg-btn { font-size: 12px; padding: 5px 9px; }
       .hub-wrap { gap: 7px; }
       .hub-greeting { padding: 7px 12px; border-radius: 18px; }
       .hub-greeting-title { font-size: 16.5px; }
@@ -3205,7 +3356,7 @@
         <button class="hub-card c-flash" data-nav="flash">
           <div class="hub-emoji">🃏</div>
           <h3 class="hub-card-title">點讀認字卡</h3>
-          <span class="hub-badge" id="hub-flash-badge">已認識 0 / 48 字</span>
+          <span class="hub-badge" id="hub-flash-badge">已認識 0 / 70 字</span>
         </button>
         <!-- 第 2 列：認字配對（天藍／珊瑚色系） -->
         <button class="hub-card c-quiz" data-nav="quiz">
@@ -3290,13 +3441,16 @@
   <!-- ==================== VIEW 3: FLASHCARDS ==================== -->
   <section id="view-flash" class="view">
     <nav class="cat-strip" id="flash-cat-strip">
-      <button class="cat-pill active" data-cat="all">✨ 全部 (48)</button>
+      <button class="cat-pill active" data-cat="all">✨ 全部 (70)</button>
       <button class="cat-pill" data-cat="animal">🐾 動物 (14)</button>
       <button class="cat-pill" data-cat="food">🍎 食物 (6)</button>
       <button class="cat-pill" data-cat="transport">🚌 交通 (7)</button>
       <button class="cat-pill" data-cat="nature">🌿 自然 (6)</button>
       <button class="cat-pill" data-cat="body">🧒 身體 (5)</button>
       <button class="cat-pill" data-cat="life">🏡 生活家人 (10)</button>
+      <button class="cat-pill" data-cat="pronoun">💬 日常小詞 (10)</button>
+      <button class="cat-pill" data-cat="feeling">😊 情緒感覺 (6)</button>
+      <button class="cat-pill" data-cat="polite">🙏 禮貌日常 (6)</button>
     </nav>
 
     <main class="stage-wrap">
@@ -3313,11 +3467,19 @@
         <div class="flash-tap-zone" id="f-tap-zone" role="button" tabindex="0">
           <div class="flash-visual" id="f-visual">🐱</div>
           <div class="flash-char" id="f-char">貓</div>
-          <button type="button" class="flash-picto-jump" id="f-jump-picto" style="display:none;">🖌️ 睇呢個字點樣變身！</button>
+          <div class="flash-action-slot">
+            <button type="button" class="flash-picto-jump" id="f-jump-picto" style="display:none;">🖌️ 睇呢個字點樣變身！</button>
+            <button type="button" class="flash-sentence-btn" id="f-sentence-btn" style="display:none;">💬 日常例句</button>
+          </div>
         </div>
 
-        <div class="phrase-area">
+        <div class="phrase-area" id="f-phrase-area">
           <div class="phrase-text" id="f-phrase-text">撳張卡聽廣東話！</div>
+          <div class="flash-sentence-bubble" id="f-sentence-bubble" role="button" tabindex="0" aria-label="重播日常例句">
+            <span class="flash-sentence-tag">💬 例句</span>
+            <span class="flash-sentence-copy" id="f-sentence-text"></span>
+            <span class="flash-sentence-spk" aria-hidden="true">🔊</span>
+          </div>
         </div>
 
         <div class="en-wrap">
@@ -3329,9 +3491,9 @@
     </main>
 
     <div class="flash-footer-row">
-      <span class="flash-index-pill" id="f-index-pill">1 / 48</span>
+      <span class="flash-index-pill" id="f-index-pill">1 / 70</span>
       <button type="button" class="pill-btn" id="f-shuffle-btn">🔀 隨機抽一張</button>
-      <button type="button" class="pill-btn" id="f-open-drawer-btn">📖 全部 48 字</button>
+      <button type="button" class="pill-btn" id="f-open-drawer-btn">📖 全部 70 字</button>
     </div>
   </section>
 
@@ -3339,9 +3501,10 @@
   <section id="view-quiz" class="view">
     <div class="quiz-controls">
       <div class="seg-group" id="q-scope-group">
-        <button class="seg-btn active" data-scope="all">全部 48字</button>
-        <button class="seg-btn" data-scope="picto">象形 24字</button>
-        <button class="seg-btn" data-scope="life">生活 24字</button>
+        <button class="seg-btn active" data-scope="all">全部 70</button>
+        <button class="seg-btn" data-scope="picto">象形 24</button>
+        <button class="seg-btn" data-scope="life">生活 24</button>
+        <button class="seg-btn" data-scope="daily">常用 22</button>
       </div>
       <div class="seg-group" id="q-count-group">
         <button class="seg-btn active" data-count="2">2 選 1</button>
@@ -3406,7 +3569,8 @@
         <div class="match-opt-group" id="m-scope-group">
           <button type="button" class="match-opt-btn active" data-mscope="picto">象形</button>
           <button type="button" class="match-opt-btn" data-mscope="life">生活</button>
-          <button type="button" class="match-opt-btn" data-mscope="all">全部</button>
+          <button type="button" class="match-opt-btn hidden" data-mscope="daily">常用 22</button>
+          <button type="button" class="match-opt-btn" data-mscope="all" id="m-scope-all-btn">全部</button>
         </div>
         <span class="match-opt-lock hidden" id="m-scope-lock">🖌️ 象形</span>
         <div class="match-opt-group" id="m-diff-group">
@@ -3656,8 +3820,8 @@
   <script>
     const APP_BUILD_INFO = {
       channel: "beta",
-      version: "v2.5.0-beta.7",
-      updatedAt: "2026-12-31 17:38 HKT"
+      version: "v2.6.0-beta.1",
+      updatedAt: "2027-01-02 00:11 HKT"
     };
     function forceRefreshBeta() {
       const targetUrl = `${window.location.pathname}?t=${Date.now()}`;
@@ -3706,9 +3870,33 @@
        Mirror stored separately in words.json for future Antigravity refactor
     ===================================================================== */
     const PICTO_CATEGORIES = {"nature": {"name": "大自然", "icon": "🌿", "bg": "#E8F3FC", "color": "#2B6294"}, "animal": {"name": "動物王國", "icon": "🐾", "bg": "#FDECE6", "color": "#B84227"}, "body": {"name": "身體與人", "icon": "🧒", "bg": "#F1ECF8", "color": "#5E4B8B"}, "life": {"name": "植物與生活", "icon": "🏡", "bg": "#FEF3C7", "color": "#A15C07"}};
-    const FLASH_CATEGORIES = {"all": {"name": "全部", "icon": "✨", "bg": "#EFEAE2", "color": "#3A302A"}, "animal": {"name": "動物", "icon": "🐾", "bg": "#FDECE6", "color": "#B84227"}, "food": {"name": "食物", "icon": "🍎", "bg": "#FEE2E2", "color": "#B91C1C"}, "transport": {"name": "交通", "icon": "🚌", "bg": "#E0F2FE", "color": "#0369A1"}, "nature": {"name": "自然", "icon": "🌿", "bg": "#E8F3FC", "color": "#2B6294"}, "body": {"name": "身體", "icon": "🧒", "bg": "#F1ECF8", "color": "#5E4B8B"}, "life": {"name": "生活家人", "icon": "🏡", "bg": "#FEF3C7", "color": "#A15C07"}};
+    const FLASH_CATEGORIES = {"all": {"name": "全部", "icon": "✨", "bg": "#EFEAE2", "color": "#3A302A"}, "animal": {"name": "動物", "icon": "🐾", "bg": "#FDECE6", "color": "#B84227"}, "food": {"name": "食物", "icon": "🍎", "bg": "#FEE2E2", "color": "#B91C1C"}, "transport": {"name": "交通", "icon": "🚌", "bg": "#E0F2FE", "color": "#0369A1"}, "nature": {"name": "自然", "icon": "🌿", "bg": "#E8F3FC", "color": "#2B6294"}, "body": {"name": "身體", "icon": "🧒", "bg": "#F1ECF8", "color": "#5E4B8B"}, "life": {"name": "生活家人", "icon": "🏡", "bg": "#FEF3C7", "color": "#A15C07"}, "pronoun": {"name": "日常小詞", "icon": "💬", "bg": "#F1ECF8", "color": "#5E4B8B"}, "feeling": {"name": "情緒感覺", "icon": "😊", "bg": "#FDECE6", "color": "#B84227"}, "polite": {"name": "禮貌日常", "icon": "🙏", "bg": "#FEF3C7", "color": "#A15C07"}};
     const PICTOGRAPHS = [{"id": "sun", "char": "日", "cat": "nature", "flashCat": "nature", "en": "Sun", "emoji": "☀️", "sfx": "sun", "phrase": "日，太陽伯伯個「日」。", "note": "圓太陽收埋中間一點光，拉方就變「日」", "highlight": {"type": "dot", "x": 120, "y": 122, "w": 66, "h": 18}, "illus": "<svg viewBox=\"0 0 240 240\"><circle cx=\"120\" cy=\"120\" r=\"96\" fill=\"#FEF9C3\" opacity=\"0.65\"/><g stroke=\"#F59E0B\" stroke-width=\"11\" stroke-linecap=\"round\"><line x1=\"120\" y1=\"18\" x2=\"120\" y2=\"40\"/><line x1=\"120\" y1=\"200\" x2=\"120\" y2=\"222\"/><line x1=\"18\" y1=\"120\" x2=\"40\" y2=\"120\"/><line x1=\"200\" y1=\"120\" x2=\"222\" y2=\"120\"/><line x1=\"48\" y1=\"48\" x2=\"64\" y2=\"64\"/><line x1=\"176\" y1=\"176\" x2=\"192\" y2=\"192\"/><line x1=\"192\" y1=\"48\" x2=\"176\" y2=\"64\"/><line x1=\"64\" y1=\"176\" x2=\"48\" y2=\"192\"/></g><circle cx=\"120\" cy=\"120\" r=\"64\" fill=\"#FDE047\" stroke=\"#EA580C\" stroke-width=\"5.5\"/><circle cx=\"120\" cy=\"120\" r=\"48\" fill=\"#FEF08A\" opacity=\"0.6\"/><circle cx=\"98\" cy=\"112\" r=\"7\" fill=\"#5C3A21\"/><circle cx=\"96\" cy=\"109\" r=\"2.5\" fill=\"#FFF\"/><circle cx=\"142\" cy=\"112\" r=\"7\" fill=\"#5C3A21\"/><circle cx=\"140\" cy=\"109\" r=\"2.5\" fill=\"#FFF\"/><ellipse cx=\"83\" cy=\"126\" rx=\"10\" ry=\"6\" fill=\"#F9A8D4\" opacity=\"0.85\"/><ellipse cx=\"157\" cy=\"126\" rx=\"10\" ry=\"6\" fill=\"#F9A8D4\" opacity=\"0.85\"/><path d=\"M104 132 Q120 148 136 132\" fill=\"none\" stroke=\"#5C3A21\" stroke-width=\"5\" stroke-linecap=\"round\"/></svg>", "skel": "<svg viewBox=\"0 0 240 240\" fill=\"none\" stroke=\"#5C3A21\" stroke-width=\"14\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"64\" y=\"42\" width=\"112\" height=\"156\" rx=\"52\"/><line x1=\"72\" y1=\"120\" x2=\"168\" y2=\"120\" stroke=\"#E07A5F\" stroke-width=\"16\"/></svg>", "simple": "<svg viewBox=\"0 0 240 240\"><rect x=\"60\" y=\"42\" width=\"120\" height=\"156\" rx=\"56\" fill=\"#FEF08A\" stroke=\"#EA580C\" stroke-width=\"10\"/><circle cx=\"120\" cy=\"120\" r=\"14\" fill=\"#F97316\"/><line x1=\"78\" y1=\"120\" x2=\"162\" y2=\"120\" stroke=\"#F97316\" stroke-width=\"12\" stroke-linecap=\"round\"/></svg>", "notes": ["暖笠笠笑哈哈嘅圓太陽公公，射出閃亮陽光！", "收埋光芒，圓太陽慢慢企直拉長、中間留一點暖光！", "轉成初步筆畫：方圓太陽框加中間一橫！", "排整齊就變成標準香港繁體「日」字 ⭐"], "shapeGroup": "vertical-box"}, {"id": "moon", "char": "月", "cat": "nature", "flashCat": "nature", "en": "Moon", "emoji": "🌙", "sfx": "moon", "phrase": "月，夜晚彎彎嘅「月」亮。", "note": "彎彎月亮企直加兩條雲紋，變做「月」", "highlight": {"type": "bar", "x": 118, "y": 118, "w": 62, "h": 48}, "illus": "<svg viewBox=\"0 0 240 240\"><circle cx=\"120\" cy=\"120\" r=\"92\" fill=\"#EDE9FE\" opacity=\"0.7\"/><path d=\"M148 34 C92 40 54 88 64 144 C72 188 118 210 162 200 C176 196 186 190 194 182 C152 186 114 160 108 120 C102 82 120 50 148 34 Z\" fill=\"#FDE047\" stroke=\"#D97706\" stroke-width=\"5.5\" stroke-linejoin=\"round\"/><circle cx=\"88\" cy=\"112\" r=\"6\" fill=\"#5C3A21\"/><circle cx=\"86\" cy=\"110\" r=\"2\" fill=\"#FFF\"/><ellipse cx=\"82\" cy=\"128\" rx=\"8\" ry=\"4.5\" fill=\"#F9A8D4\" opacity=\"0.85\"/><path d=\"M90 128 Q100 136 108 126\" fill=\"none\" stroke=\"#5C3A21\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M174 58 L179 70 L191 74 L179 78 L174 90 L169 78 L157 74 L169 70 Z\" fill=\"#F472B6\"/><path d=\"M188 118 L191 126 L199 129 L191 132 L188 140 L185 132 L177 129 L185 126 Z\" fill=\"#FBBF24\"/><circle cx=\"156\" cy=\"108\" r=\"5\" fill=\"#C4B5FD\"/></svg>", "skel": "<svg viewBox=\"0 0 240 240\" fill=\"none\" stroke=\"#5C3A21\" stroke-width=\"14\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M88 46 Q74 120 74 196\"/><path d=\"M88 46 C146 42 164 76 164 120 C164 168 156 196 144 198\"/><line x1=\"88\" y1=\"102\" x2=\"152\" y2=\"102\" stroke=\"#E9B44C\"/><line x1=\"84\" y1=\"142\" x2=\"150\" y2=\"142\" stroke=\"#E9B44C\"/></svg>", "simple": "<svg viewBox=\"0 0 240 240\"><path d=\"M84 44 C146 42 166 76 166 122 C166 168 158 196 144 198 L76 196 C78 130 82 80 84 44 Z\" fill=\"#FEF08A\" stroke=\"#B45309\" stroke-width=\"9\" stroke-linejoin=\"round\"/><line x1=\"88\" y1=\"102\" x2=\"152\" y2=\"102\" stroke=\"#F59E0B\" stroke-width=\"10\" stroke-linecap=\"round\"/><line x1=\"84\" y1=\"142\" x2=\"150\" y2=\"142\" stroke=\"#F59E0B\" stroke-width=\"10\" stroke-linecap=\"round\"/></svg>", "notes": ["夜晚彎彎笑咪咪嘅月亮姐姐，仲有閃亮小星星陪住！", "拎走星星同笑臉，彎月亮企直加上兩條輕輕雲紋！", "轉成初步筆畫：彎月外框加中間兩橫雲紋！", "排整齊就變成標準香港繁體「月」字 ⭐"], "shapeGroup": "distinct"}, {"id": "mountain", "char": "山", "cat": "nature", "flashCat": "nature", "en": "Mountain", "emoji": "⛰️", "sfx": "mountain", "phrase": "山，好高好大座「山」。", "note": "三座山峰連住企，中間最高嗰座變中間棟", "highlight": {"type": "bar", "x": 120, "y": 80, "w": 46, "h": 72}, "illus": "<svg viewBox=\"0 0 240 240\"><circle cx=\"120\" cy=\"116\" r=\"90\" fill=\"#E0F2FE\" opacity=\"0.6\"/><ellipse cx=\"120\" cy=\"194\" rx=\"96\" ry=\"14\" fill=\"#BBF7D0\"/><path d=\"M22 188 L62 96 L104 188 Z\" fill=\"#86EFAC\" stroke=\"#15803D\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M136 188 L178 104 L218 188 Z\" fill=\"#86EFAC\" stroke=\"#15803D\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M62 188 L120 42 L178 188 Z\" fill=\"#4ADE80\" stroke=\"#15803D\" stroke-width=\"5.5\" stroke-linejoin=\"round\"/><path d=\"M98 98 L120 42 L142 98 Q130 90 120 100 Q109 90 98 98 Z\" fill=\"#FFFDF9\" stroke=\"#15803D\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M48 128 L62 96 L76 128 Q62 120 48 128 Z\" fill=\"#FFFDF9\" stroke=\"#15803D\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><path d=\"M164 134 L178 104 L192 134 Q178 126 164 134 Z\" fill=\"#FFFDF9\" stroke=\"#15803D\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><circle cx=\"54\" cy=\"176\" r=\"5\" fill=\"#F472B6\"/><circle cx=\"186\" cy=\"178\" r=\"5\" fill=\"#FBBF24\"/><circle cx=\"120\" cy=\"156\" r=\"5\" fill=\"#F472B6\"/></svg>", "skel": "<svg viewBox=\"0 0 240 240\" fill=\"none\" stroke=\"#5C3A21\" stroke-width=\"15\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M40 184 L58 106 L82 184\"/><path d=\"M84 184 L120 48 L156 184\" stroke=\"#E07A5F\"/><path d=\"M158 184 L184 114 L202 184\"/><line x1=\"36\" y1=\"184\" x2=\"206\" y2=\"184\"/></svg>", "simple": "<svg viewBox=\"0 0 240 240\"><path d=\"M36 186 L60 104 L88 186 L120 48 L152 186 L180 110 L204 186 Z\" fill=\"#BBF7D0\" stroke=\"#15803D\" stroke-width=\"9\" stroke-linejoin=\"round\"/></svg>", "notes": ["三座圓碌碌雪頂小山峰連住企，中間嗰座最高！", "拎走白雪同草地，淨低三座山峰尖同平平山腳！", "轉成初步筆畫：三座尖山峰企直變三棟加底橫！", "排整齊就變成標準香港繁體「山」字 ⭐"], "shapeGroup": "distinct"}, {"id": "water", "char": "水", "cat": "nature", "flashCat": "nature", "en": "Water", "emoji": "💧", "sfx": "water", "phrase": "水，飲水水、游水嘅「水」。", "note": "中間一條河仔，兩邊濺起四點水花", "highlight": {"type": "bar", "x": 120, "y": 122, "w": 120, "h": 92}, "illus": "<svg viewBox=\"0 0 240 240\"><circle cx=\"120\" cy=\"120\" r=\"90\" fill=\"#F0F9FF\" opacity=\"0.8\"/><path d=\"M118 28 C96 76 144 106 122 152 C110 178 122 198 118 212\" fill=\"none\" stroke=\"#38BDF8\" stroke-width=\"28\" stroke-linecap=\"round\"/><path d=\"M118 28 C96 76 144 106 122 152 C110 178 122 198 118 212\" fill=\"none\" stroke=\"#E0F2FE\" stroke-width=\"9\" stroke-linecap=\"round\" opacity=\"0.85\"/><g stroke=\"#0284C7\" stroke-width=\"4\" stroke-linejoin=\"round\"><path d=\"M62 62 C48 84 48 102 62 104 C76 102 76 84 62 62 Z\" fill=\"#7DD3FC\"/><path d=\"M56 134 C40 160 40 178 56 180 C72 178 72 160 56 134 Z\" fill=\"#38BDF8\"/><path d=\"M178 60 C164 82 164 100 178 102 C192 100 192 82 178 60 Z\" fill=\"#7DD3FC\"/><path d=\"M182 134 C166 160 166 178 182 180 C198 178 198 160 182 134 Z\" fill=\"#38BDF8\"/></g><circle cx=\"57\" cy=\"88\" r=\"2.5\" fill=\"#1E293B\"/><circle cx=\"67\" cy=\"88\" r=\"2.5\" fill=\"#1E293B\"/><circle cx=\"173\" cy=\"86\" r=\"2.5\" fill=\"#1E293B\"/><circle cx=\"183\" cy=\"86\" r=\"2.5\" fill=\"#1E293B\"/><circle cx=\"51\" cy=\"162\" r=\"2.5\" fill=\"#1E293B\"/><circle cx=\"61\" cy=\"162\" r=\"2.5\" fill=\"#1E293B\"/><circle cx=\"177\" cy=\"162\" r=\"2.5\" fill=\"#1E293B\"/><circle cx=\"187\" cy=\"162\" r=\"2.5\" fill=\"#1E293B\"/></svg>", "skel": "<svg viewBox=\"0 0 240 240\" fill=\"none\" stroke=\"#2B6294\" stroke-width=\"14\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M120 34 C96 86 144 134 120 202\"/><path d=\"M68 74 L56 100\" stroke=\"#5B9BD5\"/><path d=\"M58 140 L76 168\" stroke=\"#5B9BD5\"/><path d=\"M174 72 L162 100\" stroke=\"#5B9BD5\"/><path d=\"M178 138 L166 170\" stroke=\"#5B9BD5\"/></svg>", "simple": "<svg viewBox=\"0 0 240 240\"><path d=\"M120 32 C98 84 142 134 120 204\" fill=\"none\" stroke=\"#38BDF8\" stroke-width=\"20\" stroke-linecap=\"round\"/><path d=\"M120 32 C98 84 142 134 120 204\" fill=\"none\" stroke=\"#0284C7\" stroke-width=\"6\" stroke-linecap=\"round\"/><g fill=\"#7DD3FC\" stroke=\"#0284C7\" stroke-width=\"4.5\"><path d=\"M64 68 C52 84 52 98 64 100 C76 98 76 84 64 68 Z\"/><path d=\"M62 138 C50 156 50 170 62 172 C74 170 74 156 62 138 Z\"/><path d=\"M176 68 C164 84 164 98 176 100 C188 98 188 84 176 68 Z\"/><path d=\"M178 138 C166 156 166 170 178 172 C190 170 190 156 178 138 Z\"/></g></svg>", "notes": ["彎彎流落嚟嘅清涼小溪，兩邊濺起四粒笑臉藍水珠！", "拎走笑臉反光，淨低中間彎彎水流同左右四滴水花！", "轉成初步筆畫：中間一條豎鉤加兩邊水花點！", "排整齊就變成標準香港繁體「水」字 ⭐"], "shapeGroup": "center-split"}, {"id": "fire", "char": "火", "cat": "nature", "flashCat": "nature", "en": "Fire", "emoji": "🔥", "sfx": "fire", "phrase": "火，熱辣辣嘅「火」。", "note": "中間一把大火舌，兩邊彈起兩粒小火花", "highlight": {"type": "bar", "x": 120, "y": 128, "w": 124, "h": 90}, "illus": "<svg viewBox=\"0 0 240 240\"><circle cx=\"120\" cy=\"126\" r=\"88\" fill=\"#FFF7ED\" opacity=\"0.8\"/><rect x=\"64\" y=\"182\" width=\"112\" height=\"20\" rx=\"10\" fill=\"#92400E\" transform=\"rotate(-7 120 192)\"/><rect x=\"64\" y=\"182\" width=\"112\" height=\"20\" rx=\"10\" fill=\"#78350F\" transform=\"rotate(7 120 192)\"/><path d=\"M120 28 C160 76 184 114 176 154 C168 188 146 196 120 196 C94 196 72 188 64 154 C56 114 80 76 120 28 Z\" fill=\"#FB923C\" stroke=\"#C2410C\" stroke-width=\"5.5\" stroke-linejoin=\"round\"/><path d=\"M120 82 C142 110 156 134 150 160 C144 180 134 188 120 188 C106 188 96 180 90 160 C84 134 98 110 120 82 Z\" fill=\"#FDE047\"/><circle cx=\"105\" cy=\"144\" r=\"5.5\" fill=\"#5C3A21\"/><circle cx=\"135\" cy=\"144\" r=\"5.5\" fill=\"#5C3A21\"/><ellipse cx=\"94\" cy=\"154\" rx=\"7\" ry=\"4\" fill=\"#F472B6\" opacity=\"0.75\"/><ellipse cx=\"146\" cy=\"154\" rx=\"7\" ry=\"4\" fill=\"#F472B6\" opacity=\"0.75\"/><path d=\"M112 154 Q120 162 128 154\" fill=\"none\" stroke=\"#5C3A21\" stroke-width=\"3.8\" stroke-linecap=\"round\"/><path d=\"M52 78 C42 94 46 112 58 112 C68 112 70 96 52 78 Z\" fill=\"#F97316\" stroke=\"#C2410C\" stroke-width=\"3.5\"/><path d=\"M188 74 C172 92 174 110 186 110 C198 110 198 92 188 74 Z\" fill=\"#FBBF24\" stroke=\"#C2410C\" stroke-width=\"3.5\"/></svg>", "skel": "<svg viewBox=\"0 0 240 240\" fill=\"none\" stroke=\"#5C3A21\" stroke-width=\"15\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M120 38 C122 108 106 158 58 198\"/><path d=\"M122 126 C138 158 162 178 188 198\"/><path d=\"M62 84 Q70 102 68 116\" stroke=\"#E07A5F\"/><path d=\"M180 80 Q168 104 162 118\" stroke=\"#E07A5F\"/></svg>", "simple": "<svg viewBox=\"0 0 240 240\"><path d=\"M120 36 C122 104 106 156 58 196 C92 192 110 166 120 132 C132 166 154 186 186 196 C158 148 134 102 120 36 Z\" fill=\"#FED7AA\" stroke=\"#EA580C\" stroke-width=\"8\" stroke-linejoin=\"round\"/><ellipse cx=\"62\" cy=\"98\" rx=\"9\" ry=\"18\" fill=\"#FB923C\" stroke=\"#C2410C\" stroke-width=\"4\" transform=\"rotate(-14 62 98)\"/><ellipse cx=\"178\" cy=\"96\" rx=\"9\" ry=\"18\" fill=\"#FB923C\" stroke=\"#C2410C\" stroke-width=\"4\" transform=\"rotate(14 178 96)\"/></svg>", "notes": ["暖呼呼笑咪咪嘅橘黃小火苗，兩邊彈起兩粒小火花！", "拎走木柴同笑臉，淨低中間一把大火舌同左右兩粒火花！", "轉成初步筆畫：中間人字形火舌加左右兩點小火花！", "排整齊就變成標準香港繁體「火」字 ⭐"], "shapeGroup": "center-split"}, {"id": "rain", "char": "雨", "cat": "nature", "flashCat": "nature", "en": "Rain", "emoji": "🌧️", "sfx": "rain", "phrase": "雨，落大雨要擔遮嘅「雨」。", "note": "上面一片烏雲頂，下面整整齊齊跌四點雨點", "highlight": {"type": "bar", "x": 120, "y": 156, "w": 120, "h": 64}, "illus": "<svg viewBox=\"0 0 240 240\"><line x1=\"42\" y1=\"38\" x2=\"198\" y2=\"38\" stroke=\"#60A5FA\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M56 108 C34 108 30 82 48 74 C52 52 78 46 94 60 C108 42 140 42 154 62 C174 48 200 62 194 84 C210 92 204 110 184 110 Z\" fill=\"#E0F2FE\" stroke=\"#3B82F6\" stroke-width=\"5.5\" stroke-linejoin=\"round\"/><circle cx=\"102\" cy=\"82\" r=\"5\" fill=\"#334155\"/><circle cx=\"138\" cy=\"82\" r=\"5\" fill=\"#334155\"/><ellipse cx=\"90\" cy=\"91\" rx=\"7\" ry=\"4\" fill=\"#F9A8D4\" opacity=\"0.8\"/><ellipse cx=\"150\" cy=\"91\" rx=\"7\" ry=\"4\" fill=\"#F9A8D4\" opacity=\"0.8\"/><path d=\"M113 90 Q120 97 127 90\" fill=\"none\" stroke=\"#334155\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><g fill=\"#60A5FA\" stroke=\"#2563EB\" stroke-width=\"3.5\"><path d=\"M84 122 C72 140 72 150 84 152 C96 150 96 140 84 122 Z\"/><path d=\"M84 166 C72 184 72 194 84 196 C96 194 96 184 84 166 Z\"/><path d=\"M156 122 C144 140 144 150 156 152 C168 150 168 140 156 122 Z\"/><path d=\"M156 166 C144 184 144 194 156 196 C168 194 168 184 156 166 Z\"/></g></svg>", "skel": "<svg viewBox=\"0 0 240 240\" fill=\"none\" stroke=\"#2B6294\" stroke-width=\"13\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"48\" y1=\"48\" x2=\"192\" y2=\"48\" stroke=\"#5C3A21\"/><path d=\"M56 84 C56 68 184 68 184 84 L184 196 M56 84 L56 196\" stroke=\"#5C3A21\"/><line x1=\"120\" y1=\"54\" x2=\"120\" y2=\"194\" stroke=\"#5C3A21\"/><line x1=\"84\" y1=\"118\" x2=\"94\" y2=\"132\" stroke=\"#3B82F6\"/><line x1=\"82\" y1=\"158\" x2=\"96\" y2=\"174\" stroke=\"#3B82F6\"/><line x1=\"146\" y1=\"118\" x2=\"158\" y2=\"132\" stroke=\"#3B82F6\"/><line x1=\"146\" y1=\"158\" x2=\"158\" y2=\"174\" stroke=\"#3B82F6\"/></svg>", "simple": "<svg viewBox=\"0 0 240 240\"><line x1=\"48\" y1=\"48\" x2=\"192\" y2=\"48\" stroke=\"#334155\" stroke-width=\"11\" stroke-linecap=\"round\"/><path d=\"M56 196 L56 84 C56 68 184 68 184 84 L184 196\" fill=\"#EFF6FF\" stroke=\"#334155\" stroke-width=\"9\" stroke-linecap=\"round\"/><line x1=\"120\" y1=\"52\" x2=\"120\" y2=\"194\" stroke=\"#334155\" stroke-width=\"9\" stroke-linecap=\"round\"/><g fill=\"#3B82F6\"><ellipse cx=\"88\" cy=\"126\" rx=\"7\" ry=\"12\" transform=\"rotate(-20 88 126)\"/><ellipse cx=\"88\" cy=\"166\" rx=\"7\" ry=\"12\" transform=\"rotate(-20 88 166)\"/><ellipse cx=\"152\" cy=\"126\" rx=\"7\" ry=\"12\" transform=\"rotate(-20 152 126)\"/><ellipse cx=\"152\" cy=\"166\" rx=\"7\" ry=\"12\" transform=\"rotate(-20 152 166)\"/></g></svg>", "notes": ["軟綿綿笑咪咪嘅天空雲朵，下面整整齊齊跌四滴可愛雨點！", "簡化返天空橫線、雲罩同整齊嘅四滴雨點！", "轉成初步筆畫：上面一橫天頂、下面框住四點雨！", "排整齊就變成標準香港繁體「雨」字 ⭐"], "shapeGroup": "distinct"}, {"id": "fish", "char": "魚", "cat": "animal", "flashCat": "animal", "en": "Fish", "emoji": "🐟", "sfx": "fish", "phrase": "魚，喺水入面游嚟游去嘅「魚」。", "note": "下面嗰四點「灬」，就係條魚搖嚟搖去嘅魚尾！", "highlight": {"type": "dots", "x": 120, "y": 186, "w": 146, "h": 42}, "illus": "<svg viewBox=\"0 0 240 240\"><circle cx=\"120\" cy=\"120\" r=\"90\" fill=\"#E0F2FE\" opacity=\"0.65\"/><circle cx=\"46\" cy=\"64\" r=\"10\" fill=\"#BAE6FD\" stroke=\"#38BDF8\" stroke-width=\"3.5\"/><circle cx=\"43\" cy=\"61\" r=\"3\" fill=\"#FFF\"/><circle cx=\"192\" cy=\"54\" r=\"8\" fill=\"#BAE6FD\" stroke=\"#38BDF8\" stroke-width=\"3\"/><circle cx=\"190\" cy=\"52\" r=\"2.2\" fill=\"#FFF\"/><circle cx=\"198\" cy=\"96\" r=\"5.5\" fill=\"#BAE6FD\" stroke=\"#38BDF8\" stroke-width=\"2.5\"/><path d=\"M68 106 C40 96 34 124 52 136 C60 140 70 132 72 124 Z\" fill=\"#FDE68A\" stroke=\"#B45309\" stroke-width=\"4.5\" stroke-linejoin=\"round\"/><path d=\"M172 106 C200 96 206 124 188 136 C180 140 170 132 168 124 Z\" fill=\"#FDE68A\" stroke=\"#B45309\" stroke-width=\"4.5\" stroke-linejoin=\"round\"/><g stroke=\"#BE185D\" stroke-width=\"4.5\" stroke-linejoin=\"round\"><path d=\"M90 158 C70 174 62 198 76 208 C88 214 96 192 98 164 Z\" fill=\"#F9A8D4\"/><path d=\"M108 164 C100 186 102 208 112 212 C122 214 122 188 118 166 Z\" fill=\"#FBCFE8\"/><path d=\"M132 164 C126 188 126 214 136 212 C146 208 144 186 138 164 Z\" fill=\"#FBCFE8\"/><path d=\"M150 158 C144 192 152 214 164 208 C178 198 170 174 150 158 Z\" fill=\"#F9A8D4\"/></g><ellipse cx=\"120\" cy=\"28\" rx=\"13\" ry=\"8\" fill=\"#F472B6\" stroke=\"#BE185D\" stroke-width=\"4\"/><path d=\"M120 30 C158 38 176 76 172 118 C168 152 148 168 120 168 C92 168 72 152 68 118 C64 76 82 38 120 30 Z\" fill=\"#FB7185\" stroke=\"#BE185D\" stroke-width=\"5.5\" stroke-linejoin=\"round\"/><ellipse cx=\"120\" cy=\"122\" rx=\"38\" ry=\"38\" fill=\"#FFE4E6\" opacity=\"0.84\"/><path d=\"M94 112 Q107 124 120 112 Q133 124 146 112 M98 134 Q110 146 120 134 Q130 146 142 134\" fill=\"none\" stroke=\"#F59E0B\" stroke-width=\"4.5\" stroke-linecap=\"round\" opacity=\"0.88\"/><circle cx=\"96\" cy=\"68\" r=\"12\" fill=\"#FFFFFF\" stroke=\"#5C3A21\" stroke-width=\"3.5\"/><circle cx=\"96\" cy=\"65\" r=\"6.5\" fill=\"#2E241E\"/><circle cx=\"93\" cy=\"62\" r=\"2.6\" fill=\"#FFF\"/><circle cx=\"144\" cy=\"68\" r=\"12\" fill=\"#FFFFFF\" stroke=\"#5C3A21\" stroke-width=\"3.5\"/><circle cx=\"144\" cy=\"65\" r=\"6.5\" fill=\"#2E241E\"/><circle cx=\"141\" cy=\"62\" r=\"2.6\" fill=\"#FFF\"/><ellipse cx=\"82\" cy=\"84\" rx=\"8.5\" ry=\"5\" fill=\"#F472B6\" opacity=\"0.85\"/><ellipse cx=\"158\" cy=\"84\" rx=\"8.5\" ry=\"5\" fill=\"#F472B6\" opacity=\"0.85\"/><path d=\"M112 78 Q120 86 128 78\" fill=\"none\" stroke=\"#5C3A21\" stroke-width=\"3.8\" stroke-linecap=\"round\"/></svg>", "skel": "<svg viewBox=\"0 0 240 240\" fill=\"none\" stroke=\"#5C3A21\" stroke-width=\"13\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M120 30 L82 70 L158 70 Z\"/><rect x=\"78\" y=\"70\" width=\"84\" height=\"84\" rx=\"8\"/><line x1=\"120\" y1=\"70\" x2=\"120\" y2=\"154\"/><line x1=\"78\" y1=\"112\" x2=\"162\" y2=\"112\"/><g stroke=\"#EA580C\" stroke-width=\"15\"><line x1=\"78\" y1=\"176\" x2=\"66\" y2=\"200\"/><line x1=\"106\" y1=\"178\" x2=\"108\" y2=\"200\"/><line x1=\"136\" y1=\"178\" x2=\"140\" y2=\"200\"/><line x1=\"164\" y1=\"176\" x2=\"178\" y2=\"200\"/></g></svg>", "simple": "<svg viewBox=\"0 0 240 240\"><path d=\"M120 30 L160 74 L80 74 Z\" fill=\"#FDA4AF\" stroke=\"#9F1239\" stroke-width=\"5.5\" stroke-linejoin=\"round\"/><circle cx=\"108\" cy=\"56\" r=\"4.5\" fill=\"#5C3A21\"/><rect x=\"76\" y=\"74\" width=\"88\" height=\"82\" rx=\"20\" fill=\"#FECDD3\" stroke=\"#9F1239\" stroke-width=\"5.5\"/><line x1=\"120\" y1=\"76\" x2=\"120\" y2=\"154\" stroke=\"#E11D48\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"78\" y1=\"115\" x2=\"162\" y2=\"115\" stroke=\"#E11D48\" stroke-width=\"5\" stroke-linecap=\"round\"/><g fill=\"#FBBF24\" stroke=\"#B45309\" stroke-width=\"4\"><ellipse cx=\"76\" cy=\"186\" rx=\"9\" ry=\"18\" transform=\"rotate(16 76 186)\"/><ellipse cx=\"106\" cy=\"189\" rx=\"8\" ry=\"17\" transform=\"rotate(4 106 189)\"/><ellipse cx=\"134\" cy=\"189\" rx=\"8\" ry=\"17\" transform=\"rotate(-5 134 189)\"/><ellipse cx=\"164\" cy=\"186\" rx=\"9\" ry=\"18\" transform=\"rotate(-16 164 186)\"/></g></svg>", "notes": ["頭向上、尾向下跳水嘅粉紅小金魚，搖住四條可愛魚尾！", "簡化圖畫：魚頭、田字魚鱗肚仔同下面四條小尾鰭！", "轉成初步筆畫：下面橘色四點就係魚尾「灬」！", "排整齊就變成標準香港繁體「魚」字 ⭐"], "shapeGroup": "four-dots"}, {"id": "horse", "char": "馬", "cat": "animal", "flashCat": "animal", "en": "Horse", "emoji": "🐴", "sfx": "horse", "phrase": "馬，跑得好快嘅「馬」仔。", "note": "下面四點「灬」，就係馬仔噠噠跑嘅四隻腳！", "highlight": {"type": "dots", "x": 120, "y": 186, "w": 146, "h": 42}, "illus": "<svg viewBox=\"0 0 240 240\"><ellipse cx=\"122\" cy=\"204\" rx=\"82\" ry=\"11\" fill=\"#E6DCD0\" opacity=\"0.75\"/><!-- Flowing pink mane --><path d=\"M132 38 C164 42 178 66 174 96 C164 94 156 96 146 94 Z\" fill=\"#F472B6\" stroke=\"#9D174D\" stroke-width=\"4.5\" stroke-linejoin=\"round\"/><!-- Cute flowing pink tail --><path d=\"M180 112 C210 116 214 148 196 170 C186 154 192 134 176 126 Z\" fill=\"#F472B6\" stroke=\"#9D174D\" stroke-width=\"4.5\" stroke-linejoin=\"round\"/><!-- Cute pony ears --><path d=\"M114 44 L126 20 L138 44 Z\" fill=\"#FDBA74\" stroke=\"#9A3412\" stroke-width=\"4.5\" stroke-linejoin=\"round\"/><!-- Pony head + neck + plump body --><path d=\"M74 62 C78 40 108 36 138 44 L144 102 L176 102 C194 102 198 134 184 156 L76 156 L76 102 C54 104 46 86 56 72 Z\" fill=\"#FED7AA\" stroke=\"#9A3412\" stroke-width=\"5.5\" stroke-linejoin=\"round\"/><!-- Rosy muzzle & sweet eye --><circle cx=\"96\" cy=\"68\" r=\"8\" fill=\"#FFF\" stroke=\"#5C3A21\" stroke-width=\"3\"/><circle cx=\"94\" cy=\"68\" r=\"4.5\" fill=\"#2E241E\"/><circle cx=\"92\" cy=\"66\" r=\"1.8\" fill=\"#FFF\"/><ellipse cx=\"78\" cy=\"84\" rx=\"7\" ry=\"4.5\" fill=\"#F9A8D4\" opacity=\"0.85\"/><path d=\"M58 86 Q66 94 74 88\" fill=\"none\" stroke=\"#5C3A21\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><!-- Cute pink saddle heart --><rect x=\"114\" y=\"102\" width=\"44\" height=\"32\" rx=\"14\" fill=\"#FBCFE8\" stroke=\"#DB2777\" stroke-width=\"3.5\"/><!-- 4 cute running legs with hooves (matches 灬!) --><g fill=\"#FDBA74\" stroke=\"#9A3412\" stroke-width=\"4.5\"><rect x=\"76\" y=\"156\" width=\"16\" height=\"44\" rx=\"8\"/><rect x=\"104\" y=\"156\" width=\"16\" height=\"44\" rx=\"8\"/><rect x=\"134\" y=\"156\" width=\"16\" height=\"44\" rx=\"8\"/><rect x=\"162\" y=\"156\" width=\"16\" height=\"44\" rx=\"8\"/></g><g fill=\"#7C2D12\"><rect x=\"76\" y=\"188\" width=\"16\" height=\"12\" rx=\"5\"/><rect x=\"104\" y=\"188\" width=\"16\" height=\"12\" rx=\"5\"/><rect x=\"134\" y=\"188\" width=\"16\" height=\"12\" rx=\"5\"/><rect x=\"162\" y=\"188\" width=\"16\" height=\"12\" rx=\"5\"/></g></svg>", "skel": "<svg viewBox=\"0 0 240 240\" fill=\"none\" stroke=\"#5C3A21\" stroke-width=\"13\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M84 44 L152 44 M84 44 L84 148 M84 78 L148 78 M84 112 L148 112 M122 44 L122 148\"/><path d=\"M84 148 L174 148 C184 148 182 176 174 196\"/><g stroke=\"#EA580C\" stroke-width=\"15\"><line x1=\"74\" y1=\"176\" x2=\"62\" y2=\"200\"/><line x1=\"102\" y1=\"178\" x2=\"104\" y2=\"200\"/><line x1=\"130\" y1=\"178\" x2=\"134\" y2=\"200\"/><line x1=\"154\" y1=\"176\" x2=\"164\" y2=\"200\"/></g></svg>", "simple": "<svg viewBox=\"0 0 240 240\"><rect x=\"82\" y=\"44\" width=\"70\" height=\"104\" rx=\"14\" fill=\"#FED7AA\" stroke=\"#9A3412\" stroke-width=\"7\"/><line x1=\"84\" y1=\"78\" x2=\"150\" y2=\"78\" stroke=\"#9A3412\" stroke-width=\"6\"/><line x1=\"84\" y1=\"112\" x2=\"150\" y2=\"112\" stroke=\"#9A3412\" stroke-width=\"6\"/><line x1=\"122\" y1=\"46\" x2=\"122\" y2=\"146\" stroke=\"#9A3412\" stroke-width=\"6\"/><path d=\"M82 148 L176 148 C186 148 184 176 176 196\" fill=\"none\" stroke=\"#9A3412\" stroke-width=\"9\" stroke-linecap=\"round\"/><g fill=\"#F97316\" stroke=\"#9A3412\" stroke-width=\"3.5\"><rect x=\"66\" y=\"172\" width=\"14\" height=\"30\" rx=\"7\" transform=\"rotate(14 73 187)\"/><rect x=\"98\" y=\"174\" width=\"14\" height=\"28\" rx=\"7\"/><rect x=\"128\" y=\"174\" width=\"14\" height=\"28\" rx=\"7\"/><rect x=\"154\" y=\"172\" width=\"14\" height=\"30\" rx=\"7\" transform=\"rotate(-14 161 187)\"/></g></svg>", "notes": ["飄住粉紅馬鬃、四隻小腳噠噠跑嘅可愛小馬仔！", "拎走表情簡化：馬頭、三條馬鬃、馬身同四隻跑緊嘅小腳！", "轉成初步筆畫：下面四點「灬」就係馬仔四隻腳！", "排整齊就變成標準香港繁體「馬」字 ⭐"], "shapeGroup": "four-dots"}, {"id": "sheep", "char": "羊", "cat": "animal", "flashCat": "animal", "en": "Sheep", "emoji": "🐑", "sfx": "sheep", "phrase": "羊，咩咩叫嘅綿「羊」。", "note": "頂頭嗰對彎彎角「䒑」，就係綿羊嘅羊角！", "highlight": {"type": "top", "x": 120, "y": 58, "w": 108, "h": 40}, "illus": "<svg viewBox=\"0 0 240 240\"><!-- Cute curled golden horns at top --><path d=\"M88 64 C62 38 40 58 54 84 C62 98 80 94 82 82\" fill=\"none\" stroke=\"#F59E0B\" stroke-width=\"15\" stroke-linecap=\"round\"/><path d=\"M152 64 C178 38 200 58 186 84 C178 98 160 94 158 82\" fill=\"none\" stroke=\"#F59E0B\" stroke-width=\"15\" stroke-linecap=\"round\"/><!-- Cute floppy pink ears --><ellipse cx=\"58\" cy=\"118\" rx=\"20\" ry=\"11\" fill=\"#FBCFE8\" stroke=\"#9D174D\" stroke-width=\"4.5\" transform=\"rotate(-18 58 118)\"/><ellipse cx=\"182\" cy=\"118\" rx=\"20\" ry=\"11\" fill=\"#FBCFE8\" stroke=\"#9D174D\" stroke-width=\"4.5\" transform=\"rotate(18 182 118)\"/><!-- Soft sheep face --><ellipse cx=\"120\" cy=\"138\" rx=\"56\" ry=\"62\" fill=\"#FFF1F2\" stroke=\"#9D174D\" stroke-width=\"5\"/><!-- Fluffy cloud wool hair on top --><g fill=\"#FFFFFF\" stroke=\"#CBD5E1\" stroke-width=\"4.5\"><circle cx=\"88\" cy=\"76\" r=\"22\"/><circle cx=\"152\" cy=\"76\" r=\"22\"/><circle cx=\"120\" cy=\"68\" r=\"26\"/></g><circle cx=\"98\" cy=\"126\" r=\"8\" fill=\"#2E241E\"/><circle cx=\"95\" cy=\"123\" r=\"2.8\" fill=\"#FFF\"/><circle cx=\"142\" cy=\"126\" r=\"8\" fill=\"#2E241E\"/><circle cx=\"139\" cy=\"123\" r=\"2.8\" fill=\"#FFF\"/><ellipse cx=\"82\" cy=\"144\" rx=\"10\" ry=\"6\" fill=\"#F9A8D4\" opacity=\"0.85\"/><ellipse cx=\"158\" cy=\"144\" rx=\"10\" ry=\"6\" fill=\"#F9A8D4\" opacity=\"0.85\"/><path d=\"M110 154 L120 164 L130 154 M120 164 L120 176\" fill=\"none\" stroke=\"#9D174D\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "skel": "<svg viewBox=\"0 0 240 240\" fill=\"none\" stroke=\"#5C3A21\" stroke-width=\"14\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M84 40 Q100 68 120 74 Q140 68 156 40\" stroke=\"#EA580C\"/><line x1=\"72\" y1=\"86\" x2=\"168\" y2=\"86\"/><line x1=\"82\" y1=\"122\" x2=\"158\" y2=\"122\"/><line x1=\"60\" y1=\"160\" x2=\"180\" y2=\"160\"/><line x1=\"120\" y1=\"74\" x2=\"120\" y2=\"204\"/></svg>", "simple": "<svg viewBox=\"0 0 240 240\"><path d=\"M80 40 Q98 70 120 76 Q142 70 160 40\" fill=\"none\" stroke=\"#F59E0B\" stroke-width=\"14\" stroke-linecap=\"round\"/><ellipse cx=\"120\" cy=\"136\" rx=\"56\" ry=\"56\" fill=\"#FFF1F2\" stroke=\"#9D174D\" stroke-width=\"6\"/><line x1=\"74\" y1=\"88\" x2=\"166\" y2=\"88\" stroke=\"#5C3A21\" stroke-width=\"10\" stroke-linecap=\"round\"/><line x1=\"84\" y1=\"124\" x2=\"156\" y2=\"124\" stroke=\"#5C3A21\" stroke-width=\"10\" stroke-linecap=\"round\"/><line x1=\"62\" y1=\"160\" x2=\"178\" y2=\"160\" stroke=\"#5C3A21\" stroke-width=\"10\" stroke-linecap=\"round\"/><line x1=\"120\" y1=\"76\" x2=\"120\" y2=\"204\" stroke=\"#5C3A21\" stroke-width=\"10\" stroke-linecap=\"round\"/></svg>", "notes": ["毛茸茸軟綿綿、頂頭有對彎彎羊角嘅可愛小綿羊！", "拎走棉花毛簡化：一對彎羊角加羊面三橫同長鼻樑！", "轉成初步筆畫：頂頭「䒑」就係羊角！", "排整齊就變成標準香港繁體「羊」字 ⭐"], "shapeGroup": "horns"}, {"id": "bird", "char": "鳥", "cat": "animal", "flashCat": "animal", "en": "Bird", "emoji": "🐦", "sfx": "bird", "phrase": "鳥，吱吱叫嘅小「鳥」，即係雀仔呀！", "note": "下面四點「灬」，就係雀仔靚靚嘅尾巴羽毛！", "highlight": {"type": "dots", "x": 120, "y": 186, "w": 146, "h": 42}, "illus": "<svg viewBox=\"0 0 240 240\"><!-- Cute head tuft feather --><path d=\"M124 26 Q106 34 110 52\" fill=\"none\" stroke=\"#EC4899\" stroke-width=\"10\" stroke-linecap=\"round\"/><!-- Sunny yellow beak --><path d=\"M74 74 L44 86 L74 98 Z\" fill=\"#FBBF24\" stroke=\"#B45309\" stroke-width=\"4.5\" stroke-linejoin=\"round\"/><!-- 4 pretty tail feathers at bottom (matches 灬!) --><g fill=\"#FDE047\" stroke=\"#B45309\" stroke-width=\"4\"><ellipse cx=\"76\" cy=\"186\" rx=\"9\" ry=\"18\" transform=\"rotate(18 76 186)\"/><ellipse cx=\"106\" cy=\"190\" rx=\"8.5\" ry=\"17\" transform=\"rotate(5 106 190)\"/><ellipse cx=\"134\" cy=\"190\" rx=\"8.5\" ry=\"17\" transform=\"rotate(-5 134 190)\"/><ellipse cx=\"164\" cy=\"186\" rx=\"9\" ry=\"18\" transform=\"rotate(-18 164 186)\"/></g><!-- Plump pastel sky-blue & pink bird body --><path d=\"M74 84 C74 54 100 48 128 48 C158 48 172 72 168 106 C188 112 194 140 176 160 C162 172 128 172 96 170 C74 168 68 144 74 114 Z\" fill=\"#7DD3FC\" stroke=\"#0369A1\" stroke-width=\"5.5\" stroke-linejoin=\"round\"/><!-- Cute pink wing --><path d=\"M104 118 C132 108 160 124 152 150 C140 162 104 154 104 118 Z\" fill=\"#F9A8D4\" stroke=\"#BE185D\" stroke-width=\"4.5\" stroke-linejoin=\"round\"/><!-- Big kawaii eye & blush --><circle cx=\"104\" cy=\"78\" r=\"12\" fill=\"#FFF\" stroke=\"#334155\" stroke-width=\"3.5\"/><circle cx=\"101\" cy=\"78\" r=\"6.5\" fill=\"#1E293B\"/><circle cx=\"98\" cy=\"75\" r=\"2.4\" fill=\"#FFF\"/><ellipse cx=\"94\" cy=\"96\" rx=\"8\" ry=\"4.5\" fill=\"#F472B6\" opacity=\"0.8\"/></svg>", "skel": "<svg viewBox=\"0 0 240 240\" fill=\"none\" stroke=\"#5C3A21\" stroke-width=\"13\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M118 32 L106 54\"/><path d=\"M84 54 L152 54 L152 108 L84 108 Z\"/><circle cx=\"110\" cy=\"78\" r=\"7\" fill=\"#5C3A21\"/><path d=\"M84 108 L84 156 L176 156 C186 156 182 180 174 196\"/><g stroke=\"#EA580C\" stroke-width=\"15\"><line x1=\"76\" y1=\"176\" x2=\"64\" y2=\"200\"/><line x1=\"104\" y1=\"178\" x2=\"106\" y2=\"200\"/><line x1=\"132\" y1=\"178\" x2=\"136\" y2=\"200\"/><line x1=\"158\" y1=\"176\" x2=\"170\" y2=\"200\"/></g></svg>", "simple": "<svg viewBox=\"0 0 240 240\"><line x1=\"120\" y1=\"30\" x2=\"108\" y2=\"54\" stroke=\"#0369A1\" stroke-width=\"10\" stroke-linecap=\"round\"/><rect x=\"82\" y=\"54\" width=\"72\" height=\"56\" rx=\"14\" fill=\"#BAE6FD\" stroke=\"#0369A1\" stroke-width=\"6.5\"/><circle cx=\"108\" cy=\"80\" r=\"7\" fill=\"#1E293B\"/><path d=\"M82 110 L82 156 L174 156 C186 156 182 180 174 196\" fill=\"none\" stroke=\"#0369A1\" stroke-width=\"9\" stroke-linecap=\"round\"/><g fill=\"#F59E0B\" stroke=\"#B45309\" stroke-width=\"3.5\"><rect x=\"66\" y=\"174\" width=\"14\" height=\"26\" rx=\"7\" transform=\"rotate(16 73 187)\"/><rect x=\"98\" y=\"176\" width=\"13\" height=\"25\" rx=\"6.5\"/><rect x=\"128\" y=\"176\" width=\"13\" height=\"25\" rx=\"6.5\"/><rect x=\"156\" y=\"174\" width=\"14\" height=\"26\" rx=\"7\" transform=\"rotate(-16 163 187)\"/></g></svg>", "notes": ["頭頂有條可愛呆毛、下面有靚靚四片尾羽嘅胖嘟嘟小雀仔！", "簡化雀仔輪廓：頭頂呆毛、圓身軀同下面四條尾羽！", "轉成初步筆畫：下面四點「灬」就係靚靚尾羽！", "排整齊就變成標準香港繁體「鳥」字 ⭐"], "shapeGroup": "four-dots"}, {"id": "turtle", "char": "龜", "cat": "animal", "flashCat": "animal", "en": "Turtle", "emoji": "🐢", "sfx": "turtle", "phrase": "龜，行得好慢嘅烏「龜」。", "note": "頂頭龜仔頭、右邊有格仔龜殼，左邊伸出小龜腳", "highlight": {"type": "box", "x": 148, "y": 128, "w": 66, "h": 90}, "illus": "<svg viewBox=\"0 0 240 240\"><!-- Little cute feet on left (matches 龜's left claws!) --><ellipse cx=\"66\" cy=\"108\" rx=\"22\" ry=\"13\" fill=\"#86EFAC\" stroke=\"#15803D\" stroke-width=\"4.5\" transform=\"rotate(-12 66 108)\"/><ellipse cx=\"66\" cy=\"160\" rx=\"22\" ry=\"13\" fill=\"#86EFAC\" stroke=\"#15803D\" stroke-width=\"4.5\" transform=\"rotate(12 66 160)\"/><!-- Cute curling tail at bottom --><path d=\"M132 184 Q150 212 190 202\" fill=\"none\" stroke=\"#4ADE80\" stroke-width=\"14\" stroke-linecap=\"round\"/><path d=\"M132 184 Q150 212 190 202\" fill=\"none\" stroke=\"#15803D\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><!-- Cute smiling turtle head at top --><ellipse cx=\"104\" cy=\"52\" rx=\"26\" ry=\"22\" fill=\"#86EFAC\" stroke=\"#15803D\" stroke-width=\"5\"/><circle cx=\"94\" cy=\"48\" r=\"5\" fill=\"#1E293B\"/><circle cx=\"92\" cy=\"46\" r=\"1.8\" fill=\"#FFF\"/><circle cx=\"114\" cy=\"48\" r=\"5\" fill=\"#1E293B\"/><circle cx=\"112\" cy=\"46\" r=\"1.8\" fill=\"#FFF\"/><ellipse cx=\"86\" cy=\"58\" rx=\"5.5\" ry=\"3.2\" fill=\"#F9A8D4\" opacity=\"0.85\"/><path d=\"M98 58 Q104 64 110 58\" fill=\"none\" stroke=\"#15803D\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><!-- Plump patterned turtle shell on right --><rect x=\"86\" y=\"76\" width=\"98\" height=\"112\" rx=\"44\" fill=\"#4ADE80\" stroke=\"#15803D\" stroke-width=\"5.5\"/><rect x=\"102\" y=\"92\" width=\"66\" height=\"80\" rx=\"28\" fill=\"#FDE68A\" stroke=\"#15803D\" stroke-width=\"4\"/><line x1=\"135\" y1=\"92\" x2=\"135\" y2=\"172\" stroke=\"#15803D\" stroke-width=\"4\"/><line x1=\"102\" y1=\"132\" x2=\"168\" y2=\"132\" stroke=\"#15803D\" stroke-width=\"4\"/></svg>", "skel": "<svg viewBox=\"0 0 240 240\" fill=\"none\" stroke=\"#5C3A21\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M88 42 Q128 38 118 68\"/><path d=\"M58 92 L112 92 L112 174 L58 174\"/><rect x=\"116\" y=\"76\" width=\"58\" height=\"98\" rx=\"12\" stroke=\"#E07A5F\"/><line x1=\"116\" y1=\"124\" x2=\"174\" y2=\"124\" stroke=\"#E07A5F\"/><path d=\"M116 174 L116 196 C116 208 188 208 192 194\"/></svg>", "simple": "<svg viewBox=\"0 0 240 240\"><path d=\"M88 44 Q126 38 118 68\" fill=\"none\" stroke=\"#15803D\" stroke-width=\"10\" stroke-linecap=\"round\"/><path d=\"M60 94 L112 94 L112 174 L60 174\" fill=\"#DCFCE7\" stroke=\"#15803D\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"116\" y=\"78\" width=\"58\" height=\"96\" rx=\"14\" fill=\"#FEF08A\" stroke=\"#CA8A04\" stroke-width=\"7\"/><line x1=\"116\" y1=\"126\" x2=\"174\" y2=\"126\" stroke=\"#CA8A04\" stroke-width=\"6\"/><path d=\"M116 174 L116 196 C116 208 188 208 192 194\" fill=\"none\" stroke=\"#15803D\" stroke-width=\"9\" stroke-linecap=\"round\"/></svg>", "notes": ["頭向上慢慢爬、右邊背住格仔大龜殼嘅可愛小烏龜！", "簡化烏龜輪廓：頂頭龜仔頭、左小腳、右格仔殼同底彎尾！", "轉成初步筆畫：右邊方格就係龜殼，底鉤係龜尾！", "排整齊就變成標準香港繁體「龜」字 ⭐"], "shapeGroup": "distinct"}, {"id": "cow", "char": "牛", "cat": "animal", "flashCat": "animal", "en": "Cow", "emoji": "🐮", "sfx": "cow", "phrase": "牛，哞哞叫嘅大黃「牛」。", "note": "上面一對大牛角彎向上，中間係長長嘅牛鼻", "highlight": {"type": "top", "x": 120, "y": 66, "w": 124, "h": 46}, "illus": "<svg viewBox=\"0 0 240 240\"><!-- Big curved horns at top --><path d=\"M84 82 C54 74 42 46 56 28\" fill=\"none\" stroke=\"#FBBF24\" stroke-width=\"15\" stroke-linecap=\"round\"/><path d=\"M156 82 C186 74 198 46 184 28\" fill=\"none\" stroke=\"#FBBF24\" stroke-width=\"15\" stroke-linecap=\"round\"/><!-- Floppy ears --><ellipse cx=\"56\" cy=\"108\" rx=\"24\" ry=\"12\" fill=\"#FFFDF9\" stroke=\"#5C3A21\" stroke-width=\"4.5\" transform=\"rotate(-14 56 108)\"/><ellipse cx=\"184\" cy=\"108\" rx=\"24\" ry=\"12\" fill=\"#FFFDF9\" stroke=\"#5C3A21\" stroke-width=\"4.5\" transform=\"rotate(14 184 108)\"/><!-- Cute cream dairy cow face --><path d=\"M72 82 L168 82 L160 168 Q120 198 80 168 Z\" fill=\"#FFFDF9\" stroke=\"#5C3A21\" stroke-width=\"5.5\" stroke-linejoin=\"round\"/><!-- Cute cocoa spot --><path d=\"M74 84 L112 84 C112 104 92 114 74 108 Z\" fill=\"#92400E\" opacity=\"0.8\"/><circle cx=\"96\" cy=\"118\" r=\"8\" fill=\"#2E241E\"/><circle cx=\"93\" cy=\"115\" r=\"2.6\" fill=\"#FFF\"/><circle cx=\"144\" cy=\"118\" r=\"8\" fill=\"#2E241E\"/><circle cx=\"141\" cy=\"115\" r=\"2.6\" fill=\"#FFF\"/><!-- Plump pink cow nose --><ellipse cx=\"120\" cy=\"162\" rx=\"44\" ry=\"28\" fill=\"#FBCFE8\" stroke=\"#9D174D\" stroke-width=\"4.5\"/><circle cx=\"104\" cy=\"158\" r=\"6\" fill=\"#9D174D\"/><circle cx=\"136\" cy=\"158\" r=\"6\" fill=\"#9D174D\"/><path d=\"M112 174 Q120 180 128 174\" fill=\"none\" stroke=\"#9D174D\" stroke-width=\"3.5\" stroke-linecap=\"round\"/></svg>", "skel": "<svg viewBox=\"0 0 240 240\" fill=\"none\" stroke=\"#5C3A21\" stroke-width=\"15\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M62 46 Q88 100 120 96 Q152 100 178 46\" stroke=\"#EA580C\"/><line x1=\"56\" y1=\"142\" x2=\"184\" y2=\"142\"/><line x1=\"120\" y1=\"42\" x2=\"120\" y2=\"206\"/></svg>", "simple": "<svg viewBox=\"0 0 240 240\"><path d=\"M74 92 L166 92 L156 176 Q120 196 84 176 Z\" fill=\"#FFF1F2\" stroke=\"#F472B6\" stroke-width=\"5\" opacity=\"0.8\"/><path d=\"M60 44 Q86 100 120 96 Q154 100 180 44\" fill=\"none\" stroke=\"#F59E0B\" stroke-width=\"14\" stroke-linecap=\"round\"/><line x1=\"54\" y1=\"142\" x2=\"186\" y2=\"142\" stroke=\"#78350F\" stroke-width=\"13\" stroke-linecap=\"round\"/><line x1=\"120\" y1=\"42\" x2=\"120\" y2=\"206\" stroke=\"#78350F\" stroke-width=\"13\" stroke-linecap=\"round\"/></svg>", "notes": ["頂頭有對彎向上大牛角、粉紅大鼻哥嘅可愛小乳牛！", "拎走表情簡化：上面彎彎牛角、左右大耳同長鼻樑！", "轉成初步筆畫：牛角變撇橫，耳仔變長橫，鼻樑變一棟！", "排整齊就變成標準香港繁體「牛」字 ⭐"], "shapeGroup": "horns"}, {"id": "elephant", "char": "象", "cat": "animal", "flashCat": "animal", "en": "Elephant", "emoji": "🐘", "sfx": "elephant", "phrase": "象，有條長長鼻嘅大「象」。", "note": "最搶眼係頂頭嗰條長長象鼻，同下面粗粗四條腿", "highlight": {"type": "top", "x": 112, "y": 66, "w": 92, "h": 44}, "illus": "<svg viewBox=\"0 0 240 240\"><ellipse cx=\"122\" cy=\"204\" rx=\"80\" ry=\"11\" fill=\"#E6DCD0\" opacity=\"0.75\"/><!-- Cute uplifted curling trunk at top (matches 象 top!) --><path d=\"M98 76 C64 70 50 48 76 32 C98 20 116 38 118 66\" fill=\"none\" stroke=\"#C4B5FD\" stroke-width=\"24\" stroke-linecap=\"round\"/><path d=\"M98 76 C64 70 50 48 76 32 C98 20 116 38 118 66\" fill=\"none\" stroke=\"#6D28D9\" stroke-width=\"5\" stroke-linecap=\"round\"/><!-- Cute round legs --><rect x=\"78\" y=\"158\" width=\"24\" height=\"44\" rx=\"11\" fill=\"#A78BFA\" stroke=\"#5B21B6\" stroke-width=\"4.5\"/><rect x=\"144\" y=\"158\" width=\"24\" height=\"44\" rx=\"11\" fill=\"#A78BFA\" stroke=\"#5B21B6\" stroke-width=\"4.5\"/><!-- Plump pastel lavender elephant body --><ellipse cx=\"126\" cy=\"126\" rx=\"64\" ry=\"52\" fill=\"#C4B5FD\" stroke=\"#5B21B6\" stroke-width=\"5.5\"/><!-- Cute big pink inner ear --><ellipse cx=\"144\" cy=\"112\" rx=\"28\" ry=\"34\" fill=\"#FBCFE8\" stroke=\"#9D174D\" stroke-width=\"4.5\"/><!-- Sweet eye & blush --><circle cx=\"94\" cy=\"98\" r=\"8\" fill=\"#FFF\" stroke=\"#334155\" stroke-width=\"3\"/><circle cx=\"92\" cy=\"98\" r=\"4.5\" fill=\"#1E293B\"/><circle cx=\"90\" cy=\"96\" r=\"1.8\" fill=\"#FFF\"/><ellipse cx=\"86\" cy=\"114\" rx=\"7\" ry=\"4\" fill=\"#F472B6\" opacity=\"0.8\"/><!-- Tiny white tusk & cute tail --><path d=\"M72 118 Q54 126 50 114\" fill=\"none\" stroke=\"#FFFDF9\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M188 128 Q208 142 200 166\" fill=\"none\" stroke=\"#5B21B6\" stroke-width=\"5.5\" stroke-linecap=\"round\"/></svg>", "skel": "<svg viewBox=\"0 0 240 240\" fill=\"none\" stroke=\"#5C3A21\" stroke-width=\"13\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M110 30 L82 62 L138 62 Z\" stroke=\"#E07A5F\"/><rect x=\"72\" y=\"72\" width=\"96\" height=\"36\" rx=\"8\"/><path d=\"M120 108 Q82 144 64 176\"/><path d=\"M120 120 C148 142 150 184 126 204\"/><path d=\"M142 138 Q166 168 186 190\"/></svg>", "simple": "<svg viewBox=\"0 0 240 240\"><path d=\"M110 30 L80 64 L140 64 Z\" fill=\"#FBCFE8\" stroke=\"#9D174D\" stroke-width=\"7\" stroke-linejoin=\"round\"/><rect x=\"72\" y=\"72\" width=\"96\" height=\"38\" rx=\"12\" fill=\"#DDD6FE\" stroke=\"#5B21B6\" stroke-width=\"7\"/><path d=\"M120 110 Q84 144 64 176\" fill=\"none\" stroke=\"#5B21B6\" stroke-width=\"11\" stroke-linecap=\"round\"/><path d=\"M120 120 C148 142 150 184 126 204\" fill=\"none\" stroke=\"#5B21B6\" stroke-width=\"11\" stroke-linecap=\"round\"/><path d=\"M142 138 Q166 168 186 190\" fill=\"none\" stroke=\"#5B21B6\" stroke-width=\"11\" stroke-linecap=\"round\"/></svg>", "notes": ["捲起長長象鼻喺頂頭、大耳仔嘅粉紫可愛小象！", "簡化小象輪廓：頂頭長鼻、圓頭仔同粗粗四條大象腿！", "轉成初步筆畫：頂頭斜角係長象鼻，下面係大象身同腿！", "排整齊就變成標準香港繁體「象」字 ⭐"], "shapeGroup": "distinct"}, {"id": "caterpillar", "char": "蟲", "cat": "animal", "flashCat": "animal", "en": "Caterpillar", "emoji": "🐛", "sfx": "caterpillar", "phrase": "蟲，爬嚟爬去嘅毛毛「蟲」呀！", "note": "三隻圓碌碌小毛毛蟲疊埋一齊，就變做繁體「蟲」字！", "highlight": {"type": "box", "x": 120, "y": 122, "w": 152, "h": 150}, "illus": "<svg viewBox=\"0 0 240 240\"><ellipse cx=\"120\" cy=\"206\" rx=\"92\" ry=\"12\" fill=\"#DCFCE7\" opacity=\"0.9\"/><!-- Top cute caterpillar (leads the trio!) --><g transform=\"translate(0,-6)\"><path d=\"M96 42 Q88 26 84 24 M110 40 Q112 24 116 22\" fill=\"none\" stroke=\"#15803D\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><circle cx=\"84\" cy=\"23\" r=\"4\" fill=\"#F472B6\"/><circle cx=\"116\" cy=\"21\" r=\"4\" fill=\"#F472B6\"/><circle cx=\"154\" cy=\"70\" r=\"15\" fill=\"#86EFAC\" stroke=\"#15803D\" stroke-width=\"4\"/><circle cx=\"132\" cy=\"64\" r=\"17\" fill=\"#4ADE80\" stroke=\"#15803D\" stroke-width=\"4\"/><circle cx=\"104\" cy=\"62\" r=\"20\" fill=\"#86EFAC\" stroke=\"#15803D\" stroke-width=\"4\"/><circle cx=\"97\" cy=\"59\" r=\"3.5\" fill=\"#1E293B\"/><circle cx=\"110\" cy=\"59\" r=\"3.5\" fill=\"#1E293B\"/><ellipse cx=\"91\" cy=\"66\" rx=\"4.2\" ry=\"2.5\" fill=\"#F9A8D4\"/><ellipse cx=\"115\" cy=\"66\" rx=\"4.2\" ry=\"2.5\" fill=\"#F9A8D4\"/><path d=\"M100 68 Q104 72 108 68\" fill=\"none\" stroke=\"#1E293B\" stroke-width=\"2.8\" stroke-linecap=\"round\"/><circle cx=\"126\" cy=\"83\" r=\"4\" fill=\"#FBBF24\" stroke=\"#B45309\" stroke-width=\"2\"/><circle cx=\"144\" cy=\"86\" r=\"4\" fill=\"#FBBF24\" stroke=\"#B45309\" stroke-width=\"2\"/></g><!-- Bottom-left cute caterpillar (pinkish-peach buddy!) --><g transform=\"translate(-44, 86)\"><path d=\"M94 44 Q86 30 82 28 M108 42 Q110 28 114 26\" fill=\"none\" stroke=\"#9D174D\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><circle cx=\"82\" cy=\"27\" r=\"3.8\" fill=\"#FBBF24\"/><circle cx=\"114\" cy=\"25\" r=\"3.8\" fill=\"#FBBF24\"/><circle cx=\"148\" cy=\"74\" r=\"14\" fill=\"#FBCFE8\" stroke=\"#9D174D\" stroke-width=\"4\"/><circle cx=\"126\" cy=\"68\" r=\"16\" fill=\"#F9A8D4\" stroke=\"#9D174D\" stroke-width=\"4\"/><circle cx=\"100\" cy=\"64\" r=\"19\" fill=\"#FBCFE8\" stroke=\"#9D174D\" stroke-width=\"4\"/><circle cx=\"93\" cy=\"61\" r=\"3.3\" fill=\"#1E293B\"/><circle cx=\"106\" cy=\"61\" r=\"3.3\" fill=\"#1E293B\"/><ellipse cx=\"88\" cy=\"68\" rx=\"4\" ry=\"2.4\" fill=\"#FB7185\" opacity=\"0.7\"/><ellipse cx=\"111\" cy=\"68\" rx=\"4\" ry=\"2.4\" fill=\"#FB7185\" opacity=\"0.7\"/><path d=\"M96 69 Q100 73 104 69\" fill=\"none\" stroke=\"#1E293B\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><circle cx=\"120\" cy=\"86\" r=\"3.8\" fill=\"#FBBF24\" stroke=\"#B45309\" stroke-width=\"2\"/><circle cx=\"138\" cy=\"89\" r=\"3.8\" fill=\"#FBBF24\" stroke=\"#B45309\" stroke-width=\"2\"/></g><!-- Bottom-right cute caterpillar (sunny-yellow buddy!) --><g transform=\"translate(50, 86)\"><path d=\"M94 44 Q86 30 82 28 M108 42 Q110 28 114 26\" fill=\"none\" stroke=\"#B45309\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><circle cx=\"82\" cy=\"27\" r=\"3.8\" fill=\"#F472B6\"/><circle cx=\"114\" cy=\"25\" r=\"3.8\" fill=\"#F472B6\"/><circle cx=\"148\" cy=\"74\" r=\"14\" fill=\"#FEF08A\" stroke=\"#B45309\" stroke-width=\"4\"/><circle cx=\"126\" cy=\"68\" r=\"16\" fill=\"#FDE047\" stroke=\"#B45309\" stroke-width=\"4\"/><circle cx=\"100\" cy=\"64\" r=\"19\" fill=\"#FEF08A\" stroke=\"#B45309\" stroke-width=\"4\"/><circle cx=\"93\" cy=\"61\" r=\"3.3\" fill=\"#1E293B\"/><circle cx=\"106\" cy=\"61\" r=\"3.3\" fill=\"#1E293B\"/><ellipse cx=\"88\" cy=\"68\" rx=\"4\" ry=\"2.4\" fill=\"#F9A8D4\"/><ellipse cx=\"111\" cy=\"68\" rx=\"4\" ry=\"2.4\" fill=\"#F9A8D4\"/><path d=\"M96 69 Q100 73 104 69\" fill=\"none\" stroke=\"#1E293B\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><circle cx=\"120\" cy=\"86\" r=\"3.8\" fill=\"#FB923C\" stroke=\"#9A3412\" stroke-width=\"2\"/><circle cx=\"138\" cy=\"89\" r=\"3.8\" fill=\"#FB923C\" stroke=\"#9A3412\" stroke-width=\"2\"/></g></svg>", "skel": "<svg viewBox=\"0 0 240 240\" fill=\"none\" stroke=\"#5C3A21\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><!-- Top 虫 --><g transform=\"translate(120, 62)\"><rect x=\"-32\" y=\"-14\" width=\"64\" height=\"30\" rx=\"8\"/><line x1=\"0\" y1=\"-36\" x2=\"0\" y2=\"34\" stroke=\"#E07A5F\"/><line x1=\"-34\" y1=\"38\" x2=\"28\" y2=\"28\"/><line x1=\"22\" y1=\"20\" x2=\"36\" y2=\"40\"/></g><!-- Bottom-left 虫 --><g transform=\"translate(68, 168)\"><rect x=\"-30\" y=\"-14\" width=\"60\" height=\"28\" rx=\"7\"/><line x1=\"0\" y1=\"-34\" x2=\"0\" y2=\"32\" stroke=\"#E07A5F\"/><line x1=\"-32\" y1=\"36\" x2=\"26\" y2=\"26\"/><line x1=\"20\" y1=\"18\" x2=\"34\" y2=\"38\"/></g><!-- Bottom-right 虫 --><g transform=\"translate(172, 168)\"><rect x=\"-30\" y=\"-14\" width=\"60\" height=\"28\" rx=\"7\"/><line x1=\"0\" y1=\"-34\" x2=\"0\" y2=\"32\" stroke=\"#E07A5F\"/><line x1=\"-32\" y1=\"36\" x2=\"26\" y2=\"26\"/><line x1=\"20\" y1=\"18\" x2=\"34\" y2=\"38\"/></g></svg>", "simple": "<svg viewBox=\"0 0 240 240\"><!-- Top simplified worm --><g transform=\"translate(120, 62)\"><rect x=\"-32\" y=\"-14\" width=\"64\" height=\"32\" rx=\"14\" fill=\"#BBF7D0\" stroke=\"#15803D\" stroke-width=\"6\"/><line x1=\"0\" y1=\"-34\" x2=\"0\" y2=\"34\" stroke=\"#15803D\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"-34\" y1=\"38\" x2=\"26\" y2=\"28\" stroke=\"#15803D\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"36\" r=\"7\" fill=\"#F472B6\" stroke=\"#9D174D\" stroke-width=\"3\"/></g><!-- Bottom-left simplified worm --><g transform=\"translate(68, 168)\"><rect x=\"-30\" y=\"-14\" width=\"60\" height=\"30\" rx=\"13\" fill=\"#FBCFE8\" stroke=\"#9D174D\" stroke-width=\"6\"/><line x1=\"0\" y1=\"-32\" x2=\"0\" y2=\"32\" stroke=\"#9D174D\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"-32\" y1=\"36\" x2=\"24\" y2=\"26\" stroke=\"#9D174D\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cx=\"32\" cy=\"34\" r=\"6.5\" fill=\"#FBBF24\" stroke=\"#B45309\" stroke-width=\"3\"/></g><!-- Bottom-right simplified worm --><g transform=\"translate(172, 168)\"><rect x=\"-30\" y=\"-14\" width=\"60\" height=\"30\" rx=\"13\" fill=\"#FEF08A\" stroke=\"#B45309\" stroke-width=\"6\"/><line x1=\"0\" y1=\"-32\" x2=\"0\" y2=\"32\" stroke=\"#B45309\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"-32\" y1=\"36\" x2=\"24\" y2=\"26\" stroke=\"#B45309\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cx=\"32\" cy=\"34\" r=\"6.5\" fill=\"#F472B6\" stroke=\"#9D174D\" stroke-width=\"3\"/></g></svg>", "notes": ["三隻可愛小毛毛蟲（上面一隻領隊、下面兩隻好朋友）一齊爬呀爬！", "三隻毛毛蟲簡化成三個小蟲形，上一個、下兩個疊成金字塔！", "轉成初步筆畫：三個「虫」字疊埋一齊！", "排整齊就變成標準香港繁體正字「蟲」⭐"], "shapeGroup": "distinct"}, {"id": "person", "char": "人", "cat": "body", "flashCat": "body", "en": "Person", "emoji": "🧍", "sfx": "person", "phrase": "人，企喺度行路嘅「人」。", "note": "兩條長長斜斜撐開嘅腳，一步一步行路就係「人」", "highlight": {"type": "bar", "x": 120, "y": 150, "w": 124, "h": 64}, "illus": "<svg viewBox=\"0 0 240 240\"><ellipse cx=\"120\" cy=\"208\" rx=\"76\" ry=\"10\" fill=\"#E6DCD0\" opacity=\"0.75\"/><!-- Cute pigtails & smiling head --><circle cx=\"94\" cy=\"46\" r=\"12\" fill=\"#5C3A21\"/><circle cx=\"146\" cy=\"46\" r=\"12\" fill=\"#5C3A21\"/><circle cx=\"96\" cy=\"46\" r=\"4\" fill=\"#F472B6\"/><circle cx=\"144\" cy=\"46\" r=\"4\" fill=\"#F472B6\"/><circle cx=\"120\" cy=\"54\" r=\"24\" fill=\"#FFE4C8\" stroke=\"#9A5B3C\" stroke-width=\"4.5\"/><circle cx=\"111\" cy=\"52\" r=\"3.8\" fill=\"#2E241E\"/><circle cx=\"129\" cy=\"52\" r=\"3.8\" fill=\"#2E241E\"/><ellipse cx=\"103\" cy=\"60\" rx=\"4.5\" ry=\"2.8\" fill=\"#F9A8D4\" opacity=\"0.85\"/><ellipse cx=\"137\" cy=\"60\" rx=\"4.5\" ry=\"2.8\" fill=\"#F9A8D4\" opacity=\"0.85\"/><path d=\"M114 63 Q120 69 126 63\" fill=\"none\" stroke=\"#9A5B3C\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><!-- Striding long legs forming 人 clearly! --><path d=\"M120 118 L66 198\" fill=\"none\" stroke=\"#60A5FA\" stroke-width=\"24\" stroke-linecap=\"round\"/><path d=\"M120 118 L174 198\" fill=\"none\" stroke=\"#F472B6\" stroke-width=\"24\" stroke-linecap=\"round\"/><!-- Cute pink dress/top --><path d=\"M100 80 L140 80 L150 132 L90 132 Z\" fill=\"#F9A8D4\" stroke=\"#9D174D\" stroke-width=\"4.5\" stroke-linejoin=\"round\"/><!-- Little shoes --><ellipse cx=\"62\" cy=\"200\" rx=\"13\" ry=\"8\" fill=\"#EC4899\" stroke=\"#9D174D\" stroke-width=\"3.5\"/><ellipse cx=\"178\" cy=\"200\" rx=\"13\" ry=\"8\" fill=\"#EC4899\" stroke=\"#9D174D\" stroke-width=\"3.5\"/></svg>", "skel": "<svg viewBox=\"0 0 240 240\" fill=\"none\" stroke=\"#5C3A21\" stroke-width=\"18\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M122 40 C122 108 100 162 46 200\"/><path d=\"M118 110 C138 148 164 178 196 200\" stroke=\"#E07A5F\"/></svg>", "simple": "<svg viewBox=\"0 0 240 240\"><circle cx=\"120\" cy=\"54\" r=\"14\" fill=\"#FBCFE8\" opacity=\"0.5\"/><path d=\"M122 44 C122 108 100 162 50 198\" fill=\"none\" stroke=\"#60A5FA\" stroke-width=\"22\" stroke-linecap=\"round\"/><path d=\"M118 112 C138 148 164 178 192 198\" fill=\"none\" stroke=\"#F472B6\" stroke-width=\"22\" stroke-linecap=\"round\"/></svg>", "notes": ["著住粉紅小衫、兩隻腳撐開一步一步行路嘅小朋友！", "淡走頭仔同衣服，突出兩條斜斜撐開行路嘅長腿！", "轉成初步筆畫：一撇一捺兩條長腳撐實企穩！", "排整齊就變成標準香港繁體「人」字 ⭐"], "shapeGroup": "distinct"}, {"id": "mouth", "char": "口", "cat": "body", "flashCat": "body", "en": "Mouth", "emoji": "👄", "sfx": "mouth", "phrase": "口，食嘢同講嘢嘅「口」，即係個嘴呀！", "note": "擘大個嘴仔笑哈哈，四四方方就係「口」", "highlight": {"type": "box", "x": 120, "y": 120, "w": 124, "h": 108}, "illus": "<svg viewBox=\"0 0 240 240\"><circle cx=\"120\" cy=\"122\" r=\"90\" fill=\"#FFE8D6\" stroke=\"#C27A54\" stroke-width=\"5.5\"/><path d=\"M68 88 Q82 72 96 88\" fill=\"none\" stroke=\"#5C3A21\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M144 88 Q158 72 172 88\" fill=\"none\" stroke=\"#5C3A21\" stroke-width=\"6\" stroke-linecap=\"round\"/><ellipse cx=\"58\" cy=\"116\" rx=\"16\" ry=\"10\" fill=\"#F9A8D4\" opacity=\"0.85\"/><ellipse cx=\"182\" cy=\"116\" rx=\"16\" ry=\"10\" fill=\"#F9A8D4\" opacity=\"0.85\"/><path d=\"M72 118 C82 110 158 110 168 118 C176 126 168 182 120 182 C72 182 64 126 72 118 Z\" fill=\"#9F1239\" stroke=\"#E11D48\" stroke-width=\"7\" stroke-linejoin=\"round\"/><path d=\"M84 118 L156 118 L152 132 Q120 136 88 132 Z\" fill=\"#FFFFFF\"/><path d=\"M90 166 C94 148 112 146 120 156 C128 146 146 148 150 166 C140 177 100 177 90 166 Z\" fill=\"#FB7185\"/><path d=\"M198 62 L201 70 L209 73 L201 76 L198 84 L195 76 L187 73 L195 70 Z\" fill=\"#F59E0B\"/></svg>", "skel": "<svg viewBox=\"0 0 240 240\" fill=\"none\" stroke=\"#5C3A21\" stroke-width=\"16\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"52\" y=\"64\" width=\"136\" height=\"114\" rx=\"32\"/></svg>", "simple": "<svg viewBox=\"0 0 240 240\"><rect x=\"48\" y=\"62\" width=\"144\" height=\"118\" rx=\"46\" fill=\"#FFE4E6\" stroke=\"#E11D48\" stroke-width=\"11\"/><ellipse cx=\"120\" cy=\"144\" rx=\"34\" ry=\"16\" fill=\"#FB7185\" opacity=\"0.75\"/></svg>", "notes": ["笑到哈哈大聲、擘大個嘴仔嘅可愛笑臉！", "淡走面仔同笑眼，聚焦中間擘大嘅嘴仔！", "轉成初步筆畫：圓圓方方一個大嘴輪廓！", "排整齊就變成標準香港繁體「口」字 ⭐"], "shapeGroup": "open-box"}, {"id": "eye", "char": "目", "cat": "body", "flashCat": "body", "en": "Eye", "emoji": "👀", "sfx": "eye", "phrase": "目，睇嘢嘅眼「目」，即係眼仔呀！", "note": "將隻眼打直企起，入面兩條線就係眼珠同眼眶", "highlight": {"type": "box", "x": 120, "y": 120, "w": 84, "h": 80}, "illus": "<svg viewBox=\"0 0 240 240\"><circle cx=\"120\" cy=\"126\" r=\"88\" fill=\"#FDF2F8\" opacity=\"0.85\"/><path d=\"M56 70 Q120 42 184 70\" fill=\"none\" stroke=\"#7A4F38\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M52 104 L36 90 M74 90 L64 72 M166 90 L176 72 M188 104 L204 90\" stroke=\"#5C3A21\" stroke-width=\"6.5\" stroke-linecap=\"round\"/><path d=\"M34 126 C56 80 184 80 206 126 C184 172 56 172 34 126 Z\" fill=\"#FFFFFF\" stroke=\"#5C3A21\" stroke-width=\"6.5\" stroke-linejoin=\"round\"/><circle cx=\"120\" cy=\"126\" r=\"40\" fill=\"#60A5FA\" stroke=\"#2563EB\" stroke-width=\"4.5\"/><circle cx=\"120\" cy=\"130\" r=\"32\" fill=\"#93C5FD\" opacity=\"0.55\"/><circle cx=\"120\" cy=\"126\" r=\"21\" fill=\"#1E293B\"/><circle cx=\"106\" cy=\"112\" r=\"10\" fill=\"#FFFFFF\"/><circle cx=\"136\" cy=\"138\" r=\"5\" fill=\"#FFFFFF\"/><path d=\"M136 108 L139 114 L145 116 L139 118 L136 124 L133 118 L127 116 L133 114 Z\" fill=\"#FEF08A\"/><ellipse cx=\"120\" cy=\"184\" rx=\"28\" ry=\"10\" fill=\"#F9A8D4\" opacity=\"0.65\"/></svg>", "skel": "<svg viewBox=\"0 0 240 240\" fill=\"none\" stroke=\"#5C3A21\" stroke-width=\"14\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"74\" y=\"38\" width=\"92\" height=\"164\" rx=\"34\"/><line x1=\"78\" y1=\"96\" x2=\"162\" y2=\"96\" stroke=\"#5B9BD5\"/><line x1=\"78\" y1=\"146\" x2=\"162\" y2=\"146\" stroke=\"#5B9BD5\"/></svg>", "simple": "<svg viewBox=\"0 0 240 240\"><path d=\"M120 34 C166 56 166 184 120 206 C74 184 74 56 120 34 Z\" fill=\"#FFFFFF\" stroke=\"#5C3A21\" stroke-width=\"8\" stroke-linejoin=\"round\"/><circle cx=\"120\" cy=\"120\" r=\"30\" fill=\"#93C5FD\" stroke=\"#2563EB\" stroke-width=\"5\"/><circle cx=\"120\" cy=\"120\" r=\"13\" fill=\"#1E293B\"/><line x1=\"84\" y1=\"90\" x2=\"156\" y2=\"90\" stroke=\"#3B82F6\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"84\" y1=\"150\" x2=\"156\" y2=\"150\" stroke=\"#3B82F6\" stroke-width=\"6\" stroke-linecap=\"round\"/></svg>", "notes": ["大大隻閃令令、長睫毛嘅可愛大眼睛！", "拎走睫毛，將大眼睛轉 90 度企直！", "轉成初步筆畫：直企眼眶加中間兩條眼珠線！", "排整齊就變成標準香港繁體「目」字 ⭐"], "shapeGroup": "vertical-box"}, {"id": "hand", "char": "手", "cat": "body", "flashCat": "body", "en": "Hand", "emoji": "✋", "sfx": "hand", "phrase": "手，拍拍手嘅小「手」。", "note": "五隻手指伸開搖吓搖，加條彎手腕變做「手」", "highlight": {"type": "bar", "x": 120, "y": 112, "w": 126, "h": 62}, "illus": "<svg viewBox=\"0 0 240 240\"><path d=\"M36 74 Q28 60 36 46 M26 70 Q18 58 26 48\" fill=\"none\" stroke=\"#F59E0B\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M204 74 Q212 60 204 46 M214 70 Q222 58 214 48\" fill=\"none\" stroke=\"#F59E0B\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M196 34 L199 42 L207 45 L199 48 L196 56 L193 48 L185 45 L193 42 Z\" fill=\"#F472B6\"/><g fill=\"#FDE2C8\" stroke=\"#9A5B3C\" stroke-width=\"5.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"44\" y=\"102\" width=\"28\" height=\"58\" rx=\"14\" transform=\"rotate(-38 58 130)\"/><rect x=\"74\" y=\"42\" width=\"26\" height=\"78\" rx=\"13\" transform=\"rotate(-12 87 81)\"/><rect x=\"106\" y=\"30\" width=\"26\" height=\"86\" rx=\"13\"/><rect x=\"138\" y=\"40\" width=\"26\" height=\"78\" rx=\"13\" transform=\"rotate(11 151 79)\"/><rect x=\"164\" y=\"64\" width=\"24\" height=\"66\" rx=\"12\" transform=\"rotate(24 176 97)\"/><path d=\"M74 112 C68 156 84 188 122 188 C160 188 178 158 172 114 C166 96 80 96 74 112 Z\"/></g><ellipse cx=\"122\" cy=\"136\" rx=\"47\" ry=\"42\" fill=\"#FDE2C8\"/><circle cx=\"79\" cy=\"147\" r=\"14\" fill=\"#FDE2C8\"/><path d=\"M86 182 L158 182 L164 214 C164 220 80 220 80 214 Z\" fill=\"#F9A8D4\" stroke=\"#9D174D\" stroke-width=\"5\" stroke-linejoin=\"round\"/><circle cx=\"104\" cy=\"198\" r=\"4.5\" fill=\"#FFF1F2\"/><circle cx=\"122\" cy=\"198\" r=\"4.5\" fill=\"#FFF1F2\"/><circle cx=\"140\" cy=\"198\" r=\"4.5\" fill=\"#FFF1F2\"/><path d=\"M122 142 C122 134 110 131 110 141 C110 150 122 158 122 158 C122 158 134 150 134 141 C134 131 122 134 122 142 Z\" fill=\"#F472B6\" opacity=\"0.85\"/></svg>", "skel": "<svg viewBox=\"0 0 240 240\" fill=\"none\" stroke=\"#5C3A21\" stroke-width=\"14\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M158 40 Q120 56 76 62\"/><line x1=\"66\" y1=\"100\" x2=\"174\" y2=\"100\"/><line x1=\"46\" y1=\"142\" x2=\"194\" y2=\"142\"/><path d=\"M120 54 C128 118 134 198 100 198\" stroke=\"#E07A5F\"/></svg>", "simple": "<svg viewBox=\"0 0 240 240\"><g fill=\"none\" stroke=\"#F4B88A\" stroke-width=\"24\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M120 42 L120 184 Q120 202 98 198\"/><path d=\"M120 96 C94 84 74 72 58 60\"/><path d=\"M120 96 C146 84 166 72 182 60\"/><path d=\"M120 132 C92 126 68 122 48 118\"/><path d=\"M120 132 C148 126 172 122 192 118\"/></g><g fill=\"none\" stroke=\"#9A5B3C\" stroke-width=\"5.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M120 42 L120 184 Q120 202 98 198\"/><path d=\"M120 96 C94 84 74 72 58 60\"/><path d=\"M120 96 C146 84 166 72 182 60\"/><path d=\"M120 132 C92 126 68 122 48 118\"/><path d=\"M120 132 C148 126 172 122 192 118\"/></g></svg>", "notes": ["戴住粉紅袖口、揮緊手打招呼嘅胖胖小手手！", "簡化成古象形五指分叉手形，連住彎彎手腕！", "轉成初步筆畫：五隻手指收齊變三橫，彎鉤係手腕！", "排整齊就變成標準香港繁體「手」字 ⭐"], "shapeGroup": "distinct"}, {"id": "heart", "char": "心", "cat": "body", "flashCat": "body", "en": "Heart", "emoji": "❤️", "sfx": "heart", "phrase": "心，卜卜跳嘅愛「心」。", "note": "彎彎嗰棟托住個心心，加上三點卜卜跳嘅心跳！", "highlight": {"type": "top", "x": 120, "y": 112, "w": 146, "h": 48}, "illus": "<svg viewBox=\"0 0 240 240\"><path d=\"M120 192 C58 154 32 112 48 76 C62 44 100 46 120 76 C140 46 178 44 192 76 C208 112 182 154 120 192 Z\" fill=\"#F472B6\" stroke=\"#BE185D\" stroke-width=\"6\" stroke-linejoin=\"round\"/><path d=\"M68 78 Q82 64 98 76\" fill=\"none\" stroke=\"#FFF1F2\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\"0.8\"/><circle cx=\"96\" cy=\"116\" r=\"7\" fill=\"#3A302A\"/><circle cx=\"94\" cy=\"113\" r=\"2.4\" fill=\"#FFF\"/><circle cx=\"144\" cy=\"116\" r=\"7\" fill=\"#3A302A\"/><circle cx=\"142\" cy=\"113\" r=\"2.4\" fill=\"#FFF\"/><ellipse cx=\"82\" cy=\"128\" rx=\"9\" ry=\"5\" fill=\"#FDE68A\" opacity=\"0.7\"/><ellipse cx=\"158\" cy=\"128\" rx=\"9\" ry=\"5\" fill=\"#FDE68A\" opacity=\"0.7\"/><path d=\"M108 132 Q120 144 132 132\" fill=\"none\" stroke=\"#3A302A\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><!-- 3 bouncing mini sparkle hearts (matches 心's 3 dots!) --><circle cx=\"42\" cy=\"142\" r=\"9\" fill=\"#FDE047\" stroke=\"#CA8A04\" stroke-width=\"3\"/><circle cx=\"120\" cy=\"42\" r=\"9\" fill=\"#FDE047\" stroke=\"#CA8A04\" stroke-width=\"3\"/><circle cx=\"198\" cy=\"128\" r=\"9\" fill=\"#FDE047\" stroke=\"#CA8A04\" stroke-width=\"3\"/></svg>", "skel": "<svg viewBox=\"0 0 240 240\" fill=\"none\" stroke=\"#5C3A21\" stroke-width=\"15\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M76 108 C76 172 108 190 156 184 L164 164\"/><g stroke=\"#E07A5F\" stroke-width=\"16\"><line x1=\"48\" y1=\"126\" x2=\"38\" y2=\"154\"/><line x1=\"112\" y1=\"78\" x2=\"128\" y2=\"96\"/><line x1=\"178\" y1=\"108\" x2=\"196\" y2=\"126\"/></g></svg>", "simple": "<svg viewBox=\"0 0 240 240\"><path d=\"M74 108 C74 174 108 192 158 184 L166 162\" fill=\"none\" stroke=\"#EC4899\" stroke-width=\"18\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"44\" cy=\"140\" r=\"13\" fill=\"#FB7185\"/><circle cx=\"120\" cy=\"88\" r=\"13\" fill=\"#FB7185\"/><circle cx=\"188\" cy=\"118\" r=\"13\" fill=\"#FB7185\"/></svg>", "notes": ["笑咪咪粉紅大愛心，卜卜跳出三粒閃亮小心心！", "保留彎彎托底嘅愛心弧線同三粒跳動小愛心點！", "轉成初步筆畫：一條臥鉤托住三點心跳！", "排整齊就變成標準香港繁體「心」字 ⭐"], "shapeGroup": "distinct"}, {"id": "tree", "char": "木", "cat": "life", "flashCat": "life", "en": "Tree", "emoji": "🌳", "sfx": "tree", "phrase": "木，高高大樹嘅樹「木」。", "note": "一棟樹幹企直直，伸開樹枝同地下嘅樹根", "highlight": {"type": "bar", "x": 120, "y": 92, "w": 146, "h": 36}, "illus": "<svg viewBox=\"0 0 240 240\"><ellipse cx=\"120\" cy=\"204\" rx=\"84\" ry=\"12\" fill=\"#BBF7D0\"/><!-- Fluffy cute pastel green tree canopy with pink blossoms --><circle cx=\"78\" cy=\"84\" r=\"38\" fill=\"#86EFAC\" stroke=\"#15803D\" stroke-width=\"5\"/><circle cx=\"162\" cy=\"84\" r=\"38\" fill=\"#86EFAC\" stroke=\"#15803D\" stroke-width=\"5\"/><circle cx=\"120\" cy=\"58\" r=\"44\" fill=\"#4ADE80\" stroke=\"#15803D\" stroke-width=\"5\"/><ellipse cx=\"120\" cy=\"84\" rx=\"58\" ry=\"30\" fill=\"#86EFAC\"/><!-- Little pink blossoms --><circle cx=\"88\" cy=\"66\" r=\"7\" fill=\"#F9A8D4\"/><circle cx=\"148\" cy=\"60\" r=\"7\" fill=\"#F9A8D4\"/><circle cx=\"122\" cy=\"40\" r=\"6\" fill=\"#FDE047\"/><circle cx=\"162\" cy=\"90\" r=\"6\" fill=\"#F9A8D4\"/><!-- Sturdy trunk, branches & roots forming 木 --><path d=\"M120 62 L120 202\" stroke=\"#92400E\" stroke-width=\"18\" stroke-linecap=\"round\"/><path d=\"M62 96 L178 96\" stroke=\"#92400E\" stroke-width=\"14\" stroke-linecap=\"round\"/><path d=\"M120 124 L60 194 M120 124 L180 194\" stroke=\"#92400E\" stroke-width=\"14\" stroke-linecap=\"round\"/></svg>", "skel": "<svg viewBox=\"0 0 240 240\" fill=\"none\" stroke=\"#5C3A21\" stroke-width=\"15\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"50\" y1=\"92\" x2=\"190\" y2=\"92\" stroke=\"#D97706\"/><line x1=\"120\" y1=\"34\" x2=\"120\" y2=\"206\"/><path d=\"M120 96 C96 140 74 170 46 192\"/><path d=\"M120 96 C144 140 166 170 194 192\"/></svg>", "simple": "<svg viewBox=\"0 0 240 240\"><ellipse cx=\"120\" cy=\"76\" rx=\"72\" ry=\"44\" fill=\"#DCFCE7\" stroke=\"#4ADE80\" stroke-width=\"5\" stroke-dasharray=\"10 8\"/><line x1=\"52\" y1=\"92\" x2=\"188\" y2=\"92\" stroke=\"#B45309\" stroke-width=\"15\" stroke-linecap=\"round\"/><line x1=\"120\" y1=\"36\" x2=\"120\" y2=\"204\" stroke=\"#92400E\" stroke-width=\"15\" stroke-linecap=\"round\"/><path d=\"M120 100 C96 140 74 170 48 192\" fill=\"none\" stroke=\"#92400E\" stroke-width=\"14\" stroke-linecap=\"round\"/><path d=\"M120 100 C144 140 166 170 192 192\" fill=\"none\" stroke=\"#92400E\" stroke-width=\"14\" stroke-linecap=\"round\"/></svg>", "notes": ["開住粉紅小花、樹冠蓬鬆、樹根企穩嘅可愛大樹！", "淡走樹葉花朵，睇清楚直樹幹、橫樹枝同下面兩條樹根！", "轉成初步筆畫：橫係樹枝，豎係樹幹，撇捺係樹根！", "排整齊就變成標準香港繁體「木」字 ⭐"], "shapeGroup": "distinct"}, {"id": "flower", "char": "花", "cat": "life", "flashCat": "life", "en": "Flower", "emoji": "🌸", "sfx": "flower", "phrase": "花，香噴噴靚靚嘅小「花」。", "note": "上面草花頭「艹」似兩塊嫩葉，下面開出花瓣", "highlight": {"type": "top", "x": 120, "y": 60, "w": 138, "h": 42}, "illus": "<svg viewBox=\"0 0 240 240\"><ellipse cx=\"120\" cy=\"204\" rx=\"70\" ry=\"11\" fill=\"#BBF7D0\"/><path d=\"M120 156 L120 202\" stroke=\"#16A34A\" stroke-width=\"11\" stroke-linecap=\"round\"/><path d=\"M62 66 Q120 74 178 66\" fill=\"none\" stroke=\"#22C55E\" stroke-width=\"8\" stroke-linecap=\"round\"/><ellipse cx=\"92\" cy=\"52\" rx=\"14\" ry=\"24\" fill=\"#86EFAC\" stroke=\"#15803D\" stroke-width=\"4.5\" transform=\"rotate(-18 92 52)\"/><ellipse cx=\"148\" cy=\"52\" rx=\"14\" ry=\"24\" fill=\"#86EFAC\" stroke=\"#15803D\" stroke-width=\"4.5\" transform=\"rotate(18 148 52)\"/><g fill=\"#F9A8D4\" stroke=\"#DB2777\" stroke-width=\"4.5\"><circle cx=\"120\" cy=\"94\" r=\"24\"/><circle cx=\"120\" cy=\"170\" r=\"24\"/><circle cx=\"82\" cy=\"120\" r=\"24\"/><circle cx=\"158\" cy=\"120\" r=\"24\"/><circle cx=\"94\" cy=\"158\" r=\"24\"/><circle cx=\"146\" cy=\"158\" r=\"24\"/></g><circle cx=\"120\" cy=\"132\" r=\"29\" fill=\"#FEF08A\" stroke=\"#D97706\" stroke-width=\"4.5\"/><circle cx=\"110\" cy=\"128\" r=\"4.5\" fill=\"#5C3A21\"/><circle cx=\"130\" cy=\"128\" r=\"4.5\" fill=\"#5C3A21\"/><ellipse cx=\"101\" cy=\"137\" rx=\"5.5\" ry=\"3.2\" fill=\"#F472B6\" opacity=\"0.8\"/><ellipse cx=\"139\" cy=\"137\" rx=\"5.5\" ry=\"3.2\" fill=\"#F472B6\" opacity=\"0.8\"/><path d=\"M112 140 Q120 147 128 140\" fill=\"none\" stroke=\"#5C3A21\" stroke-width=\"3.5\" stroke-linecap=\"round\"/></svg>", "skel": "<svg viewBox=\"0 0 240 240\" fill=\"none\" stroke=\"#5C3A21\" stroke-width=\"13\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g stroke=\"#D97706\"><line x1=\"52\" y1=\"64\" x2=\"188\" y2=\"64\"/><line x1=\"92\" y1=\"36\" x2=\"92\" y2=\"86\"/><line x1=\"148\" y1=\"36\" x2=\"148\" y2=\"86\"/></g><path d=\"M98 102 L60 156 M82 128 L82 202\"/><path d=\"M174 114 L124 150 M128 102 L128 184 Q128 198 168 196 L186 196\"/></svg>", "simple": "<svg viewBox=\"0 0 240 240\"><g stroke=\"#16A34A\" stroke-width=\"11\" stroke-linecap=\"round\"><line x1=\"52\" y1=\"62\" x2=\"188\" y2=\"62\"/><line x1=\"92\" y1=\"36\" x2=\"92\" y2=\"84\"/><line x1=\"148\" y1=\"36\" x2=\"148\" y2=\"84\"/></g><ellipse cx=\"84\" cy=\"152\" rx=\"34\" ry=\"44\" fill=\"#FCE7F3\" stroke=\"#F472B6\" stroke-width=\"5\"/><ellipse cx=\"154\" cy=\"152\" rx=\"38\" ry=\"44\" fill=\"#FCE7F3\" stroke=\"#F472B6\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#DB2777\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M98 106 L64 154 M82 130 L82 198\"/><path d=\"M174 116 L128 148 M128 106 L128 184 Q128 196 168 194 L182 194\"/></g></svg>", "notes": ["頂頭兩塊嫩綠葉仔、下面笑哈哈嘅粉紅小花朵！", "簡化花形：上面嫩葉變「艹」字頭，下面係花瓣形！", "轉成初步筆畫：上面草花頭「艹」配下面花瓣筆畫！", "排整齊就變成標準香港繁體「花」字 ⭐"], "shapeGroup": "distinct"}, {"id": "door", "char": "門", "cat": "life", "flashCat": "life", "en": "Door", "emoji": "🚪", "sfx": "door", "phrase": "門，返屋企開關嘅大「門」。", "note": "左一扇門、右一扇門拍埋一齊就係「門」", "highlight": {"type": "box", "x": 120, "y": 120, "w": 146, "h": 146}, "illus": "<svg viewBox=\"0 0 240 240\"><ellipse cx=\"120\" cy=\"204\" rx=\"94\" ry=\"14\" fill=\"#BBF7D0\"/><path d=\"M40 198 L40 96 C40 44 80 28 120 28 C160 28 200 44 200 96 L200 198 Z\" fill=\"#FFF1F2\" stroke=\"#DB2777\" stroke-width=\"5.5\" stroke-linejoin=\"round\"/><path d=\"M54 196 L54 98 C54 60 84 44 118 44 L118 196 Z\" fill=\"#F9A8D4\" stroke=\"#9D174D\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M122 196 L122 44 C156 44 186 60 186 98 L186 196 Z\" fill=\"#F472B6\" stroke=\"#9D174D\" stroke-width=\"5\" stroke-linejoin=\"round\"/><rect x=\"68\" y=\"84\" width=\"36\" height=\"42\" rx=\"14\" fill=\"#FEF9C3\" stroke=\"#9D174D\" stroke-width=\"4\"/><rect x=\"136\" y=\"84\" width=\"36\" height=\"42\" rx=\"14\" fill=\"#FEF9C3\" stroke=\"#9D174D\" stroke-width=\"4\"/><path d=\"M86 102 C86 97 79 95 79 101 C79 106 86 111 86 111 C86 111 93 106 93 101 C93 95 86 97 86 102 Z\" fill=\"#F472B6\"/><path d=\"M154 102 C154 97 147 95 147 101 C147 106 154 111 154 111 C154 111 161 106 161 101 C161 95 154 97 154 102 Z\" fill=\"#F472B6\"/><circle cx=\"108\" cy=\"148\" r=\"7.5\" fill=\"#FBBF24\" stroke=\"#92400E\" stroke-width=\"3\"/><circle cx=\"132\" cy=\"148\" r=\"7.5\" fill=\"#FBBF24\" stroke=\"#92400E\" stroke-width=\"3\"/><circle cx=\"120\" cy=\"36\" r=\"11\" fill=\"#FDE047\" stroke=\"#CA8A04\" stroke-width=\"3\"/><circle cx=\"102\" cy=\"40\" r=\"8\" fill=\"#86EFAC\" stroke=\"#15803D\" stroke-width=\"3\"/><circle cx=\"138\" cy=\"40\" r=\"8\" fill=\"#86EFAC\" stroke=\"#15803D\" stroke-width=\"3\"/><circle cx=\"120\" cy=\"36\" r=\"4.5\" fill=\"#EC4899\"/><path d=\"M74 196 L166 196 L176 212 L64 212 Z\" fill=\"#FDE68A\" stroke=\"#B45309\" stroke-width=\"4\" stroke-linejoin=\"round\"/></svg>", "skel": "<svg viewBox=\"0 0 240 240\" fill=\"none\" stroke=\"#5C3A21\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M54 198 L54 44 L106 44 L106 104 L54 104 M54 74 L106 74\"/><path d=\"M186 198 L186 44 L134 44 L134 104 L186 104 M134 74 L186 74\"/></svg>", "simple": "<svg viewBox=\"0 0 240 240\"><rect x=\"48\" y=\"42\" width=\"62\" height=\"158\" rx=\"10\" fill=\"#FBCFE8\" stroke=\"#9D174D\" stroke-width=\"6\"/><rect x=\"58\" y=\"54\" width=\"42\" height=\"48\" rx=\"6\" fill=\"#FEF9C3\" stroke=\"#9D174D\" stroke-width=\"4.5\"/><line x1=\"58\" y1=\"78\" x2=\"100\" y2=\"78\" stroke=\"#9D174D\" stroke-width=\"4\"/><rect x=\"130\" y=\"42\" width=\"62\" height=\"158\" rx=\"10\" fill=\"#F9A8D4\" stroke=\"#9D174D\" stroke-width=\"6\"/><rect x=\"140\" y=\"54\" width=\"42\" height=\"48\" rx=\"6\" fill=\"#FEF9C3\" stroke=\"#9D174D\" stroke-width=\"4.5\"/><line x1=\"140\" y1=\"78\" x2=\"182\" y2=\"78\" stroke=\"#9D174D\" stroke-width=\"4\"/></svg>", "notes": ["粉紅童話小屋嘅雙開愛心大門，仲有小花圈！", "拎走花圈同草地，淨低左右兩扇門加兩個小窗格！", "轉成初步筆畫：左一扇門框、右一扇門框拍埋！", "排整齊就變成標準香港繁體「門」字 ⭐"], "shapeGroup": "open-box"}, {"id": "car", "char": "車", "cat": "life", "flashCat": "transport", "en": "Car", "emoji": "🚗", "sfx": "car", "phrase": "車，呠呠聲行得好快嘅「車」仔。", "note": "四隻車輪留喺上下兩條橫線，中間係車廂同車軸！", "highlight": {"type": "box", "x": 120, "y": 120, "w": 112, "h": 74}, "illus": "<svg viewBox=\"0 0 240 240\"><rect x=\"18\" y=\"26\" width=\"204\" height=\"188\" rx=\"34\" fill=\"#FFF1F2\" opacity=\"0.65\"/><!-- Cute heart exhaust puffs at rear (left) --><circle cx=\"22\" cy=\"112\" r=\"6\" fill=\"#FBCFE8\"/><circle cx=\"13\" cy=\"126\" r=\"4.5\" fill=\"#FDE68A\"/><!-- 4 chunky black wheels at top-left, top-right, bottom-left, bottom-right! --><rect x=\"46\" y=\"34\" width=\"46\" height=\"24\" rx=\"12\" fill=\"#334155\" stroke=\"#1E293B\" stroke-width=\"4.5\"/><rect x=\"148\" y=\"34\" width=\"46\" height=\"24\" rx=\"12\" fill=\"#334155\" stroke=\"#1E293B\" stroke-width=\"4.5\"/><rect x=\"46\" y=\"182\" width=\"46\" height=\"24\" rx=\"12\" fill=\"#334155\" stroke=\"#1E293B\" stroke-width=\"4.5\"/><rect x=\"148\" y=\"182\" width=\"46\" height=\"24\" rx=\"12\" fill=\"#334155\" stroke=\"#1E293B\" stroke-width=\"4.5\"/><!-- Plump rounded pink convertible car body facing RIGHT --><rect x=\"32\" y=\"56\" width=\"178\" height=\"128\" rx=\"46\" fill=\"#F9A8D4\" stroke=\"#9D174D\" stroke-width=\"5.5\"/><!-- Bright yellow headlights (front/right) & coral taillights (back/left) --><ellipse cx=\"204\" cy=\"86\" rx=\"6.5\" ry=\"12\" fill=\"#FEF08A\" stroke=\"#B45309\" stroke-width=\"3\"/><ellipse cx=\"204\" cy=\"154\" rx=\"6.5\" ry=\"12\" fill=\"#FEF08A\" stroke=\"#B45309\" stroke-width=\"3\"/><ellipse cx=\"38\" cy=\"88\" rx=\"5\" ry=\"11\" fill=\"#FB7185\" stroke=\"#9D174D\" stroke-width=\"2.5\"/><ellipse cx=\"38\" cy=\"152\" rx=\"5\" ry=\"11\" fill=\"#FB7185\" stroke=\"#9D174D\" stroke-width=\"2.5\"/><!-- Cute pink bow on front hood (right) --><ellipse cx=\"188\" cy=\"109\" rx=\"5\" ry=\"8\" fill=\"#F472B6\" stroke=\"#9D174D\" stroke-width=\"2.5\"/><ellipse cx=\"188\" cy=\"131\" rx=\"5\" ry=\"8\" fill=\"#F472B6\" stroke=\"#9D174D\" stroke-width=\"2.5\"/><circle cx=\"188\" cy=\"120\" r=\"4.5\" fill=\"#FDE047\"/><!-- Sky-blue panoramic cabin / windshield in center (mirrors 日!) --><rect x=\"64\" y=\"72\" width=\"112\" height=\"96\" rx=\"26\" fill=\"#E0F2FE\" stroke=\"#2563EB\" stroke-width=\"4.5\"/><!-- Cozy cream-pink roof in center with cute horizontal stripe & star --><rect x=\"86\" y=\"78\" width=\"60\" height=\"84\" rx=\"16\" fill=\"#FFF1F2\" stroke=\"#EC4899\" stroke-width=\"3.5\"/><line x1=\"68\" y1=\"120\" x2=\"172\" y2=\"120\" stroke=\"#F472B6\" stroke-width=\"4.5\" stroke-linecap=\"round\" opacity=\"0.65\"/><path d=\"M116 105 L120 116 L131 120 L120 124 L116 135 L112 124 L101 120 L112 116 Z\" fill=\"#FBBF24\" stroke=\"#B45309\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M158 86 L166 96\" stroke=\"#FFFFFF\" stroke-width=\"5\" stroke-linecap=\"round\" opacity=\"0.9\"/></svg>", "skel": "<svg viewBox=\"0 0 240 240\" fill=\"none\" stroke=\"#5C3A21\" stroke-width=\"13\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"60\" y1=\"48\" x2=\"180\" y2=\"48\"/><rect x=\"68\" y=\"78\" width=\"104\" height=\"72\" rx=\"10\" stroke=\"#E07A5F\"/><line x1=\"68\" y1=\"114\" x2=\"172\" y2=\"114\" stroke=\"#E07A5F\"/><line x1=\"48\" y1=\"180\" x2=\"192\" y2=\"180\"/><line x1=\"120\" y1=\"24\" x2=\"120\" y2=\"216\"/></svg>", "simple": "<svg viewBox=\"0 0 240 240\"><!-- Vertical center axle --><line x1=\"120\" y1=\"22\" x2=\"120\" y2=\"218\" stroke=\"#7A4F38\" stroke-width=\"11\" stroke-linecap=\"round\"/><!-- Top horizontal line with 2 wheels at the left & right tips! --><line x1=\"56\" y1=\"46\" x2=\"184\" y2=\"46\" stroke=\"#5C3A21\" stroke-width=\"10\" stroke-linecap=\"round\"/><rect x=\"44\" y=\"34\" width=\"40\" height=\"24\" rx=\"12\" fill=\"#475569\" stroke=\"#1E293B\" stroke-width=\"4\"/><ellipse cx=\"64\" cy=\"46\" rx=\"9\" ry=\"5\" fill=\"#FDE68A\" stroke=\"#B45309\" stroke-width=\"2\"/><rect x=\"156\" y=\"34\" width=\"40\" height=\"24\" rx=\"12\" fill=\"#475569\" stroke=\"#1E293B\" stroke-width=\"4\"/><ellipse cx=\"176\" cy=\"46\" rx=\"9\" ry=\"5\" fill=\"#FDE68A\" stroke=\"#B45309\" stroke-width=\"2\"/><!-- Bottom horizontal line with 2 wheels at the left & right tips! --><line x1=\"56\" y1=\"194\" x2=\"184\" y2=\"194\" stroke=\"#5C3A21\" stroke-width=\"10\" stroke-linecap=\"round\"/><rect x=\"44\" y=\"182\" width=\"40\" height=\"24\" rx=\"12\" fill=\"#475569\" stroke=\"#1E293B\" stroke-width=\"4\"/><ellipse cx=\"64\" cy=\"194\" rx=\"9\" ry=\"5\" fill=\"#FDE68A\" stroke=\"#B45309\" stroke-width=\"2\"/><rect x=\"156\" y=\"182\" width=\"40\" height=\"24\" rx=\"12\" fill=\"#475569\" stroke=\"#1E293B\" stroke-width=\"4\"/><ellipse cx=\"176\" cy=\"194\" rx=\"9\" ry=\"5\" fill=\"#FDE68A\" stroke=\"#B45309\" stroke-width=\"2\"/><!-- Simplified pink center cab (mirrors 日) --><rect x=\"68\" y=\"80\" width=\"104\" height=\"80\" rx=\"18\" fill=\"#FBCFE8\" stroke=\"#BE185D\" stroke-width=\"6\"/><line x1=\"72\" y1=\"120\" x2=\"168\" y2=\"120\" stroke=\"#BE185D\" stroke-width=\"5.5\" stroke-linecap=\"round\"/></svg>", "notes": ["俯視打橫行嘅粉紅四輪小車車：上下兩邊各有兩隻黑車輪，中間係車廂！", "簡化圖畫：四隻車輪留喺上下兩條橫線嘅左右尖端，中間車軸穿過粉紅車廂！", "轉成初步筆畫：上下四輪連成兩條橫線，車廂變「日」，車軸變長豎！", "排整齊就變成標準香港繁體「車」字 ⭐"], "shapeGroup": "distinct"}, {"id": "umbrella", "char": "傘", "cat": "life", "flashCat": "life", "en": "Umbrella", "emoji": "☂️", "sfx": "umbrella", "phrase": "傘，落雨遮住頭嘅雨「傘」，即係遮呀！", "note": "頂頭大大個傘頂，下面藏住兩個人同把直手柄", "highlight": {"type": "top", "x": 120, "y": 74, "w": 148, "h": 52}, "illus": "<svg viewBox=\"0 0 240 240\"><!-- Umbrella handle --><line x1=\"120\" y1=\"26\" x2=\"120\" y2=\"206\" stroke=\"#B45309\" stroke-width=\"11\" stroke-linecap=\"round\"/><!-- Colorful pink & sky-blue umbrella canopy --><path d=\"M26 112 C42 36 198 36 214 112 Z\" fill=\"#F472B6\" stroke=\"#9D174D\" stroke-width=\"5.5\" stroke-linejoin=\"round\"/><path d=\"M72 112 C86 52 154 52 168 112 Z\" fill=\"#FEF08A\" stroke=\"#9D174D\" stroke-width=\"4\"/><path d=\"M104 112 L120 44 L136 112 Z\" fill=\"#7DD3FC\" stroke=\"#9D174D\" stroke-width=\"4\"/><!-- Crossbar under kids --><line x1=\"56\" y1=\"170\" x2=\"184\" y2=\"170\" stroke=\"#F59E0B\" stroke-width=\"8\" stroke-linecap=\"round\"/><!-- Two happy little kids sheltering under umbrella! --><circle cx=\"84\" cy=\"134\" r=\"12\" fill=\"#FFE4C8\" stroke=\"#9A5B3C\" stroke-width=\"3.5\"/><circle cx=\"80\" cy=\"133\" r=\"2.2\" fill=\"#2E241E\"/><circle cx=\"88\" cy=\"133\" r=\"2.2\" fill=\"#2E241E\"/><path d=\"M70 164 Q84 146 98 164\" fill=\"none\" stroke=\"#EC4899\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cx=\"156\" cy=\"134\" r=\"12\" fill=\"#FFE4C8\" stroke=\"#9A5B3C\" stroke-width=\"3.5\"/><circle cx=\"152\" cy=\"133\" r=\"2.2\" fill=\"#2E241E\"/><circle cx=\"160\" cy=\"133\" r=\"2.2\" fill=\"#2E241E\"/><path d=\"M142 164 Q156 146 170 164\" fill=\"none\" stroke=\"#3B82F6\" stroke-width=\"7\" stroke-linecap=\"round\"/></svg>", "skel": "<svg viewBox=\"0 0 240 240\" fill=\"none\" stroke=\"#5C3A21\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M120 34 Q82 76 38 106 M120 34 Q158 76 202 106\" stroke=\"#2B6294\"/><line x1=\"78\" y1=\"88\" x2=\"162\" y2=\"88\"/><path d=\"M84 112 L68 146 M84 128 L100 144 M156 112 L140 146 M156 128 L172 144\"/><line x1=\"50\" y1=\"166\" x2=\"190\" y2=\"166\" stroke=\"#D97706\"/><line x1=\"120\" y1=\"88\" x2=\"120\" y2=\"208\" stroke=\"#5C3A21\"/></svg>", "simple": "<svg viewBox=\"0 0 240 240\"><path d=\"M36 108 L120 34 L204 108\" fill=\"#FCE7F3\" stroke=\"#9D174D\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"78\" y1=\"88\" x2=\"162\" y2=\"88\" stroke=\"#9D174D\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M84 114 L68 148 M84 128 L100 146 M156 114 L140 148 M156 128 L172 146\" fill=\"none\" stroke=\"#EC4899\" stroke-width=\"9\" stroke-linecap=\"round\"/><line x1=\"50\" y1=\"168\" x2=\"190\" y2=\"168\" stroke=\"#D97706\" stroke-width=\"10\" stroke-linecap=\"round\"/><line x1=\"120\" y1=\"88\" x2=\"120\" y2=\"208\" stroke=\"#5C3A21\" stroke-width=\"10\" stroke-linecap=\"round\"/></svg>", "notes": ["粉紅粉藍條紋大傘頂，下面遮住兩個笑哈哈小朋友同直傘柄！", "簡化傘形：尖頂傘蓋、傘下兩個小小人仔同直手柄！", "轉成初步筆畫：大「人」字傘頂、中間兩個人加十字傘骨！", "排整齊就變成標準香港繁體「傘」字 ⭐"], "shapeGroup": "distinct"}];
     const LIFE_WORDS = [{"id": "cat", "char": "貓", "flashCat": "animal", "en": "Cat", "emoji": "🐱", "sfx": "cat", "phrase": "貓，喵喵叫嘅貓仔。"}, {"id": "dog", "char": "狗", "flashCat": "animal", "en": "Dog", "emoji": "🐶", "sfx": "dog", "phrase": "狗，汪汪叫嘅狗仔。"}, {"id": "duck", "char": "鴨", "flashCat": "animal", "en": "Duck", "emoji": "🦆", "sfx": "duck", "phrase": "鴨，呱呱叫嘅黃色鴨仔。"}, {"id": "rabbit", "char": "兔", "flashCat": "animal", "en": "Rabbit", "emoji": "🐰", "sfx": "rabbit", "phrase": "兔，長耳仔跳呀跳嘅白兔。"}, {"id": "bear", "char": "熊", "flashCat": "animal", "en": "Bear", "emoji": "🐻", "sfx": "bear", "phrase": "熊，大大隻毛茸茸嘅熊仔。"}, {"id": "frog", "char": "蛙", "flashCat": "animal", "en": "Frog", "emoji": "🐸", "sfx": "frog", "phrase": "蛙，呱呱叫跳高高嘅青蛙。"}, {"id": "apple", "char": "蘋果", "flashCat": "food", "en": "Apple", "emoji": "🍎", "sfx": "apple", "phrase": "蘋果，紅卜卜脆卜卜嘅蘋果。"}, {"id": "banana", "char": "香蕉", "flashCat": "food", "en": "Banana", "emoji": "🍌", "sfx": "banana", "phrase": "香蕉，彎彎黃黃香甜嘅香蕉。"}, {"id": "milk", "char": "奶", "flashCat": "food", "en": "Milk", "emoji": "🥛", "sfx": "milk", "phrase": "奶，每朝飲嘅白滑牛奶。"}, {"id": "rice", "char": "飯", "flashCat": "food", "en": "Rice", "emoji": "🍚", "sfx": "rice", "phrase": "飯，熱辣辣香噴噴嘅白飯。"}, {"id": "egg", "char": "蛋", "flashCat": "food", "en": "Egg", "emoji": "🥚", "sfx": "egg", "phrase": "蛋，圓碌碌好有營養嘅雞蛋。"}, {"id": "bread", "char": "包", "flashCat": "food", "en": "Bread", "emoji": "🍞", "sfx": "bread", "phrase": "包，軟綿綿香噴噴嘅麵包。"}, {"id": "bus", "char": "巴士", "flashCat": "transport", "en": "Bus", "emoji": "🚌", "sfx": "bus", "phrase": "巴士，大架雙層周圍去嘅巴士。"}, {"id": "train", "char": "火車", "flashCat": "transport", "en": "Train", "emoji": "🚂", "sfx": "train", "phrase": "火車，嗚嗚聲喺路軌行嘅火車。"}, {"id": "boat", "char": "船", "flashCat": "transport", "en": "Boat", "emoji": "🚢", "sfx": "boat", "phrase": "船，喺大海上面行嘅大船。"}, {"id": "plane", "char": "飛機", "flashCat": "transport", "en": "Aeroplane", "emoji": "✈️", "sfx": "plane", "phrase": "飛機，喺個天飛得高高嘅飛機。"}, {"id": "taxi", "char": "的士", "flashCat": "transport", "en": "Taxi", "emoji": "🚕", "sfx": "taxi", "phrase": "的士，紅紅地車我哋返屋企嘅的士。"}, {"id": "bike", "char": "單車", "flashCat": "transport", "en": "Bicycle", "emoji": "🚲", "sfx": "bike", "phrase": "單車，叮叮響踩腳踏嘅單車。"}, {"id": "dad", "char": "爸爸", "flashCat": "life", "en": "Daddy", "emoji": "👨", "sfx": "dad", "phrase": "爸爸，最錫你嘅好爸爸。"}, {"id": "mum", "char": "媽媽", "flashCat": "life", "en": "Mummy", "emoji": "👩", "sfx": "mum", "phrase": "媽媽，溫柔錫你嘅好媽媽。"}, {"id": "star", "char": "星", "flashCat": "life", "en": "Star", "emoji": "⭐", "sfx": "star", "phrase": "星，夜晚閃下閃下嘅星星。"}, {"id": "ball", "char": "波", "flashCat": "life", "en": "Ball", "emoji": "⚽", "sfx": "ball", "phrase": "波，彈下彈下好好玩嘅皮波。"}, {"id": "book", "char": "書", "flashCat": "life", "en": "Book", "emoji": "📚", "sfx": "book", "phrase": "書，講好多好玩故事嘅圖書。"}, {"id": "cup", "char": "杯", "flashCat": "life", "en": "Cup", "emoji": "🥤", "sfx": "cup", "phrase": "杯，用嚟裝水飲嘅水杯。"}];
+    const DAILY_WORDS = [
+      {"id": "me", "char": "我", "flashCat": "pronoun", "en": "I / Me", "emoji": "🙋", "hintCue": "自己", "conflictGroup": null, "phrase": "我，指住自己個「我」。", "sentence": "我好鍾意同爸爸媽媽一齊玩。", "qPrompt": "邊張係「我」字呀。"},
+      {"id": "you", "char": "你", "flashCat": "pronoun", "en": "You", "emoji": "👉", "hintCue": "對面", "conflictGroup": null, "phrase": "你，同對面講嘢個「你」。", "sentence": "你今日想玩邊個遊戲呀。", "qPrompt": "邊張係「你」字呀。"},
+      {"id": "he_she", "char": "佢", "flashCat": "pronoun", "en": "He / She", "emoji": "🧍", "hintCue": "嗰個人", "conflictGroup": null, "phrase": "佢，講緊隔離或者嗰個人嘅「佢」。", "sentence": "佢係我隻好乖嘅貓仔呀。", "qPrompt": "邊張係「佢」字呀。"},
+      {"id": "this_one", "char": "呢個", "flashCat": "pronoun", "en": "This one", "emoji": "👇", "hintCue": "近嘅嘢", "conflictGroup": "near_far", "phrase": "呢個，喺身邊好近嘅就係「呢個」。", "sentence": "呢個蘋果好甜好好味呀。", "qPrompt": "邊張係「呢個」呀。"},
+      {"id": "that_one", "char": "嗰個", "flashCat": "pronoun", "en": "That one", "emoji": "☝️", "hintCue": "遠嘅嘢", "conflictGroup": "near_far", "phrase": "嗰個，喺遠啲嗰邊嘅就係「嗰個」。", "sentence": "你睇下，嗰個氣球飛得好高呀。", "qPrompt": "邊張係「嗰個」呀。"},
+      {"id": "here", "char": "呢度", "flashCat": "pronoun", "en": "Here", "emoji": "📍", "hintCue": "近嘅地方", "conflictGroup": "near_far", "phrase": "呢度，自己企緊嘅地方就係「呢度」。", "sentence": "爸爸媽媽喺呢度等你呀。", "qPrompt": "邊張係「呢度」呀。"},
+      {"id": "there", "char": "嗰度", "flashCat": "pronoun", "en": "There", "emoji": "🏞️", "hintCue": "遠嘅地方", "conflictGroup": "near_far", "phrase": "嗰度，喺對面或者遠處嘅地方就係「嗰度」。", "sentence": "架巴士停咗喺嗰度喇。", "qPrompt": "邊張係「嗰度」呀。"},
+      {"id": "who", "char": "邊個", "flashCat": "pronoun", "en": "Who", "emoji": "🕵️", "hintCue": "問人", "conflictGroup": "wh_prefix", "phrase": "邊個，想問係邊個人就講「邊個」。", "sentence": "叮咚！拍門嗰個係邊個嚟㗎。", "qPrompt": "邊張係「邊個」呀。"},
+      {"id": "where", "char": "邊度", "flashCat": "pronoun", "en": "Where", "emoji": "🗺️", "hintCue": "問地方", "conflictGroup": "wh_prefix", "phrase": "邊度，想搵地方就問「邊度」。", "sentence": "唔見咗隻貓仔，佢去咗邊度呀。", "qPrompt": "邊張係「邊度」呀。"},
+      {"id": "what", "char": "乜嘢", "flashCat": "pronoun", "en": "What", "emoji": "❓", "hintCue": "問嘢", "conflictGroup": null, "phrase": "乜嘢，即係口語講嘅「咩」。", "sentence": "個禮物盒入面裝住乜嘢呀。", "qPrompt": "邊張係「乜嘢」呀。"},
+      {"id": "happy", "char": "開心", "flashCat": "feeling", "en": "Happy", "emoji": "😄", "hintCue": "笑哈哈", "conflictGroup": "happy_sad", "phrase": "開心，笑到好似太陽咁就係「開心」。", "sentence": "今日去公園玩，我好開心呀。", "qPrompt": "邊張係「開心」呀。"},
+      {"id": "sad", "char": "唔開心", "flashCat": "feeling", "en": "Sad", "emoji": "😢", "hintCue": "扁嘴", "conflictGroup": "happy_sad", "phrase": "唔開心，個嘴扁晒想喊就係「唔開心」。", "sentence": "唔好唔開心啦，過嚟攬攬呀。", "qPrompt": "邊張係「唔開心」呀。"},
+      {"id": "angry", "char": "嬲", "flashCat": "feeling", "en": "Angry", "emoji": "😠", "hintCue": "皺眉", "conflictGroup": null, "phrase": "嬲，即係好生氣個「嬲」。", "sentence": "唔好咁嬲啦，深呼吸一下先。", "qPrompt": "邊張係「嬲」字呀。"},
+      {"id": "hungry", "char": "肚餓", "flashCat": "feeling", "en": "Hungry", "emoji": "😋", "hintCue": "咕咕叫", "conflictGroup": null, "phrase": "肚餓，個肚仔咕咕叫想食嘢喇。", "sentence": "我好肚餓呀，有冇蘋果食呀。", "qPrompt": "邊張係「肚餓」呀。"},
+      {"id": "thirsty", "char": "口渴", "flashCat": "feeling", "en": "Thirsty", "emoji": "🥤", "hintCue": "想飲水", "conflictGroup": null, "phrase": "口渴，跑完步好想飲啖水就係「口渴」。", "sentence": "跑完步好口渴，快啲飲杯水啦。", "qPrompt": "邊張係「口渴」呀。"},
+      {"id": "sleepy", "char": "眼瞓", "flashCat": "feeling", "en": "Sleepy", "emoji": "🥱", "hintCue": "打喊露", "conflictGroup": null, "phrase": "眼瞓，打晒喊露想瞓覺就係「眼瞓」。", "sentence": "我好眼瞓呀，睇完呢本書就去瞓覺。", "qPrompt": "邊張係「眼瞓」呀。"},
+      {"id": "please_excuse", "char": "唔該", "flashCat": "polite", "en": "Please / Thanks", "emoji": "🙏", "hintCue": "幫手", "conflictGroup": "thanks_pair", "phrase": "唔該，搵人幫手或者借過就講「唔該」。", "sentence": "唔該你幫我開門呀。", "qPrompt": "邊張係「唔該」呀。"},
+      {"id": "thank_you", "char": "多謝", "flashCat": "polite", "en": "Thank you", "emoji": "🎁", "hintCue": "收禮物", "conflictGroup": "thanks_pair", "phrase": "多謝，人哋送禮物俾你就要講「多謝」。", "sentence": "多謝你送粒星星貼紙俾我。", "qPrompt": "邊張係「多謝」呀。"},
+      {"id": "sorry", "char": "對唔住", "flashCat": "polite", "en": "Sorry", "emoji": "🙇", "hintCue": "道歉", "conflictGroup": null, "phrase": "對唔住，唔小心整親人就要講「對唔住」。", "sentence": "唔小心撞到你，對唔住呀。", "qPrompt": "邊張係「對唔住」呀。"},
+      {"id": "good_morning", "char": "早晨", "flashCat": "polite", "en": "Good morning", "emoji": "🌅", "hintCue": "朝早", "conflictGroup": null, "phrase": "早晨，朝早起身見面就要講「早晨」。", "sentence": "爸爸媽媽早晨，起身食早餐喇。", "qPrompt": "邊張係「早晨」呀。"},
+      {"id": "good_night", "char": "早唞", "flashCat": "polite", "en": "Good night", "emoji": "🌙", "hintCue": "瞓覺", "conflictGroup": null, "phrase": "早唞，夜晚去瞓覺前就要講「早唞」。", "sentence": "月亮出嚟喇，同爸爸媽媽講早唞。", "qPrompt": "邊張係「早唞」呀。"},
+      {"id": "bye_bye", "char": "拜拜", "flashCat": "polite", "en": "Bye-bye", "emoji": "👋", "hintCue": "揮手", "conflictGroup": null, "phrase": "拜拜，揮揮手講再見就係「拜拜」。", "sentence": "今日玩得好開心，聽日見，拜拜。", "qPrompt": "邊張係「拜拜」呀。"}
+    ];
     const STICKERS = [{"id": "stk1", "stars": 5, "emoji": "🌟", "name": "閃閃小星"}, {"id": "stk2", "stars": 10, "emoji": "🐱", "name": "乖巧小貓"}, {"id": "stk3", "stars": 15, "emoji": "🌈", "name": "彩虹寶寶"}, {"id": "stk4", "stars": 20, "emoji": "🐼", "name": "熊貓朋友"}, {"id": "stk5", "stars": 25, "emoji": "🚀", "name": "太空火箭"}, {"id": "stk6", "stars": 30, "emoji": "🦄", "name": "夢幻獨角獸"}, {"id": "stk7", "stars": 35, "emoji": "🐬", "name": "快樂海豚"}, {"id": "stk8", "stars": 40, "emoji": "🍦", "name": "甜筒雪糕"}, {"id": "stk9", "stars": 45, "emoji": "🦖", "name": "恐龍勇士"}, {"id": "stk10", "stars": 50, "emoji": "🏰", "name": "魔法城堡"}, {"id": "stk11", "stars": 55, "emoji": "🎨", "name": "畫家調色盤"}, {"id": "stk12", "stars": 60, "emoji": "👑", "name": "粵語小達人皇冠"}, {"id": "stk13", "stars": 65, "emoji": "🦋", "name": "粉紅蝴蝶"}, {"id": "stk14", "stars": 70, "emoji": "🐰", "name": "長耳兔仔"}, {"id": "stk15", "stars": 75, "emoji": "🍓", "name": "士多啤梨"}, {"id": "stk16", "stars": 80, "emoji": "🦊", "name": "精靈小狐狸"}, {"id": "stk17", "stars": 85, "emoji": "🦩", "name": "粉紅紅鶴"}, {"id": "stk18", "stars": 90, "emoji": "🎀", "name": "蝴蝶結公主"}, {"id": "stk19", "stars": 95, "emoji": "🎡", "name": "夢幻摩天輪"}, {"id": "stk20", "stars": 100, "emoji": "🏆", "name": "超級認字大獎盃"}];
 
     const COMPOUND_PARTS = [
@@ -4011,8 +4199,9 @@
     const REMOTE_ITEMS_FLAT = REMOTE_PAIRS.flatMap(p => p.items.map(it => ({ ...it, pairId: p.pairId, pairTitle: p.title })));
 
     const ALL_WORDS = [
-      ...PICTOGRAPHS.map(w => ({ ...w, isPictograph: true, audioSrc: `audio/${w.id}.mp3` })),
-      ...LIFE_WORDS.map(w => ({ ...w, isPictograph: false, audioSrc: `audio/${w.id}.mp3` }))
+      ...PICTOGRAPHS.map(w => ({ ...w, isPictograph: true, isDailyWord: false, audioSrc: `audio/${w.id}.mp3` })),
+      ...LIFE_WORDS.map(w => ({ ...w, isPictograph: false, isDailyWord: false, audioSrc: `audio/${w.id}.mp3` })),
+      ...DAILY_WORDS.map(w => ({ ...w, isPictograph: false, isDailyWord: true, audioSrc: `audio/${w.id}.mp3` }))
     ];
     const ALL_WORDS_MAP = Object.fromEntries(ALL_WORDS.map(w => [w.id, w]));
 
@@ -4748,9 +4937,10 @@
       document.getElementById("go-home-btn").classList.toggle("hidden", !meta.showHome);
       updateBackButtonUI();
 
-      // Hide all EN bubbles when switching views
+      // Hide all EN bubbles & flash sentence bubble when switching views
       document.querySelectorAll(".en-bubble").forEach(b => b.classList.remove("show"));
       document.querySelectorAll(".en-btn").forEach(b => b.classList.remove("active"));
+      if (typeof hideFlashSentence === "function") hideFlashSentence();
 
       if (name === "picto") {
         if (opts.isBack && layerIllus && layerIllus.innerHTML.trim() && pFiltered[pIndex]) {
@@ -4978,18 +5168,44 @@
     });
 
     /* =====================================================================
-       7. MODULE B: 點讀認字卡 (48 Unified Words, Zero Dupes)
+       7. MODULE B: 點讀認字卡 (70 Unified Words, Zero Dupes)
     ===================================================================== */
     let fCat = "all";
     let fFiltered = [...ALL_WORDS];
     let fIndex = 0;
+    let fSpeakTimer = null;
 
     const fTapZone = document.getElementById("f-tap-zone");
     const fEnBubble = document.getElementById("f-en-bubble");
     const fEnBtn = document.getElementById("f-en-btn");
+    const fSentenceBtn = document.getElementById("f-sentence-btn");
+    const fPhraseArea = document.getElementById("f-phrase-area");
+    const fSentenceBubble = document.getElementById("f-sentence-bubble");
+    const fSentenceText = document.getElementById("f-sentence-text");
+
+    function hideFlashSentence() {
+      if (fSpeakTimer) { clearTimeout(fSpeakTimer); fSpeakTimer = null; }
+      if (fPhraseArea) fPhraseArea.classList.remove("sentence-open");
+      if (fSentenceBtn) fSentenceBtn.classList.remove("active");
+    }
+
+    function playFlashSentence(w) {
+      if (!w || !w.sentence) return;
+      ensureAudioCtx();
+      if (fSpeakTimer) { clearTimeout(fSpeakTimer); fSpeakTimer = null; }
+      fEnBubble.classList.remove("show");
+      fEnBtn.classList.remove("active");
+      fSentenceText.textContent = w.sentence;
+      fPhraseArea.classList.add("sentence-open");
+      fSentenceBtn.classList.add("active");
+      tone(660, 0, 0.06, "sine", 0.08, 880);
+      speakCantonese(w.sentence, `ex_${w.id}`);
+    }
 
     function loadFlashWord(index, autoSpeak = false) {
       if (!fFiltered.length) return;
+      stopAllSpeech();
+      hideFlashSentence();
       fIndex = (index + fFiltered.length) % fFiltered.length;
       const w = fFiltered[fIndex];
       const cat = FLASH_CATEGORIES[w.flashCat];
@@ -5011,31 +5227,66 @@
       document.getElementById("f-index-pill").textContent = `${fIndex + 1} / ${fFiltered.length}`;
       document.getElementById("f-star-badge").classList.toggle("visible", flashSeen.has(w.id));
       document.getElementById("f-jump-picto").style.display = w.isPictograph ? "inline-flex" : "none";
+      if (fSentenceBtn) {
+        fSentenceBtn.style.display = w.sentence ? "inline-flex" : "none";
+      }
+      if (fSentenceText) {
+        fSentenceText.textContent = w.sentence || "";
+      }
 
       // Always auto-hide EN on new card
       fEnBubble.textContent = w.en;
       fEnBubble.classList.remove("show");
       fEnBtn.classList.remove("active");
 
+      // Background preload current & next card audio (concept phrase + optional daily sentence)
+      if (hasUnlockedAudio) {
+        preloadMp3Clip(w.id);
+        if (w.sentence) preloadMp3Clip(`ex_${w.id}`);
+        if (fFiltered.length > 1) {
+          const nextW = fFiltered[(fIndex + 1) % fFiltered.length];
+          if (nextW) {
+            preloadMp3Clip(nextW.id);
+            if (nextW.sentence) preloadMp3Clip(`ex_${nextW.id}`);
+          }
+        }
+      }
+
       triggerPop(fTapZone);
       if (autoSpeak && hasUnlockedAudio) tapFlashRead(w);
     }
 
     function tapFlashRead(w) {
+      hideFlashSentence();
       const isNew = !flashSeen.has(w.id);
       flashSeen.add(w.id);
       saveAllProgress();
       document.getElementById("f-star-badge").classList.add("visible");
       playWordSFX(w.sfx);
       spawnStars(fTapZone);
-      setTimeout(() => speakCantonese(w.phrase, w.audioSrc), 280);
+      fSpeakTimer = setTimeout(() => {
+        fSpeakTimer = null;
+        speakCantonese(w.phrase, w.audioSrc);
+      }, 280);
       if (isNew && flashSeen.size % 2 === 0) showToast("⭐ 認識多 2 個字！獎勵 1 粒星！");
     }
 
     fTapZone.addEventListener("click", (e) => {
-      if (e.target.closest("#f-jump-picto")) return;
+      if (e.target.closest("#f-jump-picto") || e.target.closest("#f-sentence-btn")) return;
       ensureAudioCtx(); triggerPop(fTapZone); tapFlashRead(fFiltered[fIndex]);
     });
+    if (fSentenceBtn) {
+      fSentenceBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        playFlashSentence(fFiltered[fIndex]);
+      });
+    }
+    if (fSentenceBubble) {
+      fSentenceBubble.addEventListener("click", (e) => {
+        e.stopPropagation();
+        playFlashSentence(fFiltered[fIndex]);
+      });
+    }
     document.getElementById("f-jump-picto").addEventListener("click", () => {
       const w = fFiltered[fIndex];
       if (!w || !w.isPictograph) return;
@@ -5083,8 +5334,14 @@
 
     function getQuizPool() {
       if (qScope === "picto") return ALL_WORDS.filter(w => w.isPictograph);
-      if (qScope === "life") return ALL_WORDS.filter(w => !w.isPictograph);
+      if (qScope === "life") return ALL_WORDS.filter(w => !w.isPictograph && !w.isDailyWord);
+      if (qScope === "daily") return ALL_WORDS.filter(w => w.isDailyWord);
       return ALL_WORDS;
+    }
+
+    function getQuizPromptText(w) {
+      if (!w) return "";
+      return w.qPrompt ? w.qPrompt : `邊個係「${w.char}」呀。`;
     }
 
     function startQuizQuestion(autoSpeak = true) {
@@ -5098,8 +5355,22 @@
 
       const choices = [qTarget];
       const used = new Set([qTarget.id]);
-      while (choices.length < qOptionCount) {
-        const pick = pool[Math.floor(Math.random() * pool.length)];
+      const usedConflicts = new Set();
+      if (qTarget.conflictGroup) usedConflicts.add(qTarget.conflictGroup);
+
+      // Prefer non-conflicting distractors (avoid near_far / wh_prefix / happy_sad / thanks_pair collisions)
+      const candidates = shuffleArr(pool.filter(w => w.id !== qTarget.id));
+      for (const pick of candidates) {
+        if (choices.length >= qOptionCount) break;
+        if (used.has(pick.id)) continue;
+        if (pick.conflictGroup && usedConflicts.has(pick.conflictGroup)) continue;
+        used.add(pick.id);
+        if (pick.conflictGroup) usedConflicts.add(pick.conflictGroup);
+        choices.push(pick);
+      }
+      // Safe fallback if pool is tiny
+      for (const pick of candidates) {
+        if (choices.length >= qOptionCount) break;
         if (!used.has(pick.id)) { used.add(pick.id); choices.push(pick); }
       }
       // Shuffle choices
@@ -5113,7 +5384,11 @@
       qEnBtn.classList.remove("active");
 
       qFeedbackEl.className = "quiz-feedback";
-      qFeedbackEl.textContent = "邊個係我要搵嘅字呀？撳聽題目啦！";
+      qFeedbackEl.textContent = qTarget.qPrompt
+        ? "邊張係我要搵嘅卡呀？撳聽題目啦！"
+        : "邊個係我要搵嘅字呀？撳聽題目啦！";
+      const qListenBtn = document.getElementById("q-listen-btn");
+      if (qListenBtn) qListenBtn.dataset.prompt = getQuizPromptText(qTarget);
       document.getElementById("q-score-pill").textContent = `答啱 ${quizCorrectCount} 題`;
 
       qOptionsEl.className = `quiz-options${qOptionCount === 3 ? " cols-3" : ""}`;
@@ -5131,17 +5406,18 @@
       });
 
       if (autoSpeak && hasUnlockedAudio) speakQuizPrompt();
-      // Preload target word & next praise clip in background so answer playback has zero fetch lag
+      // Preload target prompt, word & next praise clip in background so playback has zero fetch lag
       if (hasUnlockedAudio && qTarget) {
         const nextPraiseIdx = ((quizCorrectCount + 1) % 3) + 1;
         preloadMp3Clip(`sys_correct_${nextPraiseIdx}`);
+        preloadMp3Clip(`q_${qTarget.id}`);
         preloadMp3Clip(qTarget.id);
       }
     }
 
     function speakQuizPrompt() {
       if (!qTarget) return;
-      speakCantonese(`邊個係「${qTarget.char}」呀。`, `q_${qTarget.id}`);
+      speakCantonese(getQuizPromptText(qTarget), `q_${qTarget.id}`);
     }
 
     function handleQuizPick(item, btn) {
@@ -5327,20 +5603,28 @@
     function getMatchPool() {
       if (mLevel === 2) return ALL_WORDS.filter(w => w.isPictograph);
       if (mScope === "picto") return ALL_WORDS.filter(w => w.isPictograph);
-      if (mScope === "life") return ALL_WORDS.filter(w => !w.isPictograph);
-      return ALL_WORDS;
+      if (mScope === "life") return ALL_WORDS.filter(w => !w.isPictograph && !w.isDailyWord);
+      if (mScope === "daily") return mLevel === 4 ? ALL_WORDS.filter(w => w.isDailyWord) : ALL_WORDS.filter(w => !w.isDailyWord);
+      // Levels 1 & 3 keep concrete 48 words; Level 4 "all" unlocks all 70 words
+      return mLevel === 4 ? ALL_WORDS : ALL_WORDS.filter(w => !w.isDailyWord);
     }
 
     function pickMatchWords(pairCount) {
       const pool = getMatchPool();
-      const canUseShapeGroup = mLevel === 2 || mScope !== "life";
+      const canUseChallenge = mLevel === 2 || mScope !== "life";
 
-      if (canUseShapeGroup && mDiff === "challenge") {
-        // Deliberately pick 2 confusable pictographs sharing a non-distinct shapeGroup
+      if (canUseChallenge && mDiff === "challenge") {
+        // Deliberately pick 2 confusable words sharing a shapeGroup or non-thanks conflictGroup
+        // HARD RULE: Never pair thanks_pair (唔該 / 多謝) in the same round even in challenge mode
         const byGroup = {};
         pool.forEach(w => {
           if (w.isPictograph && w.shapeGroup && w.shapeGroup !== "distinct") {
-            (byGroup[w.shapeGroup] = byGroup[w.shapeGroup] || []).push(w);
+            const key = `shape:${w.shapeGroup}`;
+            (byGroup[key] = byGroup[key] || []).push(w);
+          }
+          if (w.conflictGroup && w.conflictGroup !== "thanks_pair") {
+            const key = `conf:${w.conflictGroup}`;
+            (byGroup[key] = byGroup[key] || []).push(w);
           }
         });
         const validGroups = Object.keys(byGroup).filter(g => byGroup[g].length >= 2);
@@ -5349,29 +5633,43 @@
           const pair = shuffleArr(byGroup[chosenGroup]).slice(0, 2);
           const picked = [...pair];
           const usedIds = new Set(picked.map(w => w.id));
+          let hasThanks = picked.some(w => w.conflictGroup === "thanks_pair");
           const rest = shuffleArr(pool.filter(w => !usedIds.has(w.id)));
           while (picked.length < pairCount && rest.length) {
-            picked.push(rest.shift());
+            const cand = rest.shift();
+            if (cand.conflictGroup === "thanks_pair" && hasThanks) continue;
+            if (cand.conflictGroup === "thanks_pair") hasThanks = true;
+            picked.push(cand);
           }
           return shuffleArr(picked);
         }
       }
 
-      // Easy mode (default): avoid picking two pictographs from the same non-distinct shapeGroup
+      // Easy mode (default): avoid picking two words from the same shapeGroup or conflictGroup
+      // Always enforce thanks_pair ban regardless of difficulty
       const shuffled = shuffleArr(pool);
       const picked = [];
-      const usedGroups = new Set();
+      const usedShapeGroups = new Set();
+      const usedConflictGroups = new Set();
       for (const w of shuffled) {
         if (picked.length >= pairCount) break;
-        const grp = w.isPictograph && w.shapeGroup && w.shapeGroup !== "distinct" ? w.shapeGroup : null;
-        if (mDiff === "easy" && grp && usedGroups.has(grp)) continue;
+        const sGrp = w.isPictograph && w.shapeGroup && w.shapeGroup !== "distinct" ? w.shapeGroup : null;
+        const cGrp = w.conflictGroup || null;
+        if (cGrp === "thanks_pair" && usedConflictGroups.has("thanks_pair")) continue;
+        if (mDiff === "easy" && sGrp && usedShapeGroups.has(sGrp)) continue;
+        if (mDiff === "easy" && cGrp && usedConflictGroups.has(cGrp)) continue;
         picked.push(w);
-        if (grp) usedGroups.add(grp);
+        if (sGrp) usedShapeGroups.add(sGrp);
+        if (cGrp) usedConflictGroups.add(cGrp);
       }
-      // Fallback fill if pool is somehow tiny
+      // Fallback fill if pool is somehow tiny (still honoring thanks_pair ban)
       for (const w of shuffled) {
         if (picked.length >= pairCount) break;
-        if (!picked.some(x => x.id === w.id)) picked.push(w);
+        if (w.conflictGroup === "thanks_pair" && usedConflictGroups.has("thanks_pair")) continue;
+        if (!picked.some(x => x.id === w.id)) {
+          picked.push(w);
+          if (w.conflictGroup) usedConflictGroups.add(w.conflictGroup);
+        }
       }
       return picked;
     }
@@ -5382,10 +5680,18 @@
       });
       const isLvl2 = mLevel === 2;
       const isLvl4 = mLevel === 4;
+      if (!isLvl4 && mScope === "daily") {
+        mScope = "picto";
+      }
       document.getElementById("m-scope-group").classList.toggle("hidden", isLvl2);
       document.getElementById("m-scope-lock").classList.toggle("hidden", !isLvl2);
       document.getElementById("m-pairs-group").classList.toggle("hidden", mLevel === 3);
       document.getElementById("m-diff-group").classList.toggle("hidden", !isLvl2 && mScope === "life");
+
+      const dailyScopeBtn = document.querySelector('#m-scope-group .match-opt-btn[data-mscope="daily"]');
+      if (dailyScopeBtn) dailyScopeBtn.classList.toggle("hidden", !isLvl4);
+      const allScopeBtn = document.getElementById("m-scope-all-btn");
+      if (allScopeBtn) allScopeBtn.textContent = isLvl4 ? "全部 70" : "全部";
 
       // Level 4: show picture hint toggle & hide redundant EN safety-net button
       if (mPicHintBtn) {
@@ -5492,13 +5798,18 @@
     function renderMatchCardFace(card) {
       const w = card.word;
       if (card.kind === "en") {
-        const len = (w.en || "").length;
+        const txt = w.en || "";
+        const len = txt.length;
+        const isPhrase = /[\s/]/.test(txt);
         const sizeCls = len >= 10 ? " en-xlong" : (len >= 8 ? " en-long" : (len >= 6 ? " en-med" : ""));
-        return `<span class="match-en${sizeCls}">${w.en}</span>`;
+        return `<span class="match-en${isPhrase ? " en-phrase" : ""}${sizeCls}">${txt}</span>`;
       }
       if (card.kind === "char") {
-        const lenCls = w.char.length >= 2 ? " two-char" : "";
+        const lenCls = w.char.length >= 3 ? " three-char" : (w.char.length === 2 ? " two-char" : "");
         if (mLevel === 4) {
+          if (w.hintCue) {
+            return `<span class="match-char-hint has-cue" aria-hidden="true"><span class="match-char-hint-emoji">${w.emoji || "✨"}</span><span class="match-char-hint-cue">${w.hintCue}</span></span><span class="match-char${lenCls}">${w.char}</span>`;
+          }
           const hintVisual = w.isPictograph && w.illus
             ? wrapMatchSVG(w.illus, "match-hint-svg")
             : `<span class="match-char-hint-emoji">${w.emoji || "✨"}</span>`;
@@ -5571,7 +5882,7 @@
           onDone();
         }, 1050);
       } else {
-        const lenCls = w.char.length >= 2 ? " two-char" : "";
+        const lenCls = w.char.length >= 3 ? " three-char" : (w.char.length === 2 ? " two-char" : "");
         mMergeCard.innerHTML = `<div class="match-merge-life"><span class="match-emoji">${w.emoji}</span><span class="match-char${lenCls}">${w.char}</span></div>`;
         addMatchTimer(() => {
           mMergeOverlay.classList.remove("show");
@@ -6347,7 +6658,7 @@
       const safeIds = (task.safePoolIds || []).filter(id => ALL_WORDS_MAP[id] && !forbidden.has(id));
       const picks = shuffleArr(safeIds).slice(0, count);
       if (picks.length < count) {
-        const extra = shuffleArr(ALL_WORDS.map(w => w.id).filter(id => !forbidden.has(id) && !picks.includes(id)));
+        const extra = shuffleArr(ALL_WORDS.filter(w => !w.isDailyWord).map(w => w.id).filter(id => !forbidden.has(id) && !picks.includes(id)));
         while (picks.length < count && extra.length) picks.push(extra.shift());
       }
       return picks;
@@ -6601,7 +6912,7 @@
     const drawerBody = document.getElementById("drawer-body");
 
     function openWordDrawer(mode) {
-      document.getElementById("drawer-title").textContent = mode === "picto" ? "📖 24 字象形字庫" : "📖 全部 48 字總覽";
+      document.getElementById("drawer-title").textContent = mode === "picto" ? `📖 ${PICTOGRAPHS.length} 字象形字庫` : `📖 全部 ${ALL_WORDS.length} 字總覽`;
       drawerBody.innerHTML = "";
       const cats = mode === "picto" ? PICTO_CATEGORIES : FLASH_CATEGORIES;
       Object.entries(cats).forEach(([k, info]) => {
